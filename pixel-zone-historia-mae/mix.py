@@ -30,8 +30,16 @@ def pad(mm, d, v=.05):
     return (lp(x, 1800) * adsr(d, 1.2, .3, .9, 1.5) * v).astype(np.float32)
 
 # ———————— the score: piano (sampled), a soft pad, gentle and slow ————————
+# the score is written on the 78 s story time and squeezed onto the fast cut (same table as main.js)
+CUT = [(0, 4.7, 0, 5.3), (4.7, 5.4, 5.3, 6.0), (5.4, 6.1, 6.33, 7.03), (6.1, 6.8, 7.36, 8.06), (6.8, 11.2, 8.4, 15.0), (11.2, 12.4, 15.0, 17.0),
+       (12.4, 17.0, 17.0, 22.8), (17.0, 19.6, 22.8, 26.0), (19.6, 20.6, 26.0, 28.0), (20.6, 24.4, 28.0, 33.0), (24.4, 26.6, 33.0, 35.8), (26.6, 29.6, 35.8, 40.6),
+       (29.6, 30.7, 40.6, 42.2), (30.7, 33.4, 42.2, 46.2), (33.4, 40.6, 46.2, 52.8), (40.6, 49.0, 52.8, 64.0), (49.0, 49.7, 64.0, 65.6), (49.7, 54.5, 65.6, 70.4), (54.5, 59.6, 72.2, 77.3)]
+_xs = [p for a, b, sa, sb in CUT for p in (sa, sb)]; _ys = [p for a, b, sa, sb in CUT for p in (a, b)]
+def T(ts): return float(np.interp(ts, _xs, _ys))
+_add = add
+def addT(buf, x, t, *a): return _add(buf, x, T(t), *a)
 pno = []
-def note(t, n, d=2.2, v=.3, pan=0): pno.append((t, 'piano', m(n) if isinstance(n, str) else n, d, v, pan))
+def note(t, n, d=2.2, v=.3, pan=0): pno.append((T(t), 'piano', m(n) if isinstance(n, str) else n, d, v, pan))
 CH = {'Am': ['A2', 'E3', 'A3', 'C4', 'E4'], 'F': ['F2', 'C3', 'F3', 'A3', 'C4'], 'C': ['C3', 'G3', 'C4', 'E4', 'G4'], 'G': ['G2', 'D3', 'G3', 'B3', 'D4'], 'Dm': ['D3', 'A3', 'D4', 'F4', 'A4'], 'Em': ['E2', 'B2', 'E3', 'G3', 'B3']}
 def arp(t0, ch, step=.42, v=.22, pat=(0, 2, 3, 4, 3, 2)):
     c = CH[ch]
@@ -52,21 +60,21 @@ for i, ch in enumerate(['C', 'G', 'Am', 'F']): arp(28.4 + i * 2.6, ch, .48, .15,
 melody(36.0, [(0, 'G4', 1.0), (1.0, 'A4', 1.0), (2.0, 'C5', 2.0)], .12)
 # 42–52: 2026, the message — warmer, a pad under the piano
 for i, ch in enumerate(['F', 'C', 'G', 'Am']): arp(42.4 + i * 2.5, ch, .4, .17)
-for i, ch in enumerate(['F', 'C', 'G', 'Am']): add(music, pad(m(CH[ch][2]) + 12, 2.8, .04), 42.4 + i * 2.5, 1, 0)
+for i, ch in enumerate(['F', 'C', 'G', 'Am']): addT(music, pad(m(CH[ch][2]) + 12, 2.8, .04), 42.4 + i * 2.5, 1, 0)
 # 52.8–63.4: the Pixel Zone — fuller piano, pad, the melody
 for i, ch in enumerate(['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C']):
-    t0 = 52.9 + i * 1.32; arp(t0, ch, .22, .2 + .02 * (i > 3), (0, 2, 3, 4, 3, 2)); add(music, pad(m(CH[ch][2]) + 12, 1.6, .05), t0, 1, 0)
+    t0 = 52.9 + i * 1.32; arp(t0, ch, .22, .2 + .02 * (i > 3), (0, 2, 3, 4, 3, 2)); addT(music, pad(m(CH[ch][2]) + 12, 1.6, .05), t0, 1, 0)
 melody(55.5, [(0, 'E5', .6), (.66, 'G5', .6), (1.32, 'A5', 1.2), (2.64, 'G5', .6), (3.3, 'E5', .6), (3.96, 'D5', 1.2), (5.28, 'C5', 2.4)], .16)
 music_cut = 63.4
 # 65.6: one chord for the moral; 72.2: the brand — impact, piano, chime
 FIN = [('C2', .42), ('C3', .36), ('G3', .3), ('E4', .32), ('G4', .3), ('C5', .3)]
 for n, v in FIN: note(65.62, n, 5.5, v * .7, 0)
 for n, v in FIN: note(72.22, n, 5.6, v, 0)
-add(music, pad(m('C4'), 5.8, .08), 72.2, 1, 0); add(music, pad(m('G4'), 5.8, .06), 72.2, 1, 0)
+addT(music, pad(m('C4'), 5.8, .08), 72.2, 1, 0); addT(music, pad(m('G4'), 5.8, .06), 72.2, 1, 0)
 print('piano…', flush=True)
 music += S.render(pno, dur=N / SR, master=False)[:N]
 music = S.room(music, size=.55, mix=.2).astype(np.float32)
-a, b = int((music_cut - .05) * SR), int(65.55 * SR); music[a:b] *= np.linspace(1, 0, b - a)[:, None] if False else 0
+a, b = int((T(music_cut) - .05) * SR), int(49.65 * SR); music[a:b] *= np.linspace(1, 0, b - a)[:, None] if False else 0
 music[a - int(.6 * SR):a] *= np.linspace(1, 0, int(.6 * SR))[:, None]
 
 # ———————— sounds of the situation ————————
@@ -89,6 +97,7 @@ for e in E:
     if ty == 'btn': add(fx, X.click(rng.uniform(1.5, 2.2), .3).astype(np.float32), t, .25 * e.get('g', 1), rng.uniform(-.3, .3))
     elif ty == 'gameMusic': add(amb, chip(e['d'], .06 * e.get('g', 1)), t, 1.0, .1)
     elif ty == 'whoosh': add(fx, X.whoosh(.55, .8).astype(np.float32), t - .3, .55 * e.get('g', 1))
+    elif ty == 'whip': add(fx, X.whoosh(.32, .9).astype(np.float32), t - .14, .4, rng.uniform(-.4, .4))
     elif ty == 'door': add(fx, X.thump(.8, 70).astype(np.float32), t + .9, .6); add(fx, X.creak(.6).astype(np.float32), t, .3, -.2)
     elif ty == 'tick': add(fx, tickc(), t, .7, .3)
     elif ty == 'pick': add(fx, X.click(1.2, .6).astype(np.float32), t, .5); add(fx, (bp(noise(.2), 800, 4000) * env_exp(.2, .06) * .3).astype(np.float32), t + .05, .4)
@@ -103,7 +112,7 @@ for e in E:
     elif ty == 'shimmer': add(fx, shimmer(1.4, .35, 86), t, .6)
     elif ty == 'impact': add(fx, X.thump(.9, 48).astype(np.float32), t, .7); add(fx, X.whoosh(.6, .7).astype(np.float32), t - .45, .4)
     elif ty == 'chime': add(fx, blip([84, 88, 91, 96], .07, .14), t, .6)
-amb[int(63.4 * SR):int(65.6 * SR)] = 0; fx[int(63.6 * SR):int(65.6 * SR)] = 0
+amb[int(48.5 * SR):int(49.7 * SR)] = 0; fx[int(48.6 * SR):int(49.7 * SR)] = 0
 
 # ———————— voices ————————
 vo_spans = []

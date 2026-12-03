@@ -3,35 +3,35 @@
   "id": "i1",
   "text": "Mãe, joga só uma vez comigo!",
   "voice": "pt-PT-RaquelNeural",
-  "rate": "+12%",
+  "rate": "+16%",
   "pitch": "+75Hz"
  },
  {
   "id": "m1",
   "text": "Ai, filha, eu não percebo nada disso.",
   "voice": "pt-PT-RaquelNeural",
-  "rate": "-4%",
+  "rate": "+6%",
   "pitch": "-10Hz"
  },
  {
   "id": "n1",
   "text": "A resposta era sempre a mesma.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n2",
   "text": "A Inês jogava sozinha, com o segundo comando ao lado.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n3",
   "text": "Ninguém lhe pegava.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz",
   "say": "Ninguém... lhe pegava."
  },
@@ -39,98 +39,98 @@
   "id": "n4",
   "text": "Com os anos, a Inês deixou de perguntar.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n5",
   "text": "Passou a jogar com auscultadores, de porta fechada.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n6",
   "text": "A mãe passava à porta, e não batia.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n7",
   "text": "Até que, numa noite, com a casa a dormir, a mãe ligou a consola.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n8",
   "text": "E perdeu. Muitas vezes.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n9",
   "text": "Tinha um caderno com os botões todos apontados.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n10",
   "text": "Num sábado, a Inês recebeu uma mensagem.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "m2",
   "text": "Reservei uma hora. Desta vez, és tu que jogas comigo.",
   "voice": "pt-PT-RaquelNeural",
-  "rate": "-4%",
+  "rate": "+6%",
   "pitch": "-10Hz"
  },
  {
   "id": "n11",
   "text": "A mãe não ganhou nenhuma partida.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "n12",
   "text": "Mas também não largou o comando.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-6%",
+  "rate": "+6%",
   "pitch": "-6Hz"
  },
  {
   "id": "i2",
   "text": "Mãe, desde quando é que tu jogas?",
   "voice": "pt-PT-RaquelNeural",
-  "rate": "+10%",
+  "rate": "+14%",
   "pitch": "+22Hz"
  },
  {
   "id": "m3",
   "text": "Desde que deixaste de me pedir.",
   "voice": "pt-PT-RaquelNeural",
-  "rate": "-4%",
+  "rate": "+6%",
   "pitch": "-10Hz"
  },
  {
   "id": "n13",
   "text": "Às vezes, quem diz que não sabe jogar, só estava à espera do convite.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-14%",
+  "rate": "-2%",
   "pitch": "-6Hz"
  },
  {
   "id": "n14",
   "text": "Sai do sofá. O jogo é aqui.",
   "voice": "pt-PT-DuarteNeural",
-  "rate": "-14%",
+  "rate": "-2%",
   "pitch": "-6Hz"
  }
 ]
