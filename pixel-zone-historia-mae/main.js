@@ -170,7 +170,7 @@ function adultRoom(t, lt, glow) {
 function phoneUI(t, lt) {
   g.fillStyle = '#0b0912'; g.fillRect(0, 0, W, H);
   const k = eOut(seg(lt, 0, .45)), s = lerp(.55, 1, k);
-  g.save(); g.translate(470, 835); g.scale(s * .74, s * .74); g.translate(-540, -980);
+  g.save(); g.translate(540, 835); g.scale(s * .74, s * .74); g.translate(-540, -980);
   g.fillStyle = '#1a1622'; rr(g, 60, 130, 960, 1700, 70); g.fill(); g.fillStyle = '#100d18'; rr(g, 84, 154, 912, 1652, 52); g.fill();
   g.fillStyle = '#1c1828'; g.fillRect(84, 200, 912, 150); g.fillStyle = MAG; g.beginPath(); g.arc(190, 275, 44, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 44px Outfit'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('M', 190, 278);
   g.textAlign = 'left'; g.font = '700 46px Outfit'; g.fillText('Mãe', 260, 258); g.fillStyle = '#9a90b8'; g.font = '500 30px Outfit'; g.fillText(lt < 1.2 ? 'online' : lt < 2.2 ? 'a escrever…' : 'online', 260, 300);
@@ -253,7 +253,7 @@ function moral(t) {
   g.font = '900 80px Montserrat'; g.textBaseline = 'alphabetic';
   const rows = [], maxW = 720; let cur = [], cw = 0; for (const o of words) { const w = g.measureText(o.w + ' ').width; if (cw + w > maxW && cur.length) { rows.push(cur); cur = []; cw = 0; } cur.push({ ...o, ww: w }); cw += w; } rows.push(cur);
   const y0 = 860 - (rows.length - 1) * 56;
-  rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = 470 - rw / 2; for (const o of r) { const k = spring(seg(t, o.t - .05, o.t + .35)), a = clamp((t - o.t + .05) / .12); if (a > 0) { const sc = lerp(.9, 1, k), y = y0 + j * 104;
+  rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = 540 - rw / 2; for (const o of r) { const k = spring(seg(t, o.t - .05, o.t + .35)), a = clamp((t - o.t + .05) / .12); if (a > 0) { const sc = lerp(.9, 1, k), y = y0 + j * 104;
         g.save(); g.globalAlpha = a; g.translate(x + o.ww / 2, y - 30); g.scale(sc, sc); g.filter = `blur(${(1 - k) * 6}px)`;
         if (o.w === 'convite.') { const fillK = seg(t, FILL, FILL + .5); g.fillStyle = MAG; g.textAlign = 'center'; g.fillText(o.w, 0, 30);
           if (fillK > 0) { g.filter = 'none'; g.save(); g.globalAlpha = a * fillK; g.beginPath(); const m = g.measureText(o.w); g.rect(-m.width / 2 - 10, -60, m.width + 20, 110); g.clip(); g.globalCompositeOperation = 'source-atop'; g.restore(); }
@@ -271,7 +271,7 @@ function trackMatteWord(word, cx, cy, t, k, font) {
 }
 function drawInto(ctx, f) { const keep = g; g = ctx; try { f(); } finally { g = keep; } }
 function endCard(t) {
-  const lt = t - 72.2 - .3, lt0 = t - 72.2, CX = 480; g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#141a2e'], [1, '#0a1430']]); g.fillRect(0, 0, W, H);
+  const lt = t - 72.2 - .3, lt0 = t - 72.2, CX = 540; g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#141a2e'], [1, '#0a1430']]); g.fillRect(0, 0, W, H);
   // corner triangles: cyan top-left, magenta bottom-right
   const tri = eOut(seg(lt, 0, .5)); g.save(); g.fillStyle = CYAN; g.globalAlpha = .9; g.beginPath(); g.moveTo(0, 0); g.lineTo(220 * tri, 0); g.lineTo(0, 220 * tri); g.fill();
   g.fillStyle = MAG; g.beginPath(); g.moveTo(W, H); g.lineTo(W - 220 * tri, H); g.lineTo(W, H - 220 * tri); g.fill(); g.restore();
@@ -288,7 +288,7 @@ function endCard(t) {
   g.fillStyle = 'rgba(255,255,255,.18)'; rr(g, -236, -38, 472, 30, 15); g.fill();
   g.fillStyle = '#fff'; g.font = '900 42px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Marca a tua mãe', 0, 3);
   g.restore(); g.save(); g.globalAlpha = clamp(d); g.fillStyle = '#9aa4c8'; g.font = '600 26px "JetBrains Mono"'; g.textAlign = 'center'; g.fillText('PIXELZONE.PT · CALDAS DA RAINHA', CX, 1360); g.restore();
-  if (lt > .7) push('end1', 'SAI DO SOFÁ.', 150, 300, 810, 720); if (lt > 2.2) push('end2', 'O JOGO É AQUI.', 150, 1010, 810, 1120); if (lt > 3.3) push('end3', 'Marca a tua mãe', 230, 1184, 730, 1276);
+  if (lt > .7) push('end1', 'SAI DO SOFÁ.', 210, 300, 870, 720); if (lt > 2.2) push('end2', 'O JOGO É AQUI.', 210, 1010, 870, 1120); if (lt > 3.3) push('end3', 'Marca a tua mãe', 290, 1184, 790, 1276);
 }
 // ——————————————————— the timeline ———————————————————
 window.DUR = DUR;
@@ -369,7 +369,7 @@ function captions(t) {
     if (v.who && ci === 0) { g.font = '900 54px Montserrat'; items.unshift({ w: v.who === 'INÊS' ? 'Inês:' : 'Mãe:', dt: -.08, ww: 0, name: true }); items[0].ww = g.measureText(items[0].w + ' ').width; }
     const rows = []; let cur = [], cw = 0; for (const o of items) { if (cw + o.ww > 740 && cur.length) { rows.push(cur); cur = []; cw = 0; } cur.push(o); cw += o.ww; } rows.push(cur);
     const lh = 74, yb = 1400 - (rows.length - 1) * lh;
-    rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = 470 - rw / 2; const y = yb + j * lh;
+    rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = 540 - rw / 2; const y = yb + j * lh;
       g.save(); g.beginPath(); g.rect(0, y - 78, W, 98); g.clip();
       for (const o of r) { const tw = v.t + o.dt, k = clamp((t - tw + .06) / .34); if (k > 0) { const e = eOut(k), sc = lerp(.9, 1, spring(k)), rise = (1 - e) * 60, isKey = o.w === v.key;
           const col = o.name ? v.col : isKey ? (v.col || CYAN) : '#ffffff';
@@ -401,8 +401,8 @@ function drawMark(cx, cy, sc, a = 1, text = 1) {
 }
 function halftone(x0, y0, dx, dy, col, a) { g.save(); g.fillStyle = col; for (let i = 0; i < 14; i++) for (let j = 0; j < 10; j++) { const r = (1 - (i + j) / 22) * 7; if (r <= 0) continue; g.globalAlpha = a; g.beginPath(); g.arc(x0 + dx * i * 22, y0 + dy * j * 22, r, 0, 7); g.fill(); } g.restore(); }
 // keyframes [time, x, y, w, h] for the cyan and the magenta piece
-const KC = [[0, 200, 1120, 70, 46], [.1, 560, 900, 420, 260], [.2, 650, 760, 360, 220], [.3, 580, 820, 330, 200], [.4, 430, 1080, 320, 190], [.5, 360, 720, 250, 150], [.6, 420, 760, 220, 140], [.7, 498, 836, 166, 112], [1.15, 502, 862, 104, 70]];
-const KM = [[0, 770, 700, 70, 46], [.1, 1250, 560, 300, 180], [.2, 420, 1150, 320, 200], [.3, 380, 1060, 330, 200], [.4, 640, 800, 340, 200], [.5, 650, 1250, 250, 150], [.6, 560, 1180, 220, 140], [.7, 462, 1092, 166, 112], [1.15, 458, 1044, 104, 70]];
+const KC = [[0, 260, 1120, 70, 46], [.1, 620, 900, 420, 260], [.2, 710, 760, 360, 220], [.3, 640, 820, 330, 200], [.4, 490, 1080, 320, 190], [.5, 420, 720, 250, 150], [.6, 480, 760, 220, 140], [.7, 558, 836, 166, 112], [1.15, 562, 862, 104, 70]];
+const KM = [[0, 830, 700, 70, 46], [.1, 1310, 560, 300, 180], [.2, 480, 1150, 320, 200], [.3, 440, 1060, 330, 200], [.4, 700, 800, 340, 200], [.5, 710, 1250, 250, 150], [.6, 620, 1180, 220, 140], [.7, 522, 1092, 166, 112], [1.15, 518, 1044, 104, 70]];
 function keyAt(K, lt) { lt = clamp(lt, 0, 1.15); let i = 0; while (i < K.length - 2 && lt > K[i + 1][0]) i++; const [t0, ...a] = K[i], [t1, ...b] = K[i + 1], k = eIO(clamp((lt - t0) / (t1 - t0))); return a.map((v, j) => lerp(v, b[j], k)); }
 function sting(lt) {
   const light = lt >= .2 && lt < .5;
@@ -417,13 +417,13 @@ function sting(lt) {
     para(x, y, w, h, col); };
   if (lt < .78) { piece(KC, CYAN); piece(KM, MAG); }
   // 08 meet: white flare between the two pieces
-  if (lt > .6 && lt < .79) { const k = Math.sin(clamp((lt - .6) / .19) * Math.PI); g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(480 - 420, 0, 480 + 420, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.globalAlpha = k; g.fillRect(480 - 420 * k, 958, 840 * k, 5); g.shadowColor = '#fff'; g.shadowBlur = 40; g.fillRect(480 - 120, 957, 240, 7); g.restore(); }
+  if (lt > .6 && lt < .79) { const k = Math.sin(clamp((lt - .6) / .19) * Math.PI); g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(540 - 420, 0, 540 + 420, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.globalAlpha = k; g.fillRect(540 - 420 * k, 958, 840 * k, 5); g.shadowColor = '#fff'; g.shadowBlur = 40; g.fillRect(540 - 120, 957, 240, 7); g.restore(); }
   // 09 impact / 10 reveal: burst from the edges, wordmark lands (1.45 → 1)
   if (lt >= .78) { const kb = clamp((lt - .78) / .12), out = 1 - eOut(seg(lt, .95, 1.15));
     if (out > 0) { g.save(); for (let i = 0; i < 16; i++) { const ang = i / 16 * Math.PI * 2 + .2, r0 = 1250, r1 = lerp(1250, 620 + (i % 3) * 90, eOut(kb)), wd = .07 + (i % 2) * .04;
-        g.fillStyle = [CYAN, MAG, '#ffffff'][i % 3]; g.globalAlpha = out; g.beginPath(); g.moveTo(480 + Math.cos(ang - wd) * r0, 960 + Math.sin(ang - wd) * r0); g.lineTo(480 + Math.cos(ang + wd) * r0, 960 + Math.sin(ang + wd) * r0); g.lineTo(480 + Math.cos(ang) * r1, 960 + Math.sin(ang) * r1); g.fill(); } g.restore(); }
-    const sc = lt < .95 ? lerp(1.6, 1.12, eOut(seg(lt, .78, .95))) : lerp(1.12, 1, eOut(seg(lt, .95, 1.15))); drawMark(480, 960, sc, 1, 1); }
-  if (lt > .9) push('logo', 'PIXEL ZONE', 110, 820, 850, 1080);
+        g.fillStyle = [CYAN, MAG, '#ffffff'][i % 3]; g.globalAlpha = out; g.beginPath(); g.moveTo(540 + Math.cos(ang - wd) * r0, 960 + Math.sin(ang - wd) * r0); g.lineTo(540 + Math.cos(ang + wd) * r0, 960 + Math.sin(ang + wd) * r0); g.lineTo(540 + Math.cos(ang) * r1, 960 + Math.sin(ang) * r1); g.fill(); } g.restore(); }
+    const sc = lt < .95 ? lerp(1.6, 1.12, eOut(seg(lt, .78, .95))) : lerp(1.12, 1, eOut(seg(lt, .95, 1.15))); drawMark(540, 960, sc, 1, 1); }
+  if (lt > .9) push('logo', 'PIXEL ZONE', 170, 820, 910, 1080);
 }
 function stampOut(c) { const map = { s1: '12 OUT 2013', s2a: '12 OUT 2013', s2b: '19 OUT 2013', s2c: '02 NOV 2013', s3: '02 NOV 2013', s5: '03 FEV 2019', s6: '03 FEV 2019', s7: '18 NOV 2025', s8: '18 NOV 2025', s9: '18 NOV 2025', s10: '22 NOV 2025', s12: 'SÁB 07 MAR 2026' };
   const txt = map[c.id]; if (!txt) return; g.save(); g.globalAlpha = .5; g.fillStyle = '#ffffff'; g.font = '600 30px "JetBrains Mono"'; g.textAlign = 'right'; g.fillText(txt, 840, 285); g.restore(); }
