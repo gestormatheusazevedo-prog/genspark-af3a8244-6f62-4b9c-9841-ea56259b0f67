@@ -1,0 +1,12 @@
+PIXEL ZONE · HISTÓRIAS — "MÃE, JOGA COMIGO" (história 8)
+Reel narrativo, 1080×1920, 30 fps, 78 s. Ficção: as personagens não são clientes reais.
+
+- Guião: "Histórias Pixel Zone · Mãe, joga comigo" (PDF do cliente), seguido cena a cena; dois ajustes de pronúncia:
+  "de auscultadores" → "com auscultadores" e "Desta vez, jogas tu comigo" → "Desta vez, és tu que jogas comigo".
+- Estilo: inspirado nos 3 vídeos de referência enviados (análise em ANALISE.md). Nada foi copiado deles: personagens, cenários,
+  ecrãs e música são novos, desenhados em código (draw.js, main.js). Sem logótipos, arte ou música de jogos.
+- Vozes: biblioteca Microsoft Edge TTS em pt-PT — narrador pt-PT-DuarteNeural; mãe e Inês pt-PT-RaquelNeural com afinações
+  diferentes (criança, adulta, mãe). As vozes das referências não foram clonadas. Verificadas por transcrição (Whisper large-v3).
+- Música (piano amostrado da biblioteca Lemo-Opuscar) e efeitos sintetizados em código (mix.py). Mistura −14 LUFS.
+- Fontes (SIL Open Font License, Google Fonts): Barlow Condensed, JetBrains Mono, Outfit, Caveat.
+- Logótipo Pixel Zone: refs/logo-pixel-zone.png (do cliente).

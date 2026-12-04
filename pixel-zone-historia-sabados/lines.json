@@ -1,0 +1,114 @@
+[
+ {
+  "id": "l1",
+  "text": "Pai! Trouxe o meu comando!",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+16%",
+  "pitch": "+75Hz"
+ },
+ {
+  "id": "n1",
+  "text": "Os sábados com o pai eram de quinze em quinze dias.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "n2",
+  "text": "E começavam sempre igual: mochila, sofá, a mesma corrida.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "p1",
+  "text": "Mais uma? A última, prometo.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+10%",
+  "pitch": "+14Hz"
+ },
+ {
+  "id": "n3",
+  "text": "No frigorífico, ele riscava os dias que faltavam.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "n4",
+  "text": "Depois, os sábados começaram a ter planos.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "l2",
+  "text": "Pai, este não dá. Fica para o próximo.",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+12%",
+  "pitch": "+38Hz"
+ },
+ {
+  "id": "n5",
+  "text": "O próximo também não deu.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "n6",
+  "text": "O comando dela ficou na gaveta. O calendário, em branco.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "n7",
+  "text": "Até que, num sábado de março, o telemóvel vibrou.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "l3",
+  "text": "Este sábado é nosso. Reservei três horas.",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+12%",
+  "pitch": "+24Hz"
+ },
+ {
+  "id": "n8",
+  "text": "Três horas, o Copo Gamer ao meio, e a mesma corrida.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "p2",
+  "text": "Ainda te lembras dos botões?",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+10%",
+  "pitch": "+14Hz"
+ },
+ {
+  "id": "l4",
+  "text": "Lembro. Desta vez, não me deixes ganhar.",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+12%",
+  "pitch": "+24Hz"
+ },
+ {
+  "id": "n9",
+  "text": "O tempo não se divide. Partilha-se.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "-2%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "n10",
+  "text": "Sai do sofá. O jogo é aqui.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "-2%",
+  "pitch": "-8Hz"
+ }
+]
