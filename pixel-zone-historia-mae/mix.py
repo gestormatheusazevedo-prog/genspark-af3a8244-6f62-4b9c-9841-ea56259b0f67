@@ -33,7 +33,7 @@ def pad(mm, d, v=.05):
 # the score is written on the 78 s story time and squeezed onto the fast cut (same table as main.js)
 CUT = [(0, 4.7, 0, 5.3), (4.7, 5.4, 5.3, 6.0), (5.4, 6.1, 6.33, 7.03), (6.1, 6.8, 7.36, 8.06), (6.8, 11.2, 8.4, 15.0), (11.2, 12.4, 15.0, 17.0),
        (12.4, 17.0, 17.0, 22.8), (17.0, 19.6, 22.8, 26.0), (19.6, 20.6, 26.0, 28.0), (20.6, 24.4, 28.0, 33.0), (24.4, 26.6, 33.0, 35.8), (26.6, 29.6, 35.8, 40.6),
-       (29.6, 30.7, 40.6, 42.2), (30.7, 33.4, 42.2, 46.2), (33.4, 40.6, 46.2, 52.8), (40.6, 49.0, 52.8, 64.0), (49.0, 49.7, 64.0, 65.6), (49.7, 54.5, 65.6, 70.4), (54.5, 59.6, 72.2, 77.3)]
+       (29.6, 30.7, 40.6, 42.2), (30.7, 33.4, 42.2, 46.2), (33.4, 40.6, 46.2, 52.8), (40.6, 49.0, 52.8, 64.0), (49.0, 49.7, 64.0, 65.6), (49.7, 54.5, 65.6, 70.4), (55.65, 60.75, 72.2, 77.3)]
 _xs = [p for a, b, sa, sb in CUT for p in (sa, sb)]; _ys = [p for a, b, sa, sb in CUT for p in (a, b)]
 def T(ts): return float(np.interp(ts, _xs, _ys))
 _add = add
@@ -69,8 +69,8 @@ music_cut = 63.4
 # 65.6: one chord for the moral; 72.2: the brand — impact, piano, chime
 FIN = [('C2', .42), ('C3', .36), ('G3', .3), ('E4', .32), ('G4', .3), ('C5', .3)]
 for n, v in FIN: note(65.62, n, 5.5, v * .7, 0)
-for n, v in FIN: note(72.22, n, 5.6, v, 0)
-addT(music, pad(m('C4'), 5.8, .08), 72.2, 1, 0); addT(music, pad(m('G4'), 5.8, .06), 72.2, 1, 0)
+for n, v in FIN: pno.append((55.3, 'piano', m(n), 5.4, v, 0))   # the brand chord lands on the logo impact
+add(music, pad(m('C4'), 5.4, .08), 55.3, 1, 0); add(music, pad(m('G4'), 5.4, .06), 55.3, 1, 0)
 print('piano…', flush=True)
 music += S.render(pno, dur=N / SR, master=False)[:N]
 music = S.room(music, size=.55, mix=.2).astype(np.float32)

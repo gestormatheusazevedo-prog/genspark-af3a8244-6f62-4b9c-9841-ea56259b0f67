@@ -170,7 +170,7 @@ function adultRoom(t, lt, glow) {
 function phoneUI(t, lt) {
   g.fillStyle = '#0b0912'; g.fillRect(0, 0, W, H);
   const k = eOut(seg(lt, 0, .45)), s = lerp(.55, 1, k);
-  g.save(); g.translate(540, 960); g.scale(s, s); g.translate(-540, -960);
+  g.save(); g.translate(470, 835); g.scale(s * .74, s * .74); g.translate(-540, -980);
   g.fillStyle = '#1a1622'; rr(g, 60, 130, 960, 1700, 70); g.fill(); g.fillStyle = '#100d18'; rr(g, 84, 154, 912, 1652, 52); g.fill();
   g.fillStyle = '#1c1828'; g.fillRect(84, 200, 912, 150); g.fillStyle = MAG; g.beginPath(); g.arc(190, 275, 44, 0, 7); g.fill(); g.fillStyle = '#fff'; g.font = '800 44px Outfit'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('M', 190, 278);
   g.textAlign = 'left'; g.font = '700 46px Outfit'; g.fillText('Mãe', 260, 258); g.fillStyle = '#9a90b8'; g.font = '500 30px Outfit'; g.fillText(lt < 1.2 ? 'online' : lt < 2.2 ? 'a escrever…' : 'online', 260, 300);
@@ -202,7 +202,7 @@ function pixelZone(t, o = {}) {
     else { for (let i = 0; i < 6; i++) { g.fillStyle = ['#ff4a8a', '#4ae0ff', '#ffd24a'][i % 3]; g.fillRect(x + 40 + i * 64, 700 - ((t * 80 + i * 40) % 140), 30, 30); } }
     g.restore();
     g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, x + 220, 650, 20, 420, [[0, sc ? 'rgba(80,255,150,.22)' : 'rgba(170,90,255,.22)'], [1, 'rgba(0,0,0,0)']]); g.fillRect(x - 200, 300, 840, 800); g.restore(); }
-  if (o.score) { const s = o.score; g.fillStyle = 'rgba(8,6,16,.85)'; rr(g, 620, 540, 360, 64, 14); g.fill(); g.fillStyle = '#fff'; g.font = '700 38px JetBrains Mono'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`MÃE ${s[0]} × INÊS ${s[1]}`, 800, 574); g.textAlign = 'left'; }
+  if (o.score) { const s = o.score; g.fillStyle = 'rgba(8,6,16,.85)'; rr(g, 620, 610, 360, 64, 14); g.fill(); g.fillStyle = '#fff'; g.font = '700 38px JetBrains Mono'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(`MÃE ${s[0]} × INÊS ${s[1]}`, 800, 644); g.textAlign = 'left'; }
   g.fillStyle = '#1a1626'; g.fillRect(0, 1180, W, H - 1180); g.fillStyle = '#0e0c16'; g.beginPath(); g.moveTo(0, 1180); g.lineTo(W, 1180); g.lineTo(W, 1260); g.lineTo(0, 1260); g.fill();
   const bag = (x, y, c) => { g.fillStyle = rad(g, x - 60, y - 60, 10, 260, [[0, mixc(c, '#ffffff', .25)], [1, mixc(c, '#000000', .45)]]); g.beginPath(); g.ellipse(x, y, 230, 120, 0, 0, 7); g.fill(); };
   bag(330, 1640, '#d82a2a'); bag(760, 1640, '#2a4ad8'); bag(120, 1500, '#2a4ad8');
@@ -248,19 +248,19 @@ function glitch(k) { if (k <= 0) return; const img = g.getImageData(0, 0, W, H);
 let PZC = null;
 function pzCanvas(t) { if (!PZC) { PZC = document.createElement('canvas'); PZC.width = W; PZC.height = H; } const save = g; const x = PZC.getContext('2d'); return [PZC, x]; }
 function moral(t) {
-  g.fillStyle = '#f3f2f9'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#f4efe6'; g.fillRect(0, 0, W, H);
   const T0 = 66.0, words = MORAL.map(([w, dt]) => ({ w, t: T0 + dt })), FILL = T0 + MORAL[MORAL.length - 1][1] + .3;
-  g.font = '800 92px Outfit'; g.textBaseline = 'alphabetic';
-  const rows = [], maxW = 880; let cur = [], cw = 0; for (const o of words) { const w = g.measureText(o.w + ' ').width; if (cw + w > maxW && cur.length) { rows.push(cur); cur = []; cw = 0; } cur.push({ ...o, ww: w }); cw += w; } rows.push(cur);
+  g.font = '900 80px Montserrat'; g.textBaseline = 'alphabetic';
+  const rows = [], maxW = 720; let cur = [], cw = 0; for (const o of words) { const w = g.measureText(o.w + ' ').width; if (cw + w > maxW && cur.length) { rows.push(cur); cur = []; cw = 0; } cur.push({ ...o, ww: w }); cw += w; } rows.push(cur);
   const y0 = 860 - (rows.length - 1) * 56;
-  rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = W / 2 - rw / 2 + 10; for (const o of r) { const k = spring(seg(t, o.t - .05, o.t + .35)), a = clamp((t - o.t + .05) / .12); if (a > 0) { const sc = lerp(1.35, 1, k), y = y0 + j * 112;
+  rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = 470 - rw / 2; for (const o of r) { const k = spring(seg(t, o.t - .05, o.t + .35)), a = clamp((t - o.t + .05) / .12); if (a > 0) { const sc = lerp(.9, 1, k), y = y0 + j * 104;
         g.save(); g.globalAlpha = a; g.translate(x + o.ww / 2, y - 30); g.scale(sc, sc); g.filter = `blur(${(1 - k) * 6}px)`;
         if (o.w === 'convite.') { const fillK = seg(t, FILL, FILL + .5); g.fillStyle = MAG; g.textAlign = 'center'; g.fillText(o.w, 0, 30);
           if (fillK > 0) { g.filter = 'none'; g.save(); g.globalAlpha = a * fillK; g.beginPath(); const m = g.measureText(o.w); g.rect(-m.width / 2 - 10, -60, m.width + 20, 110); g.clip(); g.globalCompositeOperation = 'source-atop'; g.restore(); }
-          g.restore(); if (fillK > 0) trackMatteWord(o.w, x + o.ww / 2, y, t, fillK, '800 92px Outfit'); }
+          g.restore(); if (fillK > 0) trackMatteWord(o.w, x + o.ww / 2, y, t, fillK, '900 80px Montserrat'); }
         else { g.fillStyle = '#121018'; g.textAlign = 'center'; g.fillText(o.w, 0, 30); g.restore(); } }
       x += o.ww; } });
-  if (t > FILL + .6) push('moral', MORAL.map(m => m[0]).join(' '), 90, y0 - 100, 990, y0 + rows.length * 112);
+  if (t > FILL + .6) push('moral', MORAL.map(m => m[0]).join(' '), 90, y0 - 100, 850, y0 + rows.length * 104);
 }
 function trackMatteWord(word, cx, cy, t, k, font) {
   const [c, x] = pzCanvas(t); x.save(); const sg = g; x.clearRect(0, 0, W, H);
@@ -271,18 +271,24 @@ function trackMatteWord(word, cx, cy, t, k, font) {
 }
 function drawInto(ctx, f) { const keep = g; g = ctx; try { f(); } finally { g = keep; } }
 function endCard(t) {
-  const lt = t - 72.2; g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#1a0a2a'], [1, '#05030a']]); g.fillRect(0, 0, W, H);
+  const lt = t - 72.2 - .3, lt0 = t - 72.2, CX = 480; g.fillStyle = lin(g, 0, 0, 0, H, [[0, '#141a2e'], [1, '#0a1430']]); g.fillRect(0, 0, W, H);
+  // corner triangles: cyan top-left, magenta bottom-right
+  const tri = eOut(seg(lt, 0, .5)); g.save(); g.fillStyle = CYAN; g.globalAlpha = .9; g.beginPath(); g.moveTo(0, 0); g.lineTo(220 * tri, 0); g.lineTo(0, 220 * tri); g.fill();
+  g.fillStyle = MAG; g.beginPath(); g.moveTo(W, H); g.lineTo(W - 220 * tri, H); g.lineTo(W, H - 220 * tri); g.fill(); g.restore();
   // SAI DO SOFÁ. as a window onto the Pixel Zone (track matte), parallax drift
-  const [c, x] = pzCanvas(t); x.save(); x.clearRect(0, 0, W, H); drawInto(x, () => { g.save(); g.translate(-lt * 14, 330 - lt * 8); g.scale(1.15, 1.15); pixelZone(t, { people: false }); g.restore(); });
-  const mk = document.createElement('canvas'); mk.width = W; mk.height = H; const mg = mk.getContext('2d'); mg.font = 'italic 800 230px "Barlow Condensed"'; mg.textAlign = 'center'; mg.textBaseline = 'alphabetic'; mg.fillStyle = '#000'; mg.fillText('SAI DO', 540, 640); mg.fillText('SOFÁ.', 540, 860);
+  const [c, x] = pzCanvas(t); x.save(); x.clearRect(0, 0, W, H); drawInto(x, () => { g.save(); g.translate(-60 - lt * 14, 230 - lt * 8); g.scale(1.15, 1.15); pixelZone(t, { people: false }); g.restore(); });
+  const mk = document.createElement('canvas'); mk.width = W; mk.height = H; const mg = mk.getContext('2d'); mg.font = 'italic 800 210px "Barlow Condensed"'; mg.textAlign = 'center'; mg.textBaseline = 'alphabetic'; mg.fillStyle = '#000'; mg.fillText('SAI DO', CX, 500); mg.fillText('SOFÁ.', CX, 700);
   x.globalCompositeOperation = 'destination-in'; x.drawImage(mk, 0, 0); x.restore();
   const a = eOut(seg(lt, .1, .6)); g.save(); g.globalAlpha = a; g.translate(0, (1 - a) * 30); g.drawImage(c, 0, 0);
-  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.font = 'italic 800 230px "Barlow Condensed"'; g.textAlign = 'center'; g.strokeText('SAI DO', 540, 640); g.strokeText('SOFÁ.', 540, 860); g.restore();
-  const b = eOut(seg(lt, .9, 1.4)); if (LOGO) { g.save(); g.globalAlpha = b; const s = 200; g.beginPath(); g.arc(540, 930 + s / 2, s / 2 - 2, 0, 7); g.clip(); g.drawImage(LOGO, 540 - s / 2, 930, s, s); g.restore(); }
-  const c2 = eOut(seg(lt, 1.6, 2.1)); g.save(); g.globalAlpha = c2; g.translate(0, (1 - c2) * 20); g.shadowColor = CYAN; g.shadowBlur = 30; g.fillStyle = CYAN; g.font = 'italic 800 120px "Barlow Condensed"'; g.textAlign = 'center'; g.fillText('O JOGO É AQUI.', 540, 1260); g.restore();
-  const d = spring(seg(lt, 2.6, 3.2)); g.save(); g.globalAlpha = clamp(d); g.translate(540, 1390); g.scale(lerp(.9, 1, d), lerp(.9, 1, d)); g.fillStyle = MAG; rr(g, -260, -50, 520, 100, 50); g.fill(); g.fillStyle = '#fff'; g.font = '800 46px Outfit'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Marca a tua mãe', 0, 2);
-  g.restore(); g.save(); g.globalAlpha = clamp(d); g.fillStyle = '#9a90b8'; g.font = '600 28px "JetBrains Mono"'; g.textAlign = 'center'; g.fillText('PIXELZONE.PT · CALDAS DA RAINHA', 540, 1500); g.restore();
-  if (lt > .7) push('end1', 'SAI DO SOFÁ.', 140, 420, 940, 880); if (lt > 2.2) push('end2', 'O JOGO É AQUI.', 140, 1170, 940, 1290); if (lt > 3.3) push('end3', 'Marca a tua mãe', 280, 1340, 800, 1440);
+  g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 3; g.font = 'italic 800 210px "Barlow Condensed"'; g.textAlign = 'center'; g.strokeText('SAI DO', CX, 500); g.strokeText('SOFÁ.', CX, 700); g.restore();
+  { const k = eIO(seg(lt0, .05, .6)); drawMark(CX, lerp(960, 850, k), lerp(1, .62, k), 1); }
+  const c2 = eOut(seg(lt, 1.6, 2.1)); g.save(); g.globalAlpha = c2; g.translate(0, (1 - c2) * 20); g.shadowColor = CYAN; g.shadowBlur = 30; g.fillStyle = CYAN; g.font = 'italic 900 112px "Barlow Condensed"'; g.textAlign = 'center'; g.fillText('O JOGO É AQUI.', CX, 1100); g.restore();
+  const d = spring(seg(lt, 2.6, 3.2)); g.save(); g.globalAlpha = clamp(d); g.translate(CX, 1230); g.scale(lerp(.9, 1, d), lerp(.9, 1, d));
+  g.fillStyle = 'rgba(255,255,255,.12)'; rr(g, -250, -46, 500, 92, 46); g.fill(); g.strokeStyle = 'rgba(255,0,200,.85)'; g.lineWidth = 3; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.18)'; rr(g, -236, -38, 472, 30, 15); g.fill();
+  g.fillStyle = '#fff'; g.font = '900 42px Montserrat'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Marca a tua mãe', 0, 3);
+  g.restore(); g.save(); g.globalAlpha = clamp(d); g.fillStyle = '#9aa4c8'; g.font = '600 26px "JetBrains Mono"'; g.textAlign = 'center'; g.fillText('PIXELZONE.PT · CALDAS DA RAINHA', CX, 1360); g.restore();
+  if (lt > .7) push('end1', 'SAI DO SOFÁ.', 150, 300, 810, 720); if (lt > 2.2) push('end2', 'O JOGO É AQUI.', 150, 1010, 810, 1120); if (lt > 3.3) push('end3', 'Marca a tua mãe', 230, 1184, 730, 1276);
 }
 // ——————————————————— the timeline ———————————————————
 window.DUR = DUR;
@@ -326,9 +332,9 @@ const CUT = [
   ['s1', 0, 4.7, 0, 5.3], ['s2a', 4.7, 5.4, 5.3, 6.0], ['s2b', 5.4, 6.1, 6.33, 7.03], ['s2c', 6.1, 6.8, 7.36, 8.06], ['s3', 6.8, 11.2, 8.4, 15.0],
   ['w19', 11.2, 12.4, 15.0, 17.0], ['s5', 12.4, 17.0, 17.0, 22.8], ['s6', 17.0, 19.6, 22.8, 26.0], ['s7', 19.6, 20.6, 26.0, 28.0], ['s8', 20.6, 24.4, 28.0, 33.0],
   ['s9', 24.4, 26.6, 33.0, 35.8], ['s10', 26.6, 29.6, 35.8, 40.6], ['w26', 29.6, 30.7, 40.6, 42.2], ['s12', 30.7, 33.4, 42.2, 46.2], ['s13', 33.4, 40.6, 46.2, 52.8],
-  ['s14', 40.6, 49.0, 52.8, 64.0], ['s15', 49.0, 49.7, 64.0, 65.6], ['s16', 49.7, 54.5, 65.6, 70.4], ['s17', 54.5, 59.6, 72.2, 77.3],
+  ['s14', 40.6, 49.0, 52.8, 64.0], ['s15', 49.0, 49.7, 64.0, 65.6], ['s16', 49.7, 54.5, 65.6, 70.4], ['logo', 54.5, 55.65, 72.2, 72.2], ['s17', 55.65, 60.75, 72.2, 77.3],
 ].map(([id, a, b, sa, sb]) => ({ id, a, b, sa, sb }));
-const OUT = 59.6;
+const OUT = 60.75;
 const cutAt = t => CUT.find(c => t >= c.a && t < c.b) || CUT[CUT.length - 1];
 const toSrc = t => { const c = cutAt(t); return c.sa + (t - c.a) * (c.sb - c.sa) / (c.b - c.a); };
 const toOut = ts => { const c = CUT.find(c => ts >= c.sa && ts < c.sb); return c ? c.a + (ts - c.sa) * (c.b - c.a) / (c.sb - c.sa) : null; };
@@ -340,46 +346,93 @@ export const VON = [
   { id: 'n7', t: 20.7, key: 'consola.' }, { id: 'n8', t: 24.5, key: 'Muitas' }, { id: 'n9', t: 26.8, key: 'caderno' }, { id: 'n10', t: 30.9, key: 'mensagem.' },
   { id: 'm2', t: 36.05, who: 'MÃE', col: MAG, phone: true }, { id: 'n11', t: 41.2, key: 'nenhuma' }, { id: 'n12', t: 42.8, key: 'largou' },
   { id: 'i2', t: 44.5, who: 'INÊS', col: CYAN, key: 'jogas?' }, { id: 'm3', t: 46.4, who: 'MÃE', col: MAG, key: 'pedir.' },
-  { id: 'n13', t: 50.1, moral: true }, { id: 'n14', t: 54.9, end: true },
+  { id: 'n13', t: 50.1, moral: true }, { id: 'n14', t: 56.0, end: true },
 ];
 let WORDS = {};
 // kinetic captions: each word springs in (1.35→1, blur 6→0) on its beat and rises from behind the line (mask reveal)
+// hand-made card breaks where the automatic split reads badly (words per card)
+const SPLIT = { i1: [2, 4], m1: [2, 5], i2: [3, 4], m3: [3, 3], n9: [3, 5], n10: [2, 5] };
+function cards(ws, lim = 6) { // split a line into cards of up to 6 words, preferring to break after punctuation
+  const out = []; let cur = [];
+  ws.forEach((w, i) => { cur.push(w); const left = ws.length - i - 1, punct = /[,.!?…]$/.test(w[0]);
+    if (cur.length >= lim || (punct && cur.length >= 3 && left >= 2) || (cur.length >= 4 && left > 0 && left < 3 && cur.length + left > lim)) { out.push(cur); cur = []; } });
+  if (cur.length) out.push(cur); return out;
+}
 function captions(t) {
   for (let i = 0; i < VON.length; i++) { const v = VON[i]; if (v.moral || v.end || v.phone) continue;
     const ws = WORDS[v.id] || [], d = DURS[v.id] || 2, nx = VON[i + 1], t1 = Math.min(v.t + d + .45, nx ? nx.t - .05 : OUT);
-    if (t < v.t - .1 || t > t1) continue; const out = clamp((t1 - t) / .15);
-    g.save(); g.font = '800 60px Outfit'; g.textBaseline = 'alphabetic';
-    const rows = []; let cur = [], cw = 0; for (const [w, dt] of ws) { const ww = g.measureText(w + ' ').width; if (cw + ww > 860 && cur.length) { rows.push(cur); cur = []; cw = 0; } cur.push({ w, dt, ww }); cw += ww; } rows.push(cur);
-    const lh = 76, yb = 1500 - (rows.length - 1) * lh;
-    if (v.who) { const k = eOut(seg(t, v.t - .1, v.t + .15)); g.save(); g.globalAlpha = k * out; g.font = '700 30px "JetBrains Mono"'; const nw = g.measureText(v.who).width + 36; g.fillStyle = v.col; rr(g, W / 2 - nw / 2, yb - 128 + (1 - k) * 16, nw, 46, 23); g.fill(); g.fillStyle = '#0b0716'; g.textAlign = 'center'; g.fillText(v.who, W / 2, yb - 95 + (1 - k) * 16); g.restore(); }
-    rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = W / 2 - rw / 2; const y = yb + j * lh;
-      g.save(); g.beginPath(); g.rect(0, y - 80, W, 100); g.clip();
-      for (const o of r) { const tw = v.t + o.dt, k = clamp((t - tw + .06) / .32); if (k > 0) { const sp = spring(k), sc = lerp(1.35, 1, sp), rise = (1 - eOut(k)) * 70, isKey = o.w === v.key;
-          g.save(); g.globalAlpha = out; g.translate(x + o.ww / 2, y + rise); g.scale(sc, sc); g.filter = `blur(${(1 - eOut(k)) * 6}px)`; g.textAlign = 'center';
-          g.shadowColor = isKey ? (v.col || CYAN) : 'rgba(0,0,0,.8)'; g.shadowBlur = isKey ? 28 : 14; g.shadowOffsetY = isKey ? 0 : 3;
-          g.fillStyle = isKey ? (v.col || CYAN) : '#ffffff'; g.fillText(o.w, -g.measureText(' ').width / 2, 0); g.restore(); }
+    if (t < v.t - .1 || t > t1) continue;
+    const sp = SPLIT[v.id]; let cs; if (sp) { cs = []; let k = 0; for (const n of sp) { cs.push(ws.slice(k, k + n)); k += n; } } else cs = cards(ws, v.who ? 4 : 6); let ci = 0; for (let j = 1; j < cs.length; j++) if (t >= v.t + cs[j][0][1] - .08) ci = j;
+    const card = cs[ci], cEnd = ci < cs.length - 1 ? v.t + cs[ci + 1][0][1] - .08 : t1, out = clamp((cEnd - t) / .12);
+    g.save(); g.font = '900 54px Montserrat'; g.textBaseline = 'alphabetic';
+    const items = card.map(([w, dt]) => ({ w, dt, ww: g.measureText(w + ' ').width }));
+    if (v.who && ci === 0) { g.font = '900 54px Montserrat'; items.unshift({ w: v.who === 'INÊS' ? 'Inês:' : 'Mãe:', dt: -.08, ww: 0, name: true }); items[0].ww = g.measureText(items[0].w + ' ').width; }
+    const rows = []; let cur = [], cw = 0; for (const o of items) { if (cw + o.ww > 740 && cur.length) { rows.push(cur); cur = []; cw = 0; } cur.push(o); cw += o.ww; } rows.push(cur);
+    const lh = 74, yb = 1400 - (rows.length - 1) * lh;
+    rows.forEach((r, j) => { const rw = r.reduce((s, o) => s + o.ww, 0); let x = 470 - rw / 2; const y = yb + j * lh;
+      g.save(); g.beginPath(); g.rect(0, y - 78, W, 98); g.clip();
+      for (const o of r) { const tw = v.t + o.dt, k = clamp((t - tw + .06) / .34); if (k > 0) { const e = eOut(k), sc = lerp(.9, 1, spring(k)), rise = (1 - e) * 60, isKey = o.w === v.key;
+          const col = o.name ? v.col : isKey ? (v.col || CYAN) : '#ffffff';
+          g.save(); g.globalAlpha = e * out; g.translate(x + o.ww / 2, y + rise); g.scale(sc, sc); g.filter = `blur(${(1 - e) * 5}px)`; g.textAlign = 'center';
+          g.shadowColor = isKey ? col : 'rgba(0,0,0,.85)'; g.shadowBlur = isKey ? 26 : 14; g.shadowOffsetY = isKey ? 0 : 3;
+          g.fillStyle = col; g.fillText(o.w, -g.measureText(' ').width / 2, 0); g.restore(); }
         x += o.ww; }
       g.restore(); });
-    g.restore(); if (out > .99 && t > v.t + d) push('cap_' + v.id, ws.map(w => w[0]).join(' '), 90, yb - 130, 990, yb + rows.length * lh - 50); }
+    g.restore(); if (out > .99 && t > v.t + card[card.length - 1][1] + .4) push('cap_' + v.id + '_' + ci, items.map(o => o.w).join(' '), 90, yb - 70, 850, yb + rows.length * lh - 50); }
 }
 // whip transitions: the new shot slides in fast with a directional motion-blur trail, then a small zoom punch
-const WHIP = new Set(['s1', 's3', 's5', 's6', 's7', 's8', 's9', 's10', 's12', 's13', 's14', 's16', 's17']);
+const WHIP = new Set(['s1', 's3', 's5', 's6', 's7', 's8', 's9', 's10', 's12', 's13', 's14', 's16']);
 let TMP = null;
 function whip(t, c) {
-  if (!WHIP.has(c.id) || c.a === 0) return; const lt = t - c.a, k = seg(lt, 0, .26), z = seg(lt, 0, .4); if (k >= 1 && z >= 1) return;
+  if (!WHIP.has(c.id) || c.a === 0) return; const lt = t - c.a, k = seg(lt, 0, .4), z = seg(lt, 0, .55); if (k >= 1 && z >= 1) return;
   if (!TMP) { TMP = document.createElement('canvas'); TMP.width = W; TMP.height = H; } const x = TMP.getContext('2d'); x.clearRect(0, 0, W, H); x.drawImage(cv, 0, 0);
   const dir = CUT.indexOf(c) % 2 ? 1 : -1, dx = (1 - eOut(k)) * W * .5 * dir, sc = lerp(1.08, 1, eOut(z));
   g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#05040a'; g.fillRect(0, 0, W, H);
   const n = k < 1 ? 7 : 0; for (let i = n; i >= 0; i--) { g.globalAlpha = i ? .14 : 1; g.save(); g.translate(W / 2 + dx + i * 34 * dir * (1 - k), H / 2); g.scale(sc, sc); g.drawImage(TMP, -W / 2, -H / 2); g.restore(); }
   g.restore();
 }
+// ——————————————————— Pixel Zone logo: mark + 12-frame sting (anticipation → start → answer → chase → overtake → brake → return → meet → impact → reveal → logo) ———————————————————
+function para(x, y, w, h, col, a = 1) { const sl = h * .75; g.save(); g.globalAlpha *= a; g.fillStyle = col; g.beginPath(); g.moveTo(x - w / 2 + sl / 2, y - h / 2); g.lineTo(x + w / 2 + sl / 2, y - h / 2); g.lineTo(x + w / 2 - sl / 2, y + h / 2); g.lineTo(x - w / 2 - sl / 2, y + h / 2); g.closePath(); g.fill(); g.restore(); }
+function drawMark(cx, cy, sc, a = 1, text = 1) {
+  g.save(); g.globalAlpha *= a; g.translate(cx, cy); g.scale(sc, sc);
+  para(22, -98, 104, 70, CYAN); para(-22, 84, 104, 70, MAG);
+  if (text > 0) { g.globalAlpha *= text; g.fillStyle = '#ffffff'; g.font = '900 98px Montserrat'; g.textBaseline = 'alphabetic'; g.textAlign = 'right'; g.fillText('PIXEL', -26, 36); g.textAlign = 'left'; g.fillText('ZONE', 26, 36); }
+  g.restore();
+}
+function halftone(x0, y0, dx, dy, col, a) { g.save(); g.fillStyle = col; for (let i = 0; i < 14; i++) for (let j = 0; j < 10; j++) { const r = (1 - (i + j) / 22) * 7; if (r <= 0) continue; g.globalAlpha = a; g.beginPath(); g.arc(x0 + dx * i * 22, y0 + dy * j * 22, r, 0, 7); g.fill(); } g.restore(); }
+// keyframes [time, x, y, w, h] for the cyan and the magenta piece
+const KC = [[0, 200, 1120, 70, 46], [.1, 560, 900, 420, 260], [.2, 650, 760, 360, 220], [.3, 580, 820, 330, 200], [.4, 430, 1080, 320, 190], [.5, 360, 720, 250, 150], [.6, 420, 760, 220, 140], [.7, 498, 836, 166, 112], [1.15, 502, 862, 104, 70]];
+const KM = [[0, 770, 700, 70, 46], [.1, 1250, 560, 300, 180], [.2, 420, 1150, 320, 200], [.3, 380, 1060, 330, 200], [.4, 640, 800, 340, 200], [.5, 650, 1250, 250, 150], [.6, 560, 1180, 220, 140], [.7, 462, 1092, 166, 112], [1.15, 458, 1044, 104, 70]];
+function keyAt(K, lt) { lt = clamp(lt, 0, 1.15); let i = 0; while (i < K.length - 2 && lt > K[i + 1][0]) i++; const [t0, ...a] = K[i], [t1, ...b] = K[i + 1], k = eIO(clamp((lt - t0) / (t1 - t0))); return a.map((v, j) => lerp(v, b[j], k)); }
+function sting(lt) {
+  const light = lt >= .2 && lt < .5;
+  g.fillStyle = light ? '#f4efe6' : lin(g, 0, 0, 0, H, [[0, '#141a2e'], [1, '#0a1430']]); g.fillRect(0, 0, W, H); const hf = 1 - seg(lt, .95, 1.15);
+  if (light) { g.save(); g.fillStyle = '#0a1430'; g.translate(540, 960); g.rotate(-.32); [[-900, 60], [-520, 26], [640, 80], [980, 40]].forEach(([y, h]) => g.fillRect(-1200, y, 2400, h)); g.restore(); }
+  halftone(1060, 1900, -1, -1, lt < .5 ? CYAN : MAG, .5 * hf); halftone(20, 20, 1, 1, lt < .5 ? MAG : CYAN, lt > .5 ? .35 * hf : 0);
+  // pieces with motion-blur trails (echoes) and speed streaks
+  const piece = (K, col) => { const [x, y, w, h] = keyAt(K, lt), [px, py] = keyAt(K, lt - .09), v = Math.hypot(x - px, y - py) * .35;
+    if (v > 6 && lt < .75) { for (let i = 5; i >= 1; i--) { const [ex, ey, ew, eh] = keyAt(K, lt - i * .016); para(ex, ey, ew, eh, col, .14); }
+      let ang = Math.atan2(y - py, x - px); { const back = Math.abs(ang) > Math.PI / 2, base = back ? Math.PI : 0, d = ((ang - base + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; ang = base + clamp(d, -.35, .35); } g.save(); g.strokeStyle = col; g.lineCap = 'round'; for (let i = 0; i < 6; i++) { const off = (i - 2.5) * h * .22, len = Math.min(v * 4, 700) * (.5 + .5 * ((i * 37) % 10) / 10);
+        g.globalAlpha = .7; g.lineWidth = 4 + (i % 3) * 3; g.beginPath(); const ox = -Math.sin(ang) * off, oy = Math.cos(ang) * off; g.moveTo(x + ox - Math.cos(ang) * w * .4, y + oy - Math.sin(ang) * w * .4); g.lineTo(x + ox - Math.cos(ang) * (w * .4 + len), y + oy - Math.sin(ang) * (w * .4 + len)); g.stroke(); } g.restore(); }
+    para(x, y, w, h, col); };
+  if (lt < .78) { piece(KC, CYAN); piece(KM, MAG); }
+  // 08 meet: white flare between the two pieces
+  if (lt > .6 && lt < .79) { const k = Math.sin(clamp((lt - .6) / .19) * Math.PI); g.save(); g.globalCompositeOperation = 'lighter'; const gr = g.createLinearGradient(480 - 420, 0, 480 + 420, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.globalAlpha = k; g.fillRect(480 - 420 * k, 958, 840 * k, 5); g.shadowColor = '#fff'; g.shadowBlur = 40; g.fillRect(480 - 120, 957, 240, 7); g.restore(); }
+  // 09 impact / 10 reveal: burst from the edges, wordmark lands (1.45 → 1)
+  if (lt >= .78) { const kb = clamp((lt - .78) / .12), out = 1 - eOut(seg(lt, .95, 1.15));
+    if (out > 0) { g.save(); for (let i = 0; i < 16; i++) { const ang = i / 16 * Math.PI * 2 + .2, r0 = 1250, r1 = lerp(1250, 620 + (i % 3) * 90, eOut(kb)), wd = .07 + (i % 2) * .04;
+        g.fillStyle = [CYAN, MAG, '#ffffff'][i % 3]; g.globalAlpha = out; g.beginPath(); g.moveTo(480 + Math.cos(ang - wd) * r0, 960 + Math.sin(ang - wd) * r0); g.lineTo(480 + Math.cos(ang + wd) * r0, 960 + Math.sin(ang + wd) * r0); g.lineTo(480 + Math.cos(ang) * r1, 960 + Math.sin(ang) * r1); g.fill(); } g.restore(); }
+    const sc = lt < .95 ? lerp(1.6, 1.12, eOut(seg(lt, .78, .95))) : lerp(1.12, 1, eOut(seg(lt, .95, 1.15))); drawMark(480, 960, sc, 1, 1); }
+  if (lt > .9) push('logo', 'PIXEL ZONE', 110, 820, 850, 1080);
+}
 function stampOut(c) { const map = { s1: '12 OUT 2013', s2a: '12 OUT 2013', s2b: '19 OUT 2013', s2c: '02 NOV 2013', s3: '02 NOV 2013', s5: '03 FEV 2019', s6: '03 FEV 2019', s7: '18 NOV 2025', s8: '18 NOV 2025', s9: '18 NOV 2025', s10: '22 NOV 2025', s12: 'SÁB 07 MAR 2026' };
-  const txt = map[c.id]; if (!txt) return; g.save(); g.globalAlpha = .5; g.fillStyle = '#ffffff'; g.font = '600 30px "JetBrains Mono"'; g.textAlign = 'right'; g.fillText(txt, 1010, 190); g.restore(); }
+  const txt = map[c.id]; if (!txt) return; g.save(); g.globalAlpha = .5; g.fillStyle = '#ffffff'; g.font = '600 30px "JetBrains Mono"'; g.textAlign = 'right'; g.fillText(txt, 840, 285); g.restore(); }
 window.DUR = OUT;
 window.render = t => {
   TX.length = 0; const c = cutAt(t), ts = toSrc(t);
   const r = renderSrc(ts);
   whip(t, c);
+  if (c.id === 'logo') { sting(t - c.a); grain(t, .03); return; }
   if (c.id !== 's15') grain(t, r.grainAmt);
   stampOut(c);
   captions(t);
@@ -398,12 +451,14 @@ evS(28.15, 'pick'); evS(29.6, 'static'); ev(toOut(29.8), 'gameMusic', { d: 2.4, 
 [33.0, 33.8, 34.6].forEach(x => evS(x, 'lose')); for (let x = 26.8; x < 29.4; x += .1) ev(x, 'pencil');
 evS(43.3, 'notif'); ev(35.9, 'notif');
 for (let x = 41.0; x < 44.0; x += .22) ev(x, 'btn', { g: .5 }); ev(40.7, 'room', { d: 7.8 }); ev(45.2, 'laugh'); ev(46.9, 'laugh'); evS(62.3, 'heart');
-ev(49.7, 'chord'); ev(53.9, 'shimmer'); ev(54.5, 'impact'); ev(56.6, 'chime');
+ev(49.7, 'chord'); ev(53.9, 'shimmer');
+// logo sting (12-frame motion study): start, overtake, flare, impact; then the end card
+ev(54.58, 'whip'); ev(54.88, 'whip'); ev(55.0, 'whip'); ev(55.22, 'shimmer'); ev(55.3, 'impact'); ev(58.6, 'chime');
 ev(11.2, 'whoosh'); ev(29.6, 'whoosh');
 CUT.forEach(c => { if (WHIP.has(c.id) && c.a > 0) ev(c.a - .05, 'whip'); });
 VON.forEach(v => ev(v.t, 'vo', { id: v.id }));
 window.EV = EV.sort((a, b) => a.t - b.t);
-await Promise.all(['800 92px Outfit', '700 52px Outfit', 'italic 800 230px "Barlow Condensed"', '600 30px "JetBrains Mono"', '700 96px Caveat'].map(f => document.fonts.load(f)));
+await Promise.all(['900 60px Montserrat', '800 92px Outfit', '700 52px Outfit', 'italic 800 230px "Barlow Condensed"', '600 30px "JetBrains Mono"', '700 96px Caveat'].map(f => document.fonts.load(f)));
 LOGO = new Image(); LOGO.src = 'refs/logo-pixel-zone.png'; await LOGO.decode();
 DURS = await (await fetch('voices/dur.json')).json();
 WORDS = await (await fetch('voices/words.json')).json();
