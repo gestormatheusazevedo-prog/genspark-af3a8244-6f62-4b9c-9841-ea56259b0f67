@@ -110,5 +110,47 @@
   "voice": "pt-PT-DuarteNeural",
   "rate": "-2%",
   "pitch": "-8Hz"
+ },
+ {
+  "id": "p0",
+  "text": "Este salta. Este trava.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+10%",
+  "pitch": "+14Hz"
+ },
+ {
+  "id": "l0",
+  "text": "E qual é o botão de ganhar?",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+16%",
+  "pitch": "+75Hz"
+ },
+ {
+  "id": "p3",
+  "text": "Esse descobres sozinha.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+10%",
+  "pitch": "+14Hz"
+ },
+ {
+  "id": "n11",
+  "text": "Antes de cada corrida, o toque da sorte.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "n12",
+  "text": "E no fim, ela adormecia sempre no ombro dele.",
+  "voice": "pt-PT-DuarteNeural",
+  "rate": "+6%",
+  "pitch": "-8Hz"
+ },
+ {
+  "id": "l5",
+  "text": "Já descobri qual é o botão de ganhar.",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+4%",
+  "pitch": "+24Hz"
  }
 ]

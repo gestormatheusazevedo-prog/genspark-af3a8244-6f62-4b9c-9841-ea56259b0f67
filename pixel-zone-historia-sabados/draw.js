@@ -146,3 +146,43 @@ export function pad(g, x, y, s, o = {}) {
   g.restore();
 }
 export function heart(g, x, y, s, col = '#ff3d8b') { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = col; g.beginPath(); g.moveTo(0, 30); g.bezierCurveTo(-60, -10, -40, -60, 0, -30); g.bezierCurveTo(40, -60, 60, -10, 0, 30); g.fill(); g.restore(); }
+// seated, seen from the FRONT (on a sofa or a bean bag), holding a controller in the lap. s = scale (adult 1)
+// o.lean: the upper body tilts around the hips (rad, − = towards the left); o.tilt: extra tilt of the head;
+// o.pad: { glow } or false; o.reach: [x, y] the right hand goes there (pointing at the other one's controller, a hand on her head)
+// o.armAround: the left arm goes behind the person on the left (x) and the hand rests on her shoulder at [x, y]
+export function sitFront(g, x, y, s, spec, o = {}) {
+  const t = o.t || 0, pants = spec.pants || '#3a4466', bob = Math.sin(t * 2.2) * 2 * s, top = spec.top, sh = mixc(top, '#000000', .35);
+  for (const sx of [-1, 1]) { capsule(g, x + sx * 58 * s, y - 30 * s, x + sx * 66 * s, y + 210 * s, 70 * s, mixc(pants, '#ffffff', .04), mixc(pants, '#000000', .35));
+    g.fillStyle = '#ece6de'; rr(g, x + sx * 66 * s - 44 * s, y + 220 * s, 88 * s, 36 * s, 14 * s); g.fill();
+    blob(g, x + sx * 58 * s, y - 40 * s, 70 * s, 58 * s, mixc(pants, '#ffffff', .12), mixc(pants, '#000000', .3)); }
+  g.save(); g.translate(x, y - 60 * s); g.rotate(o.lean || 0); g.translate(-x, -(y - 60 * s));
+  const ty = y - 420 * s + bob, hx = x, hy = ty - 96 * s;
+  const L = spec.style === 'long' || spec.style === 'pony';
+  if (L) { g.fillStyle = lin(g, 0, hy - 90 * s, 0, hy + 240 * s, [[0, spec.hair], [1, mixc(spec.hair, '#000000', .35)]]); g.beginPath(); g.moveTo(hx - 92 * s, hy - 10 * s);
+    g.quadraticCurveTo(hx - 118 * s, hy + (spec.style === 'long' ? 170 : 90) * s, hx - 84 * s, hy + (spec.style === 'long' ? 250 : 120) * s); g.lineTo(hx + 84 * s, hy + (spec.style === 'long' ? 250 : 120) * s);
+    g.quadraticCurveTo(hx + 118 * s, hy + (spec.style === 'long' ? 170 : 90) * s, hx + 92 * s, hy - 10 * s); g.fill(); }
+  if (o.armAround) { const [ax, ay] = o.armAround; capsule(g, x - 100 * s, ty + 70 * s, ax, ay, 52 * s, top, sh); }
+  torso(g, x, ty + 30 * s, y - 40 * s, 120 * s, 108 * s, top);
+  if (spec.collar) { g.fillStyle = mixc(top, '#000000', .2); g.beginPath(); g.moveTo(x - 46 * s, ty + 30 * s); g.lineTo(x, ty + 80 * s); g.lineTo(x + 46 * s, ty + 30 * s); g.lineTo(x + 30 * s, ty + 24 * s); g.lineTo(x, ty + 56 * s); g.lineTo(x - 30 * s, ty + 24 * s); g.fill(); }
+  g.fillStyle = SKIN[1]; rr(g, x - 26 * s, ty - 14 * s, 52 * s, 54 * s, 18 * s); g.fill();
+  g.save(); g.translate(hx, hy + 80 * s); g.rotate(o.tilt || 0); g.translate(-hx, -(hy + 80 * s));
+  head(g, hx, hy, s);
+  for (const sx of [-1, 1]) { g.fillStyle = SKIN[1]; g.beginPath(); g.ellipse(hx + sx * 86 * s, hy + 12 * s, 10 * s, 15 * s, 0, 0, 7); g.fill(); }
+  g.fillStyle = lin(g, 0, hy - 100 * s, 0, hy, [[0, mixc(spec.hair, '#ffffff', .12)], [1, spec.hair]]); g.beginPath();
+  if (spec.style === 'short') g.ellipse(hx, hy - 44 * s, 90 * s, 62 * s, 0, Math.PI * .96, Math.PI * 2.04);
+  else { g.ellipse(hx, hy - 34 * s, 94 * s, 72 * s, 0, Math.PI * .98, Math.PI * 2.02); g.moveTo(hx - 94 * s, hy - 30 * s); g.quadraticCurveTo(hx - 40 * s, hy - 60 * s, hx + 30 * s, hy - 26 * s); g.quadraticCurveTo(hx + 70 * s, hy - 70 * s, hx + 94 * s, hy - 30 * s); }
+  g.fill(); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 4 * s; g.beginPath(); g.ellipse(hx - 20 * s, hy - 60 * s, 50 * s, 30 * s, -.3, Math.PI * 1.1, Math.PI * 1.6); g.stroke();
+  if (spec.style === 'pony') { g.fillStyle = spec.tie || '#ff5aa0'; g.beginPath(); g.ellipse(hx + 70 * s, hy - 70 * s, 16 * s, 12 * s, .4, 0, 7); g.fill(); }
+  g.restore();
+  const px = x, py = y - 150 * s;
+  if (o.pad !== false) pad(g, px, py, .62 * s, { glow: o.pad && o.pad.glow || 0 });
+  const rs = o.reachSide || 1, hands = [[px - 62 * s, py + 10 * s], [px + 62 * s, py + 10 * s]]; if (o.reach) hands[rs > 0 ? 1 : 0] = o.reach;
+  hands.forEach(([hx2, hy2], i) => { const sx = i ? 1 : -1; if (i === 0 && o.armAround) return;
+    const rch = o.reach && (i === 1) === (rs > 0), sx0 = x + sx * 108 * s, sy0 = ty + 70 * s;
+    const ex = rch ? (sx0 + hx2) / 2 + sx * 40 * s : x + sx * 150 * s, ey = rch ? (sy0 + hy2) / 2 + 60 * s : y - 170 * s; capsule(g, x + sx * 108 * s, ty + 70 * s, ex, ey, 54 * s, top, sh); capsule(g, ex, ey, hx2 - sx * 6 * s, hy2, 46 * s, top, sh);
+    blob(g, hx2, hy2, 26 * s, 24 * s, SKIN[0], SKIN[2]); });
+  if (o.armAround) { const [ax, ay] = o.armAround; blob(g, ax, ay, 26 * s, 24 * s, SKIN[0], SKIN[2]); }
+  g.restore();
+}
+
+export function handAt(g, x, y, s) { blob(g, x, y, 26 * s, 24 * s, SKIN[0], SKIN[2]); }

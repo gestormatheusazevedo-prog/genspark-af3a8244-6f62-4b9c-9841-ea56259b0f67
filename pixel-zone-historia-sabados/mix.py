@@ -38,31 +38,36 @@ def arp(t0, ch, step=.42, v=.22, pat=(0, 2, 3, 4, 3, 2)):
     for i, k in enumerate(pat): note(t0 + i * step, c[k], 1.8, v * (1 if i == 0 else .72), .1 if i % 2 else -.1)
 def melody(t0, notes, v=.2):
     for dt, n, d in notes: note(t0 + dt, n, d, v, .15)
-# 0–19.9: the Saturdays — warm, major, the ritual
+# 0–31.3: the Saturdays together — warm, major, the ritual (the buttons, the toque da sorte, asleep on his shoulder)
 P1 = ['C', 'G', 'Am', 'F']; t = .9
-for i in range(8): arp(t, P1[i % 4], .4, .19 + .02 * min(i, 3)); t += 2.4
+for i in range(12): arp(t, P1[i % 4], .4, (.19 + .02 * min(i, 3)) * (.75 if 12.0 < t < 18.0 else 1)); t += 2.4
 melody(7.4, [(0, 'E5', 1.2), (1.2, 'G5', 1.0), (2.4, 'E5', .8), (3.2, 'D5', 1.4)], .13)
-melody(14.4, [(0, 'C5', 1.0), (1.2, 'D5', 1.0), (2.4, 'E5', 2.0)], .12)
-# 19.9–33.4: the plans, the drawer — sparse, lower
-for i, ch in enumerate(['Am', 'F', 'Dm', 'Em', 'Am']): note(21.0 + i * 2.4, CH[ch][0], 3.0, .19, -.1); note(21.0 + i * 2.4 + .6, CH[ch][3], 2.4, .11, .1)
-note(31.4, 'A2', 2.6, .16); note(32.0, 'E4', 2.0, .09)
-# 33.4–43.0: 2026, the message — hopeful, a pad under it
-for i, ch in enumerate(['F', 'C', 'G', 'Am']): arp(34.8 + i * 2.1, ch, .38, .16); add(music, pad(m(CH[ch][2]) + 12, 2.4, .04), 34.8 + i * 2.1, 1, 0)
-melody(38.4, [(0, 'G4', 1.0), (1.0, 'A4', 1.0), (2.0, 'C5', 2.0)], .12)
-# 43.0–51.8: the Pixel Zone — fuller, the same race
-for i, ch in enumerate(['C', 'G', 'Am', 'F', 'C', 'G', 'F']):
-    t0 = 43.1 + i * 1.26; arp(t0, ch, .21, .2 + .02 * (i > 3), (0, 2, 3, 4, 3, 2)); add(music, pad(m(CH[ch][2]) + 12, 1.5, .05), t0, 1, 0)
-melody(45.6, [(0, 'E5', .6), (.63, 'G5', .6), (1.26, 'A5', 1.2), (2.52, 'G5', .6), (3.15, 'E5', .6), (3.78, 'D5', 1.2), (5.04, 'C5', 2.2)], .15)
-music_cut = 51.8
-# 53.2: one chord for the moral; 58.4: the brand chord on the logo impact
+melody(18.1, [(0, 'G5', .5), (.5, 'A5', .5), (1.0, 'C6', 1.6)], .11)
+melody(22.8, [(0, 'C5', 1.0), (1.2, 'D5', 1.0), (2.4, 'E5', 2.0)], .12)
+melody(25.8, [(0, 'E5', 1.4), (1.5, 'D5', 1.4), (3.0, 'C5', 2.4)], .1)
+# 31.3–44.8: the plans, the drawer — sparse, lower
+for i, ch in enumerate(['Am', 'F', 'Dm', 'Em', 'Am']): note(32.4 + i * 2.4, CH[ch][0], 3.0, .19, -.1); note(32.4 + i * 2.4 + .6, CH[ch][3], 2.4, .11, .1)
+note(42.8, 'A2', 2.6, .16); note(43.4, 'E4', 2.0, .09)
+# 44.8–54.4: 2026, the message — hopeful, a pad under it
+for i, ch in enumerate(['F', 'C', 'G', 'Am']): arp(46.2 + i * 2.1, ch, .38, .16); add(music, pad(m(CH[ch][2]) + 12, 2.4, .04), 46.2 + i * 2.1, 1, 0)
+melody(49.8, [(0, 'G4', 1.0), (1.0, 'A4', 1.0), (2.0, 'C5', 2.0)], .12)
+# 54.4–64.6: the Copo, the toque da sorte again, the Pixel Zone — fuller, the same race
+for i, ch in enumerate(['C', 'G', 'Am', 'F', 'C', 'G', 'Am', 'F']):
+    t0 = 54.5 + i * 1.26; arp(t0, ch, .21, .2 + .02 * (i > 3), (0, 2, 3, 4, 3, 2)); add(music, pad(m(CH[ch][2]) + 12, 1.5, .05), t0, 1, 0)
+melody(59.1, [(0, 'E5', .6), (.63, 'G5', .6), (1.26, 'A5', 1.2), (2.52, 'G5', .6), (3.15, 'E5', .6), (3.78, 'D5', 1.2)], .14)
+# 64.6–69.6: her head on his shoulder — slow again, the first melody comes back
+for i, ch in enumerate(['F', 'C', 'G']): arp(64.6 + i * 1.7, ch, .3, .15); add(music, pad(m(CH[ch][2]) + 12, 2.0, .05), 64.6 + i * 1.7, 1, 0)
+melody(64.7, [(0, 'E5', 1.2), (1.2, 'G5', 1.0), (2.4, 'E5', .8), (3.2, 'D5', 1.0), (4.2, 'C5', 1.6)], .12)
+music_cut = 69.7
+# 71.0: one chord for the moral; 76.2: the brand chord on the logo impact
 FIN = [('C2', .42), ('C3', .36), ('G3', .3), ('E4', .32), ('G4', .3), ('C5', .3)]
-for n, v in FIN: note(53.22, n, 5.0, v * .7, 0)
-for n, v in FIN: note(58.4, n, 5.4, v, 0)
-add(music, pad(m('C4'), 5.4, .08), 58.4, 1, 0); add(music, pad(m('G4'), 5.4, .06), 58.4, 1, 0)
+for n, v in FIN: note(71.02, n, 5.0, v * .7, 0)
+for n, v in FIN: note(76.2, n, 5.4, v, 0)
+add(music, pad(m('C4'), 5.4, .08), 76.2, 1, 0); add(music, pad(m('G4'), 5.4, .06), 76.2, 1, 0)
 print('piano…', flush=True)
 _r = S.render(pno, dur=(N + 8) / SR, master=False)[:N]; music[:len(_r)] += _r
 music = S.room(music, size=.55, mix=.2).astype(np.float32)
-a, b = int((music_cut - .05) * SR), int(53.15 * SR); music[a:b] *= np.linspace(1, 0, b - a)[:, None] if False else 0
+a, b = int((music_cut - .05) * SR), int(70.97 * SR); music[a:b] *= np.linspace(1, 0, b - a)[:, None] if False else 0
 music[a - int(.6 * SR):a] *= np.linspace(1, 0, int(.6 * SR))[:, None]
 
 # ———————— sounds of the situation ————————
@@ -100,7 +105,7 @@ for e in E:
     elif ty == 'shimmer': add(fx, shimmer(1.4, .35, 86), t, .6)
     elif ty == 'impact': add(fx, X.thump(.9, 48).astype(np.float32), t, .7); add(fx, X.whoosh(.6, .7).astype(np.float32), t - .45, .4)
     elif ty == 'chime': add(fx, blip([84, 88, 91, 96], .07, .14), t, .6)
-amb[int(52.0 * SR):int(53.2 * SR)] = 0; fx[int(52.1 * SR):int(53.2 * SR)] = 0
+amb[int(69.8 * SR):int(71.0 * SR)] = 0; fx[int(69.9 * SR):int(71.0 * SR)] = 0
 
 # ———————— voices ————————
 vo_spans = []

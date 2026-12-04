@@ -1,6 +1,6 @@
 // Pixel Zone · Histórias — "Sábados" (ficção). 1080×1920, ~64 s. Pai e filha: sábados de quinze em quinze dias,
 // a vida que os afasta e a reserva de 3 horas na Pixel Zone (Copo Gamer de oferta, uma por estação — oferta da loja pixelzone.pt).
-import { W, H, clamp, lerp, seg, eOut, eIO, spring, mixc, rr, lin, rad, texture, sitBack, standSide, standBack, sitSide, pad, heart } from './draw.js';
+import { W, H, clamp, lerp, seg, eOut, eIO, spring, mixc, rr, lin, rad, texture, sitBack, standSide, standBack, sitSide, sitFront, handAt, pad, heart } from './draw.js';
 const cv = document.getElementById('ov'); let g = cv.getContext('2d');
 const CYAN = '#00e5ff', MAG = '#ff00c8';
 const LEO8 = { top: '#4ec9a0', hair: '#3a2418', style: 'pony', tie: '#ff5aa0', pants: '#c9a57c' };
@@ -395,13 +395,99 @@ function endCard(t, T0) {
   if (lt > .7) push('end1', 'SAI DO SOFÁ.', 210, 300, 870, 720); if (lt > 2.2) push('end2', 'O JOGO É AQUI.', 210, 1010, 870, 1120); if (lt > 3.3) push('end3', 'Marca o teu pai', 290, 1184, 790, 1276);
 }
 
+// ——————————————————— v2: the two of them together ———————————————————
+// the sofa seen from the front (the TV is behind the camera and lights their faces). tod: day | night | pz (bean bags at the Pixel Zone)
+// o.kid / o.dad: options for sitFront; o.blanket 0..1; o.copo: the Copo Gamer on a little table in front
+const KX = 430, DX = 690, seatY = tod => tod === 'pz' ? [1330, 1345] : [1300, 1312]; // [dad, kid] hip line
+const kidPad = (tod, ks = .68) => [KX + 40 * ks, seatY(tod)[1] - 150 * ks], kidHead = (tod, ks = .68) => [KX + 10, seatY(tod)[1] - 600 * ks], dadRest = tod => [DX - 59, seatY(tod)[0] - 133];
+const blanketTop = b => lerp(1440, 1150, eOut(b));
+function sofaFront(t, o = {}) {
+  const tod = o.tod || 'day', kid = o.kidSpec || LEO8, dad = o.dadSpec || PAI, ks = o.ks || .68, ds = .95;
+  g.fillStyle = tod === 'day' ? '#d9bf9f' : tod === 'night' ? '#1b1f36' : '#0c0a18'; g.fillRect(-200, -200, W + 400, H + 400);
+  layer(() => {
+    if (tod === 'day') {
+      g.fillStyle = lin(g, 0, 0, 0, 1500, [[0, '#f1dfc6'], [1, '#d6ba98']]); g.fillRect(-200, -200, W + 400, 1700); texture(g, -200, 0, W + 400, 1500, .08);
+      g.fillStyle = '#fff6e4'; rr(g, -60, 240, 260, 560, 8); g.fill(); g.fillStyle = 'rgba(255,240,210,.7)'; g.fillRect(-60, 510, 260, 10); g.fillRect(64, 240, 10, 560);
+      [[430, 520, 200, 150, '#f0b070'], [680, 470, 150, 200, '#8ac0e0']].forEach(([x, y, w, h, c]) => { g.fillStyle = '#5a3e2c'; g.fillRect(x - w / 2 - 12, y - h / 2 - 12, w + 24, h + 24); g.fillStyle = lin(g, 0, y - h / 2, 0, y + h / 2, [[0, mixc(c, '#ffffff', .3)], [1, c]]); g.fillRect(x - w / 2, y - h / 2, w, h); });
+      g.fillStyle = '#4a3a4a'; g.beginPath(); g.ellipse(410, 520, 26, 30, 0, 0, 7); g.fill(); g.fillRect(380, 548, 60, 46); g.beginPath(); g.ellipse(462, 540, 16, 18, 0, 0, 7); g.fill(); g.fillRect(446, 556, 32, 36);
+      g.strokeStyle = '#3a3030'; g.lineWidth = 8; g.beginPath(); g.moveTo(1000, 1400); g.lineTo(1000, 560); g.stroke(); g.fillStyle = '#f4e0b0'; g.beginPath(); g.moveTo(930, 600); g.lineTo(1070, 600); g.lineTo(1040, 480); g.lineTo(960, 480); g.fill();
+      g.fillStyle = '#4a8a5a'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(70 + Math.cos(i) * 40, 1200 - i * 40, 70, 24, -.6 + i * .25, 0, 7); g.fill(); }
+    } else if (tod === 'night') {
+      g.fillStyle = lin(g, 0, 0, 0, 1500, [[0, '#2c3252'], [1, '#1a1e34']]); g.fillRect(-200, -200, W + 400, 1700); texture(g, -200, 0, W + 400, 1500, .08);
+      g.fillStyle = '#0c1026'; rr(g, -40, 260, 260, 520, 8); g.fill(); for (let i = 0; i < 12; i++) { g.fillStyle = `rgba(255,220,150,${.4 + (i % 3) * .2})`; g.fillRect(-10 + (i * 53) % 210, 420 + (i * 41) % 300, 10, 14); }
+      g.strokeStyle = '#2a2a3a'; g.lineWidth = 8; g.beginPath(); g.moveTo(1000, 1400); g.lineTo(1000, 560); g.stroke(); g.fillStyle = '#ffd890'; g.beginPath(); g.moveTo(930, 600); g.lineTo(1070, 600); g.lineTo(1040, 480); g.lineTo(960, 480); g.fill();
+      g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, 1000, 560, 20, 620, [[0, 'rgba(255,190,110,.35)'], [1, 'rgba(255,190,110,0)']]); g.fillRect(300, 0, 900, 1400); g.restore();
+    } else {
+      g.fillStyle = lin(g, 0, 0, 0, 1500, [[0, '#1c1434'], [1, '#0e0a1c']]); g.fillRect(-200, -200, W + 400, 1700);
+      for (let i = 0; i < 40; i++) { const x = (i * 97) % 1300 - 110, y = 40 + (i * 53) % 220; g.fillStyle = ['#cfe8ff', '#9ad6ff', '#e8f4ff', '#7ab8ff'][i % 4]; g.globalAlpha = .8; g.beginPath(); g.ellipse(x, y, 100, 64, 0, 0, 7); g.fill(); } g.globalAlpha = 1;
+      g.save(); g.shadowColor = MAG; g.shadowBlur = 40; g.fillStyle = MAG; g.fillRect(-200, 330, W + 400, 10); g.shadowColor = CYAN; g.fillStyle = CYAN; g.fillRect(-200, 1180, W + 400, 6); g.restore();
+      for (let i = 0; i < 5; i++) { g.fillStyle = '#241c3e'; rr(g, 60 + i * 200, 560, 160, 200, 12); g.fill(); pad(g, 140 + i * 200, 660, .4, { glow: .4 + .3 * Math.sin(t * 2 + i) }); }
+    }
+    // the TV light on the wall behind them
+    const fl = .5 + .5 * Math.sin(t * 7) * Math.sin(t * 3.1);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, 560, 1000, 40, 700, [[0, tod === 'day' ? 'rgba(120,170,255,.08)' : `rgba(90,150,255,${.14 + .08 * fl})`], [1, 'rgba(0,0,0,0)']]); g.fillRect(-200, 200, W + 400, 1500); g.restore();
+  }, { blur: o.bgBlur ?? 6 });
+  // floor
+  g.fillStyle = tod === 'day' ? lin(g, 0, 1560, 0, 2000, [[0, '#b07c52'], [1, '#8a5c3a']]) : tod === 'night' ? '#141828' : '#0a0814'; g.fillRect(-200, 1560, W + 400, 700);
+  if (tod === 'pz') { g.save(); g.globalAlpha = .5; g.strokeStyle = MAG; g.lineWidth = 3; for (let i = -6; i < 8; i++) { g.beginPath(); g.moveTo(540 + i * 60, 1560); g.lineTo(540 + i * 220, 2200); g.stroke(); } g.restore(); }
+  // the sofa (or the bean bags)
+  if (tod !== 'pz') { const c = tod === 'day' ? '#6a8aa0' : '#38445e';
+    g.fillStyle = lin(g, 0, 900, 0, 1400, [[0, mixc(c, '#ffffff', .12)], [1, mixc(c, '#000000', .25)]]); rr(g, 150, 900, 780, 520, 70); g.fill();
+    for (const x of [300, 560, 780]) { g.fillStyle = 'rgba(0,0,0,.08)'; rr(g, x - 10, 930, 20, 380, 10); g.fill(); }
+    g.fillStyle = lin(g, 0, 1290, 0, 1480, [[0, mixc(c, '#ffffff', .2)], [1, mixc(c, '#000000', .15)]]); rr(g, 120, 1290, 840, 190, 40); g.fill();
+    g.fillStyle = mixc(c, '#000000', .3); rr(g, 130, 1470, 820, 90, 20); g.fill(); g.fillStyle = '#3a2a20'; g.fillRect(170, 1555, 30, 30); g.fillRect(880, 1555, 30, 30);
+    for (const x of [100, 980]) { g.fillStyle = lin(g, x - 70, 0, x + 70, 0, [[0, mixc(c, '#ffffff', .1)], [1, mixc(c, '#000000', .25)]]); rr(g, x - 70, 1060, 140, 470, 50); g.fill(); }
+    if (tod === 'day') { g.fillStyle = '#e8b84a'; rr(g, 170, 1120, 150, 150, 30); g.fill(); }
+  } else { for (const [x, c, y] of [[KX, '#3a5ad8', 1450], [DX, '#d83a5a', 1440]]) { g.fillStyle = rad(g, x - 60, y - 160, 20, 320, [[0, mixc(c, '#ffffff', .25)], [1, mixc(c, '#000000', .45)]]); g.beginPath(); g.ellipse(x, y, 230, 230, 0, 0, 7); g.fill(); } }
+  const shadow = (x, y, rx) => { g.save(); g.fillStyle = rad(g, x, y, 0, rx, [[0, 'rgba(0,0,0,.35)'], [1, 'rgba(0,0,0,0)']]); g.beginPath(); g.ellipse(x, y, rx, rx * .25, 0, 0, 7); g.fill(); g.restore(); };
+  shadow(KX, 1570, 200); shadow(DX, 1565, 250);
+  const [dy, ky] = seatY(tod);
+  soft(() => sitFront(g, DX, dy, ds, dad, { t, ...(o.dad || {}) }))();
+  soft(() => sitFront(g, KX, ky, ks, kid, { t: t + .6, ...(o.kid || {}) }))();
+  // the blanket he pulls over her
+  if (o.blanket > 0) { const k = eOut(o.blanket), top = blanketTop(o.blanket), bot = 1500; g.save(); g.fillStyle = lin(g, 0, top, 0, bot, [[0, '#e0927a'], [1, '#a85a4a']]);
+    g.beginPath(); g.moveTo(KX - 170, bot); g.bezierCurveTo(KX - 190, bot - 120, KX - 150, top + 60, KX - 90, top + 20); g.quadraticCurveTo(KX + 10, top - 26 + 10 * k, KX + 120, top + 10); g.bezierCurveTo(KX + 170, top + 60, KX + 150, bot - 100, KX + 190, bot); g.quadraticCurveTo(KX, bot + 30, KX - 170, bot); g.fill();
+    g.strokeStyle = 'rgba(120,40,30,.35)'; g.lineWidth = 6; g.lineCap = 'round'; for (const [a, b] of [[-90, -60], [-10, 10], [70, 90]]) { g.beginPath(); g.moveTo(KX + a, top + 40); g.quadraticCurveTo(KX + a - 20, (top + bot) / 2, KX + b, bot - 10); g.stroke(); }
+    g.strokeStyle = 'rgba(255,240,220,.6)'; g.lineWidth = 8; g.beginPath(); g.moveTo(KX - 90, top + 22); g.quadraticCurveTo(KX + 10, top - 22 + 10 * k, KX + 120, top + 12); g.stroke(); g.restore(); }
+  if (o.dad && o.dad.reach) handAt(g, o.dad.reach[0], o.dad.reach[1], ds);
+  if (o.copo && COPO) { const cx = 950, cy = 1330; g.fillStyle = '#16121f'; g.beginPath(); g.ellipse(cx, cy, 110, 30, 0, 0, 7); g.fill(); g.fillRect(cx - 12, cy, 24, 260); g.strokeStyle = 'rgba(255,0,200,.6)'; g.lineWidth = 3; g.beginPath(); g.ellipse(cx, cy, 110, 30, 0, Math.PI, 7); g.stroke();
+    const ch = 330, cw = ch * COPO.width / COPO.height; g.drawImage(COPO, cx - cw / 2, cy + 10 - ch, cw, ch); }
+  // the TV light on their faces (screen blend, flickers)
+  const fl = .5 + .5 * Math.sin(t * 7) * Math.sin(t * 3.1), tvc = tod === 'pz' ? (Math.sin(t * 1.7) > 0 ? '0,229,255' : '255,0,200') : '110,170,255';
+  g.save(); g.globalCompositeOperation = 'screen'; g.fillStyle = rad(g, 560, 1050, 60, 620, [[0, `rgba(${tvc},${(tod === 'day' ? .06 : .16) + .06 * fl})`], [1, `rgba(${tvc},0)`]]); g.fillRect(0, 300, W, 1500); g.restore();
+  if (tod === 'night') { g.fillStyle = 'rgba(8,12,30,.22)'; g.fillRect(-200, -200, W + 400, H + 400); }
+}
+// the toque da sorte: two fists, a small one and a big one; o.first = who reaches first, o.hit = lt of the touch; bg drawn blurred behind
+function fists(t, lt, o) {
+  layer(() => o.bg(), { blur: 18 }); g.fillStyle = 'rgba(8,6,18,.35)'; g.fillRect(0, 0, W, H);
+  const hit = o.hit, cx = 540, cy = 960;
+  const fist = (side, r, col, arrive, wait) => { // side −1 = from the left
+    let k = eOut(seg(lt, arrive, hit)); if (wait) { const a = eOut(seg(lt, arrive, arrive + .5)) * .72, b = eOut(seg(lt, hit - .45, hit)); k = a + (1 - a) * b; }
+    const rec = lt > hit ? Math.sin(seg(lt, hit, hit + .35) * Math.PI) * 16 : 0;
+    const fx = lerp(side * 900, side * r * .98, k) + cx + side * rec, fy = cy + (side < 0 ? 18 : -6) + Math.sin(t * 3 + side) * 4;
+    capsule2(fx + side * r * .5, fy + 30, fx + side * 760, fy + 300, r * 1.1, col);
+    g.save(); g.translate(fx, fy); g.scale(-side, 1);
+    g.fillStyle = 'rgba(0,0,0,.25)'; rr(g, -r + 8, -r * .8 + 14, r * 2, r * 1.7, r * .55); g.fill();
+    g.fillStyle = lin(g, 0, -r, 0, r, [[0, '#ffffff'], [.5, '#e4e3ea'], [1, '#a9a7b8']]); rr(g, -r, -r * .8, r * 2, r * 1.7, r * .55); g.fill();
+    g.strokeStyle = 'rgba(150,146,170,.6)'; g.lineWidth = r * .05; for (let i = 1; i < 4; i++) { g.beginPath(); g.moveTo(-r * .92, -r * .8 + i * r * .42); g.quadraticCurveTo(-r * .6, -r * .76 + i * r * .42, -r * .3, -r * .8 + i * r * .42); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(-r * .2, -r * .5, r * .45, r * .14, -.1, 0, 7); g.fill(); g.restore(); };
+  fist(-1, o.kr, o.kc, o.first === 'kid' ? .15 : .55, o.first === 'dad');
+  fist(1, o.dr, o.dc, o.first === 'kid' ? .55 : .15, o.first === 'kid');
+  if (lt > hit) { const k = seg(lt, hit, hit + .6), e = eOut(k);
+    g.save(); g.globalCompositeOperation = 'lighter'; g.fillStyle = rad(g, cx, cy, 0, 300, [[0, `rgba(255,255,255,${.7 * (1 - k)})`], [1, 'rgba(255,255,255,0)']]); g.fillRect(0, 0, W, H);
+    g.strokeStyle = `rgba(0,229,255,${1 - k})`; g.lineWidth = 10 * (1 - k); g.beginPath(); g.arc(cx, cy, 60 + 320 * e, 0, 7); g.stroke();
+    g.strokeStyle = `rgba(255,0,200,${.8 * (1 - k)})`; g.lineWidth = 6 * (1 - k); g.beginPath(); g.arc(cx, cy, 40 + 220 * e, 0, 7); g.stroke();
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + .2, d = 80 + 360 * e; g.fillStyle = i % 2 ? `rgba(0,229,255,${1 - k})` : `rgba(255,0,200,${1 - k})`; g.fillRect(cx + Math.cos(a) * d - 9, cy + Math.sin(a) * d - 9, 18, 18); }
+    g.restore(); }
+}
+function capsule2(x1, y1, x2, y2, w, col) { g.save(); g.lineCap = 'round'; for (const [c, lw, ox] of [[mixc(col, '#000000', .35), w, 0], [col, w * .8, -w * .06], [mixc(col, '#ffffff', .25), w * .25, -w * .2]]) { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1 + ox); g.lineTo(x2, y2 + ox); g.stroke(); } g.restore(); }
 // ——————————————————— the timeline ———————————————————
 export const SHOTS = [
-  ['s1', 0, 3.4], ['s2', 3.4, 7.2], ['s3', 7.2, 12.2], ['s4a', 12.2, 12.9], ['s4b', 12.9, 13.6], ['s4c', 13.6, 14.3], ['s5', 14.3, 17.2], ['s6', 17.2, 19.9],
-  ['w22', 19.9, 21.1], ['s7', 21.1, 23.6], ['s8', 23.6, 27.6], ['s9', 27.6, 29.2], ['s10', 29.2, 31.4], ['s11', 31.4, 33.4], ['w26', 33.4, 34.6],
-  ['s12', 34.6, 37.6], ['s13', 37.6, 43.0], ['s14', 43.0, 45.2], ['s15', 45.2, 52.2], ['blk', 52.2, 53.2], ['s16', 53.2, 57.6], ['logo', 57.6, 58.75], ['s17', 58.75, 63.85],
+  ['s1', 0, 3.4], ['s2', 3.4, 7.2], ['s3', 7.2, 12.2], ['b1', 12.2, 17.9], ['b2', 17.9, 20.6], ['s4a', 20.6, 21.3], ['s4b', 21.3, 22.0], ['s4c', 22.0, 22.7], ['s5', 22.7, 25.6], ['b3', 25.6, 28.6], ['s6', 28.6, 31.3],
+  ['w22', 31.3, 32.5], ['s7', 32.5, 35.0], ['s8', 35.0, 39.0], ['s9', 39.0, 40.6], ['s10', 40.6, 42.8], ['s11', 42.8, 44.8], ['w26', 44.8, 46.0],
+  ['s12', 46.0, 49.0], ['s13', 49.0, 54.4], ['s14', 54.4, 56.6], ['b4', 56.6, 59.0], ['s15', 59.0, 64.6], ['b5', 64.6, 70.0], ['blk', 70.0, 71.0], ['s16', 71.0, 75.4], ['logo', 75.4, 76.55], ['s17', 76.55, 81.65],
 ].map(([id, a, b]) => ({ id, a, b }));
-const OUT = 63.85, CUT = SHOTS;
+const OUT = 81.65, CUT = SHOTS;
 const shotAt = t => SHOTS.find(s => t >= s.a && t < s.b) || SHOTS[SHOTS.length - 1];
 const CAL_CROSS = { month: 'abr19', circ: [[6, -2], [20, -2]], cross: [14, 15, 16, 17, 18, 19].map((d, i) => [d, .15 + i * .3]), glow: 20, z: 1.5, fx: 540, fy: 880 };
 const BLANK = ['jan23', 'jun24', 'dez25'];
@@ -416,6 +502,19 @@ function renderSrc(t) {
   if (s.id === 's1') doorway(t, lt);
   else if (s.id === 's2') calendar(t, lt, { month: 'abr19', circ: [[6, .5], [20, 1.7]], z: lerp(1, 1.06, eIO(seg(lt, 0, 3.8))) });
   else if (s.id === 's3') { const k = eIO(seg(lt, 0, 4.4)); cam(lerp(2.3, 1, k), 540, lerp(755, 980, k), () => room('flat', '#4ec9a0', { lead: Math.sin(t * 1.3) * .4 })); }
+  else if (s.id === 'b1') { // he teaches her the buttons; "qual é o de ganhar?"; a hand on her head
+    const z = lerp(1.22, 1.42, eIO(seg(lt, 0, 5.7))), press = lt < 2.4 ? eOut(seg(lt, .1, .5)) : 1 - eOut(seg(lt, 2.4, 2.8)), onHead = eOut(seg(lt, 4.15, 4.6));
+    const kp = kidPad('day'), hd = kidHead('day'), rp = dadRest('day'), reach = onHead > 0 ? [lerp(kp[0], hd[0], onHead), lerp(kp[1], hd[1], onHead)] : [lerp(rp[0], kp[0], press), lerp(rp[1], kp[1], press)];
+    const look = eOut(seg(lt, 2.6, 3.0)), tap = (Math.abs(lt - .7) < .15 || Math.abs(lt - 1.6) < .15) ? 1 : .2 * press;
+    cam(z, 570, 1100, () => sofaFront(t, { tod: 'day', kid: { pad: { glow: tap }, tilt: .16 * look, lean: .04 * look }, dad: { reach, reachSide: -1, tilt: -.06 * (press + onHead) } })); }
+  else if (s.id === 'b2') { fists(t, lt, { hit: 1.55, first: 'dad', kr: 70, dr: 100, kc: LEO8.top, dc: PAI.top, bg: () => cam(1.3, 560, 1080, () => sofaFront(t, { tod: 'day' })) }); grainAmt = .08; }
+  else if (s.id === 'b3') { // she falls asleep on his shoulder; he pulls the blanket over her
+    const z = lerp(1.18, 1.32, eIO(seg(lt, 0, 3))), bl = seg(lt, .4, 1.8);
+    cam(z, 570, 1100, () => sofaFront(t, { tod: 'night', kid: { lean: .24, tilt: .12 }, dad: { tilt: -.1 * eOut(seg(lt, 1.6, 2.2)), reach: (() => { const r = dadRest('night'), k = eOut(seg(lt, .15, .45)); return [lerp(r[0], KX + 115, k), lerp(r[1], blanketTop(bl) + 12, k)]; })(), reachSide: -1 }, blanket: bl })); }
+  else if (s.id === 'b4') { fists(t, lt, { hit: 1.75, first: 'kid', kr: 86, dr: 100, kc: LEO18.top, dc: PAI26.top, bg: () => cam(1.3, 560, 1080, () => sofaFront(t, { tod: 'pz', kidSpec: LEO18, dadSpec: PAI26, ks: .86 })) }); grainAmt = .06; }
+  else if (s.id === 'b5') { // at the Pixel Zone: she rests her head on his shoulder — "já descobri qual é o botão de ganhar"
+    const z = lerp(1.08, 1.24, eIO(seg(lt, 0, 5.4))), ln = eIO(seg(lt, .5, 1.4)), dt = eIO(seg(lt, 1.3, 2.0));
+    cam(z, 640, 1140, () => sofaFront(t, { tod: 'pz', kidSpec: LEO18, dadSpec: PAI26, ks: .86, copo: true, kid: { lean: .19 * ln, tilt: .1 * ln, pad: { glow: .3 } }, dad: { tilt: -.12 * dt, pad: { glow: .3 } } })); grainAmt = .06; }
   else if (s.id.startsWith('s4')) { const i = { s4a: 0, s4b: 1, s4c: 2 }[s.id]; cam(1, 540, 980, () => room(['flat', 'dusk', 'flat'][i], ['#4ec9a0', '#ff8a5a', '#9a7aff'][i], { lead: [.5, -.3, .2][i] + Math.sin(t * 2) * .1 })); }
   else if (s.id === 's5') { const fk = seg(lt, .4, 1.9), lead = lerp(.55, -.45, eIO(seg(lt, 1.0, 1.9))); cam(2.25, 540, 755, () => room('flat', '#9a7aff', { lead, finish: fk, banner: lt > 1.95 ? '1.º LEONOR' : '', bannerK: eOut(seg(lt, 1.95, 2.2)) })); }
   else if (s.id === 's6') calendar(t, lt, CAL_CROSS);
@@ -429,12 +528,12 @@ function renderSrc(t) {
   else if (s.id === 's12') fatherNight(t, lt, eOut(seg(lt, 1.9, 2.2)));
   else if (s.id === 's13') phone(t, lt, CHAT_B);
   else if (s.id === 's14') { copoClose(t, lt); grainAmt = .06; }
-  else if (s.id === 's15') { grainAmt = .06; const z = lerp(1.3, 1.04, eIO(seg(lt, 0, 6.6))), drift = lt * 12;
-    const paiTurn = eOut(seg(t, 46.5, 46.9)) * (1 - eOut(seg(t, 48.2, 48.6))), leoTurn = eOut(seg(t, 48.3, 48.7)) * (1 - eOut(seg(t, 51.0, 51.5)));
+  else if (s.id === 's15') { grainAmt = .06; const z = lerp(1.3, 1.04, eIO(seg(lt, 0, 5.6))), drift = lt * 12;
+    const paiTurn = eOut(seg(lt, .2, .6)) * (1 - eOut(seg(lt, 1.8, 2.2))), leoTurn = eOut(seg(lt, 1.9, 2.3)) * (1 - eOut(seg(lt, 4.9, 5.3)));
     cam(z, clamp(545 + drift, 540 / z, W - 540 / z), Math.min(1180 - drift * .5, H - 960 / z), () => pixelZone(t, { duo: true, race: true, paiTurn, leoTurn })); }
   else if (s.id === 'blk') { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); grainAmt = 0; }
-  else if (s.id === 's16') { moral(t, 53.6); grainAmt = .05; }
-  else if (s.id === 's17') { endCard(t, 58.75); grainAmt = .04; }
+  else if (s.id === 's16') { moral(t, 71.4); grainAmt = .05; }
+  else if (s.id === 's17') { endCard(t, 76.55); grainAmt = .04; }
   if (s.id === 's13' && lt > .6 && lt < .6 + 4 / 24) glitch(1 - (lt - .6) * 6);
   if (s.id.startsWith('w')) grainAmt = .1;
   return { s, grainAmt };
@@ -442,15 +541,18 @@ function renderSrc(t) {
 // the voices (kinetic captions word by word); key = the word that glows; phone = the text is on the phone screen
 export const VON = [
   { id: 'l1', t: .15, who: 'Leonor', col: CYAN, key: 'comando!' }, { id: 'n1', t: 3.6, key: 'quinze' }, { id: 'n2', t: 7.4, key: 'corrida.' },
-  { id: 'p1', t: 14.4, who: 'Pai', col: MAG, key: 'última,' }, { id: 'n3', t: 17.4, key: 'riscava' }, { id: 'n4', t: 21.3, key: 'planos.' },
-  { id: 'l2', t: 23.8, who: 'Leonor', col: CYAN, phone: true }, { id: 'n5', t: 27.7, key: 'também' }, { id: 'n6', t: 29.4, key: 'gaveta.' },
-  { id: 'n7', t: 34.8, key: 'vibrou.' }, { id: 'l3', t: 38.4, who: 'Leonor', col: CYAN, phone: true }, { id: 'n8', t: 43.3, key: 'Gamer' },
-  { id: 'p2', t: 46.6, who: 'Pai', col: MAG, key: 'botões?' }, { id: 'l4', t: 48.4, who: 'Leonor', col: CYAN, key: 'ganhar.' },
-  { id: 'n9', t: 53.6, moral: true }, { id: 'n10', t: 59.1, end: true },
+  { id: 'p0', t: 12.4, who: 'Pai', col: MAG, key: 'salta.' }, { id: 'l0', t: 14.8, who: 'Leonor', col: CYAN, key: 'ganhar?' }, { id: 'p3', t: 16.35, who: 'Pai', col: MAG, key: 'sozinha.' },
+  { id: 'n11', t: 18.05, key: 'sorte.' }, { id: 'p1', t: 22.8, who: 'Pai', col: MAG, key: 'última,' }, { id: 'n12', t: 25.75, key: 'ombro' },
+  { id: 'n3', t: 28.8, key: 'riscava' }, { id: 'n4', t: 32.7, key: 'planos.' },
+  { id: 'l2', t: 35.2, who: 'Leonor', col: CYAN, phone: true }, { id: 'n5', t: 39.1, key: 'também' }, { id: 'n6', t: 40.8, key: 'gaveta.' },
+  { id: 'n7', t: 46.2, key: 'vibrou.' }, { id: 'l3', t: 49.8, who: 'Leonor', col: CYAN, phone: true }, { id: 'n8', t: 54.7, key: 'Gamer' },
+  { id: 'p2', t: 59.3, who: 'Pai', col: MAG, key: 'botões?' }, { id: 'l4', t: 61.0, who: 'Leonor', col: CYAN, key: 'ganhar.' },
+  { id: 'l5', t: 66.3, who: 'Leonor', col: CYAN, key: 'ganhar.' },
+  { id: 'n9', t: 71.4, moral: true }, { id: 'n10', t: 76.9, end: true },
 ];
 let WORDS = {};
 // hand-made card breaks where the automatic split reads badly (words per card)
-const SPLIT = { l1: [1, 4], n1: [5, 5], n2: [4, 5], p1: [2, 3], n3: [2, 6], n4: [3, 4], n6: [6, 3], n7: [6, 3], n8: [2, 5, 4], p2: [5], l4: [1, 6] };
+const SPLIT = { l1: [1, 4], n1: [5, 5], n2: [4, 5], p1: [2, 3], n3: [2, 6], n4: [3, 4], n6: [6, 3], n7: [6, 3], n8: [2, 5, 4], p2: [5], l4: [1, 6], p0: [2, 2], l0: [3, 3], p3: [3], n11: [4, 4], n12: [4, 5], l5: [2, 5] };
 function cards(ws, lim = 6) { // split a line into cards of up to 6 words, preferring to break after punctuation
   const out = []; let cur = [];
   ws.forEach((w, i) => { cur.push(w); const left = ws.length - i - 1, punct = /[,.!?…]$/.test(w[0]);
@@ -480,7 +582,7 @@ function captions(t) {
     g.restore(); if (out > .99 && t > v.t + card[card.length - 1][1] + .4) push('cap_' + v.id + '_' + ci, items.map(o => o.w).join(' '), 90, yb - 70, 850, yb + rows.length * lh - 50); }
 }
 // whip transitions: the new shot slides in fast with a directional motion-blur trail, then a small zoom punch
-const WHIP = new Set(['s2', 's3', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14', 's15', 's16']);
+const WHIP = new Set(['s2', 's3', 'b1', 'b2', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 's13', 's14', 'b4', 's15', 's16']);
 let TMP = null;
 function whip(t, c) {
   if (!WHIP.has(c.id) || c.a === 0) return; const lt = t - c.a, k = seg(lt, 0, .4), z = seg(lt, 0, .55); if (k >= 1 && z >= 1) return;
@@ -535,7 +637,7 @@ function post(c) {
   g.globalCompositeOperation = 'multiply'; g.fillStyle = rad(g, W / 2, H * .46, H * .32, H * .78, [[0, 'rgba(255,255,255,1)'], [1, 'rgba(70,60,90,1)']]); g.globalAlpha = .55; g.fillRect(0, 0, W, H); g.restore();
 }
 
-function stampOut(c) { const map = { s1: 'SÁB 06 ABR 2019', s3: 'SÁB 06 ABR 2019', s4a: 'SÁB 20 ABR 2019', s4b: 'SÁB 04 MAI 2019', s4c: 'SÁB 18 MAI 2019', s5: 'SÁB 18 MAI 2019', s7: 'SEX 14 OUT 2022', s10: '2024', s12: 'SÁB 07 MAR 2026' };
+function stampOut(c) { const map = { s1: 'SÁB 06 ABR 2019', s3: 'SÁB 06 ABR 2019', s4a: 'SÁB 20 ABR 2019', s4b: 'SÁB 04 MAI 2019', s4c: 'SÁB 18 MAI 2019', s5: 'SÁB 18 MAI 2019', b1: 'SÁB 06 ABR 2019', b3: 'SÁB 18 MAI 2019', s15: 'SÁB 14 MAR 2026', s7: 'SEX 14 OUT 2022', s10: '2024', s12: 'SÁB 07 MAR 2026' };
   const txt = map[c.id]; if (!txt) return; g.save(); g.globalAlpha = .5; g.fillStyle = '#ffffff'; g.font = '600 30px "JetBrains Mono"'; g.textAlign = 'right'; g.fillText(txt, 840, 285); g.restore(); }
 window.DUR = OUT;
 window.render = t => {
@@ -547,8 +649,8 @@ window.render = t => {
   if (c.id !== 'blk') grain(t, r.grainAmt);
   stampOut(c);
   captions(t);
-  if (t > 51.8 && t < 52.2) { g.fillStyle = `rgba(0,0,0,${seg(t, 51.8, 52.2)})`; g.fillRect(0, 0, W, H); }
-  if (t >= 53.2 && t < 53.5) { g.fillStyle = `rgba(0,0,0,${1 - seg(t, 53.2, 53.5)})`; g.fillRect(0, 0, W, H); }
+  if (t > 69.6 && t < 70.0) { g.fillStyle = `rgba(0,0,0,${seg(t, 69.6, 70.0)})`; g.fillRect(0, 0, W, H); }
+  if (t >= 71.0 && t < 71.3) { g.fillStyle = `rgba(0,0,0,${1 - seg(t, 71.0, 71.3)})`; g.fillRect(0, 0, W, H); }
 };
 window.TEXTS = () => TX.map(({ id, text, x0, y0, x1, y1 }) => ({ id, text, x0, y0, x1, y1 }));
 window.CUES = () => VON.map((v, i) => ({ t0: v.t, t1: Math.min(v.t + (DURS[v.id] || 2) + .45, VON[i + 1] ? VON[i + 1].t - .05 : OUT), text: (WORDS[v.id] || []).map(w => w[0]).join(' ') }));
@@ -557,21 +659,25 @@ const EV = [];
 const ev = (t, type, o = {}) => { if (t != null) EV.push({ t: +t.toFixed(3), type, ...o }); };
 ev(.05, 'door'); ev(.5, 'pick');
 ev(3.9, 'pencil'); for (let x = 3.95; x < 4.5; x += .08) ev(x, 'pencil'); for (let x = 5.15; x < 5.7; x += .08) ev(x, 'pencil');
-ev(7.2, 'gameMusic', { d: 10.0 }); for (let x = 7.6; x < 16.9; x += .27) ev(x, 'btn', { g: .6 });
-ev(16.35, 'chime'); ev(16.6, 'laugh');
-for (let i = 0; i < 6; i++) for (let x = 0; x < .28; x += .07) ev(17.2 + .15 + i * .3 + x, 'pencil');
-ev(19.9, 'whoosh');
-ev(23.95, 'notif'); ev(26.6, 'notif');
-for (let x = 27.75; x < 28.1; x += .07) ev(x, 'pencil'); for (let x = 28.35; x < 28.7; x += .07) ev(x, 'pencil');
-ev(29.3, 'door', { g: .5 });
-ev(31.9, 'whip'); ev(32.55, 'whip');
-ev(33.4, 'whoosh');
-ev(36.55, 'notif'); ev(36.85, 'notif');
-ev(38.2, 'notif'); ev(38.3, 'static', { g: .4 });
-ev(43.05, 'shimmer'); ev(43.3, 'chime');
-ev(45.2, 'room', { d: 6.6 }); for (let x = 45.4; x < 51.6; x += .24) ev(x, 'btn', { g: .45 }); ev(52.0, 'laugh'); ev(49.6, 'laugh');
-ev(53.2, 'chord'); ev(57.0, 'shimmer');
-ev(57.68, 'whip'); ev(57.98, 'whip'); ev(58.1, 'whip'); ev(58.32, 'shimmer'); ev(58.4, 'impact'); ev(61.6, 'chime');
+ev(7.2, 'gameMusic', { d: 18.4 }); for (let x = 7.6; x < 12.1; x += .27) ev(x, 'btn', { g: .6 });
+ev(12.8, 'btn', { g: 1.2 }); ev(13.75, 'btn', { g: 1.2 }); ev(15.1, 'laugh'); ev(16.6, 'heart');
+ev(19.45, 'whoosh', { g: .5 }); ev(19.45, 'impact'); ev(19.5, 'chime');
+for (let x = 20.8; x < 25.3; x += .27) ev(x, 'btn', { g: .6 }); ev(24.75, 'chime'); ev(25.0, 'laugh');
+for (let i = 0; i < 6; i++) for (let x = 0; x < .28; x += .07) ev(28.6 + .15 + i * .3 + x, 'pencil');
+ev(31.3, 'whoosh');
+ev(35.35, 'notif'); ev(38.0, 'notif');
+for (let x = 39.15; x < 39.5; x += .07) ev(x, 'pencil'); for (let x = 39.75; x < 40.1; x += .07) ev(x, 'pencil');
+ev(40.7, 'door', { g: .5 });
+ev(43.3, 'whip'); ev(43.95, 'whip');
+ev(44.8, 'whoosh');
+ev(47.95, 'notif'); ev(48.25, 'notif');
+ev(49.6, 'notif'); ev(49.7, 'static', { g: .4 });
+ev(54.45, 'shimmer'); ev(54.7, 'chime');
+ev(58.3, 'impact'); ev(58.35, 'chime');
+ev(59.0, 'room', { d: 11.0 }); for (let x = 59.2; x < 64.5; x += .24) ev(x, 'btn', { g: .45 }); ev(62.9, 'laugh');
+ev(65.3, 'heart');
+ev(71.0, 'chord'); ev(74.8, 'shimmer');
+ev(75.48, 'whip'); ev(75.78, 'whip'); ev(75.9, 'whip'); ev(76.12, 'shimmer'); ev(76.2, 'impact'); ev(79.4, 'chime');
 SHOTS.forEach(c => { if (WHIP.has(c.id) && c.a > 0) ev(c.a - .05, 'whip'); });
 VON.forEach(v => ev(v.t, 'vo', { id: v.id }));
 window.EV = EV.sort((a, b) => a.t - b.t);
