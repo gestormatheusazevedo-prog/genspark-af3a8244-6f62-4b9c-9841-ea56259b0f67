@@ -16,7 +16,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 document.getElementById('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(34, W / H, .5, 2000);
-const post = makePost(renderer, scene, camera, W, H, { ssaa: 1.5, ao: false });
+const post = makePost(renderer, scene, camera, W, H, { ssaa: 1.3, ao: false });
 post.bloom.strength = .28; post.bloom.radius = .5; post.bloom.threshold = 1.5;
 post.vig.uniforms.amt.value = .36; post.vig.uniforms.contrast.value = .08; post.vig.uniforms.warm.value = .06;
 { // graphite seamless, cool towards the bottom
