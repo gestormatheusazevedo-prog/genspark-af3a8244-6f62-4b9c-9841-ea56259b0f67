@@ -1,0 +1,12 @@
+IMPETECH · MANUTENÇÃO DE EMBARCAÇÕES DE APOIO OFFSHORE
+Vídeo explicativo vertical, 1080×1920, 24 fps, 135 s. Estilo "Exploded Teardown" da biblioteca Lemo-Opuscar.
+
+- Conteúdo: apresentação "Manutenção de embarcações de apoio offshore" (PPTX do cliente). Equipamentos, funções, riscos
+  de parada, etapas do tratamento anticorrosivo, alpinismo industrial IRATA e contatos vêm dela. Nenhum número,
+  preço ou medida foi acrescentado. As marcas de calado no casco (1M–6M) são ilustrativas.
+- Navio: modelo 3D genérico de um PSV, feito em código (src/ship.js). Não representa uma embarcação real.
+- Voz: Microsoft Edge TTS, pt-BR-AntonioNeural (voz sintética). Verificada por transcrição (faster-whisper large-v3).
+- Música (marimba, vibrafone, glockenspiel do Versilian Community Sample Library, CC0) e efeitos sintetizados em código (mix.py). Mistura −14 LUFS.
+- Iluminação: HDRI "Photo Studio Loft Hall", Poly Haven (CC0).
+- Fontes (SIL Open Font License, via Google Fonts): Inter, JetBrains Mono.
+- Motor 3D: three.js (MIT).

@@ -1,0 +1,219 @@
+1
+00:00:02,450 --> 00:00:04,240
+Um navio de apoio offshore trabalha
+
+2
+00:00:04,270 --> 00:00:07,199
+longe da costa, colado à plataforma.
+
+3
+00:00:07,350 --> 00:00:09,000
+Cada equipamento do convés tem uma
+
+4
+00:00:09,030 --> 00:00:12,648
+função. E cada parada tem um custo.
+
+5
+00:00:13,550 --> 00:00:16,040
+No tijupá, o ponto mais alto da casaria,
+
+6
+00:00:16,070 --> 00:00:17,960
+ficam o radar, o AIS,
+
+7
+00:00:17,990 --> 00:00:21,465
+o GNSS, o rádio e o satélite.
+
+8
+00:00:21,550 --> 00:00:23,940
+Sem eles, o risco de colisão cresce,
+
+9
+00:00:23,970 --> 00:00:25,900
+o posicionamento dinâmico perde a
+
+10
+00:00:25,930 --> 00:00:27,880
+referência, e um pedido de socorro
+
+11
+00:00:27,910 --> 00:00:29,380
+pode não sair.
+
+12
+00:00:30,550 --> 00:00:32,300
+Os guindastes de provisões içam
+
+13
+00:00:32,330 --> 00:00:34,320
+rancho, peças e ferramentas entre o
+
+14
+00:00:34,350 --> 00:00:36,775
+navio, o cais e a unidade.
+
+15
+00:00:36,850 --> 00:00:38,560
+Parados, falta suprimento,
+
+16
+00:00:38,590 --> 00:00:41,060
+a manutenção atrasa, e a carga passa a
+
+17
+00:00:41,090 --> 00:00:43,120
+ser movida à mão, com mais risco para
+
+18
+00:00:43,150 --> 00:00:44,381
+a tripulação.
+
+19
+00:00:45,550 --> 00:00:47,480
+Os guindastes troller são pórticos que
+
+20
+00:00:47,510 --> 00:00:49,180
+correm sobre trilhos e levam a carga
+
+21
+00:00:49,210 --> 00:00:51,401
+pesada por todo o convés.
+
+22
+00:00:51,550 --> 00:00:53,680
+Se param, a carga não sai do lugar,
+
+23
+00:00:53,710 --> 00:00:56,301
+e a janela de operação se perde.
+
+24
+00:00:57,450 --> 00:01:00,340
+Na popa, os frames do ROV lançam e
+
+25
+00:01:00,370 --> 00:01:01,800
+recuperam o veículo submarino,
+
+26
+00:01:01,830 --> 00:01:04,308
+protegendo-o na zona de ondas.
+
+27
+00:01:04,450 --> 00:01:06,980
+Sem eles, a inspeção submarina para,
+
+28
+00:01:07,010 --> 00:01:08,840
+e o ROV e o umbilical,
+
+29
+00:01:08,870 --> 00:01:11,632
+de alto valor, ficam em risco.
+
+30
+00:01:12,850 --> 00:01:14,000
+Ao longo do costado,
+
+31
+00:01:14,030 --> 00:01:16,220
+as defensas absorvem o impacto de
+
+32
+00:01:16,250 --> 00:01:17,675
+cada acostagem.
+
+33
+00:01:17,750 --> 00:01:19,980
+Danificadas, o casco pode amassar ou
+
+34
+00:01:20,010 --> 00:01:22,520
+rasgar, e a acostagem fica restrita até o
+
+35
+00:01:22,550 --> 00:01:23,543
+reparo.
+
+36
+00:01:24,650 --> 00:01:26,570
+Na proa, a meia-nau e na popa,
+
+37
+00:01:26,600 --> 00:01:28,520
+as marcas de calado mostram quanto o
+
+38
+00:01:28,550 --> 00:01:30,148
+casco está imerso.
+
+39
+00:01:30,250 --> 00:01:32,560
+Ilegíveis, o navio pode ser carregado
+
+40
+00:01:32,590 --> 00:01:35,000
+demais, encalhar, ou ser impedido de
+
+41
+00:01:35,030 --> 00:01:36,046
+zarpar.
+
+42
+00:01:37,350 --> 00:01:38,580
+Em todos esses pontos,
+
+43
+00:01:38,610 --> 00:01:41,260
+o inimigo é o mesmo: a corrosão.
+
+44
+00:01:41,290 --> 00:01:43,360
+Ela reduz a espessura do aço,
+
+45
+00:01:43,390 --> 00:01:44,920
+pouco a pouco.
+
+46
+00:01:45,050 --> 00:01:46,980
+O tratamento segue quatro passos:
+
+47
+00:01:47,010 --> 00:01:48,560
+inspeção e mapeamento,
+
+48
+00:01:48,590 --> 00:01:50,220
+preparação da superfície,
+
+49
+00:01:50,250 --> 00:01:52,240
+primer anticorrosivo com controle de
+
+50
+00:01:52,270 --> 00:01:54,497
+espessura, e acabamento.
+
+51
+00:01:54,650 --> 00:01:56,920
+No costado, o alpinista industrial IRATA
+
+52
+00:01:56,950 --> 00:01:58,980
+trabalha suspenso por duas cordas
+
+53
+00:01:59,010 --> 00:02:01,758
+independentes, com plano de resgate.
+
+54
+00:02:01,850 --> 00:02:04,320
+Sem andaime. E sem parar a
+
+55
+00:02:04,350 --> 00:02:05,600
+embarcação.

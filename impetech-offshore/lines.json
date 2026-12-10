@@ -1,0 +1,135 @@
+[
+ {
+  "id": "i1",
+  "text": "Um navio de apoio offshore trabalha longe da costa, colado à plataforma.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "i2",
+  "text": "Cada equipamento do convés tem uma função. E cada parada tem um custo.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "a1",
+  "text": "No tijupá, o ponto mais alto da casaria, ficam o radar, o AIS, o GNSS, o rádio e o satélite.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "a2",
+  "text": "Sem eles, o risco de colisão cresce, o posicionamento dinâmico perde a referência, e um pedido de socorro pode não sair.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "b1",
+  "text": "Os guindastes de provisões içam rancho, peças e ferramentas entre o navio, o cais e a unidade.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "b2",
+  "text": "Parados, falta suprimento, a manutenção atrasa, e a carga passa a ser movida à mão, com mais risco para a tripulação.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "c1",
+  "text": "Os guindastes troller são pórticos que correm sobre trilhos e levam a carga pesada por todo o convés.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "c2",
+  "text": "Se param, a carga não sai do lugar, e a janela de operação se perde.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "d1",
+  "text": "Na popa, os frames do ROV lançam e recuperam o veículo submarino, protegendo-o na zona de ondas.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "d2",
+  "text": "Sem eles, a inspeção submarina para, e o ROV e o umbilical, de alto valor, ficam em risco.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "e1",
+  "text": "Ao longo do costado, as defensas absorvem o impacto de cada acostagem.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "e2",
+  "text": "Danificadas, o casco pode amassar ou rasgar, e a acostagem fica restrita até o reparo.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "f1",
+  "text": "Na proa, a meia-nau e na popa, as marcas de calado mostram quanto o casco está imerso.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "f2",
+  "text": "Ilegíveis, o navio pode ser carregado demais, encalhar, ou ser impedido de zarpar.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "g1",
+  "text": "Em todos esses pontos, o inimigo é o mesmo: a corrosão. Ela reduz a espessura do aço, pouco a pouco.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "g2",
+  "text": "O tratamento segue quatro passos: inspeção e mapeamento, preparação da superfície, primer anticorrosivo com controle de espessura, e acabamento.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "g3",
+  "text": "No costado, o alpinista industrial IRATA trabalha suspenso por duas cordas independentes, com plano de resgate.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "g4",
+  "text": "Sem andaime. E sem parar a embarcação.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ },
+ {
+  "id": "z1",
+  "text": "Impetech. Serviços industriais e offshore.",
+  "voice": "pt-BR-AntonioNeural",
+  "rate": "+2%",
+  "pitch": "-2Hz"
+ }
+]

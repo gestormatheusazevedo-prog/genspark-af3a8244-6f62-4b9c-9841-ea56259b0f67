@@ -1,0 +1,19 @@
+i1 | Um navio de apoio offshore trabalha longe da costa, colado à plataforma. | Um navio de apoio offshore trabalha longe da costa, colado à plataforma.
+i2 | Cada equipamento do convés tem uma função. E cada parada tem um custo. | Cada equipamento do convés tem uma função. E cada parada tem um custo.
+a1 | No tijupá, o ponto mais alto da casaria, ficam o radar, o AIS, o GNSS, o rádio e o satélite. | No Tijupá, o ponto mais alto da casaria, ficam o radar, o AIS, o GNSS, o rádio e o satélite.
+a2 | Sem eles, o risco de colisão cresce, o posicionamento dinâmico perde a referência, e um pedido de socorro pode não sair. | Sem eles, o risco de colisão cresce, o posicionamento dinâmico perde a referência, e um pedido de socorro pode não sair.
+b1 | Os guindastes de provisões içam rancho, peças e ferramentas entre o navio, o cais e a unidade. | Os guindastes de provisões içam rancho, peças e ferramentas entre o navio, o cais e a unidade.
+b2 | Parados, falta suprimento, a manutenção atrasa, e a carga passa a ser movida à mão, com mais risco para a tripulação. | Parados, falta suprimento, a manutenção atrasa, e a carga passa a ser movida à mão, com mais risco para a tripulação.
+c1 | Os guindastes troller são pórticos que correm sobre trilhos e levam a carga pesada por todo o convés. | Os guindastes troller são pórticos que correm sobre trilhos e levam a carga pesada por todo o convés.
+c2 | Se param, a carga não sai do lugar, e a janela de operação se perde. | Se param, a carga não sai do lugar, e a janela de operação se perde.
+d1 | Na popa, os frames do ROV lançam e recuperam o veículo submarino, protegendo-o na zona de ondas. | Na popa, os frames do ROV lançam e recuperam o veículo submarino, protegendo-o na zona de ondas.
+d2 | Sem eles, a inspeção submarina para, e o ROV e o umbilical, de alto valor, ficam em risco. | Sem eles, a inspeção submarina para, e o ROV e o umbilical, de alto valor, ficam em risco.
+e1 | Ao longo do costado, as defensas absorvem o impacto de cada atracação. | Ao longo do costado, as defensas absorvem o impacto de cada costagem.
+e2 | Danificadas, o casco pode amassar ou rasgar, e a atracação fica restrita até o reparo. | Danificadas, o casco pode amassar ou rasgar, e a costagem fica restrita até o reparo.
+f1 | Na proa, a meia-nau e na popa, as marcas de calado mostram quanto o casco está imerso. | Na proa, a meia-nau e na popa, as marcas de calado mostram quanto o casco está imerso.
+f2 | Ilegíveis, o navio pode ser carregado demais, encalhar, ou ser impedido de zarpar. | Ilegíveis, o navio pode ser carregado demais, encalhar, ou ser impedido de zarpar.
+g1 | Em todos esses pontos, o inimigo é o mesmo: a corrosão. Ela reduz a espessura do aço, pouco a pouco. | Em todos esses pontos, o inimigo é o mesmo, a corrosão. Ela reduz a espessura do aço, pouco a pouco.
+g2 | O tratamento segue quatro passos: inspeção e mapeamento, preparação da superfície, primer anticorrosivo com controle de espessura, e acabamento. | O tratamento segue quatro passos, inspeção e mapeamento, preparação da superfície, primer anticorrosivo com controle de espessura, e acabamento.
+g3 | No costado, o alpinista industrial IRATA trabalha suspenso por duas cordas independentes, com plano de resgate. | No costado, o alpinista industrial IRATA trabalha suspenso por duas cordas independentes, com plano de resgate.
+g4 | Sem andaime. E sem parar a embarcação. | Sem andaime. E sem parar a embarcação.
+z1 | Impetech. Serviços industriais e offshore. | Impetec. Serviços industriais e offshore.
