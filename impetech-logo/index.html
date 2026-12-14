@@ -1,237 +1,220 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#050d18}canvas{display:block}</style></head>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#001525}canvas{display:block}</style></head>
 <body><canvas id="c"></canvas>
 <script>
-// Impetech logo sting "Do topo ao fundo": render(t) draws one frame at time t (seconds).
+// IMPETECH — Motion Identity, Conceito 02 "Do topo ao fundo".
+// render(t) draws one frame. URL params: w, h, slogan=1 (4 s institutional version).
 const q = new URLSearchParams(location.search);
-const W = +(q.get('w') || 1920), H = +(q.get('h') || 1080);
+const W = +(q.get('w') || 1920), H = +(q.get('h') || 1080), SLOGAN = q.get('slogan') === '1';
+const DUR = SLOGAN ? 4 : 3;
 const cv = document.getElementById('c'); cv.width = W; cv.height = H;
 const ctx = cv.getContext('2d');
-const DUR = 5.5;
+const u = Math.min(W, H) / 1080;
 
-// ---- geometry (pixels of the source files) ----
-const ICON = { cx: 605.5, cy: 632, gx: 638.2, gy: 648.9 };      // icon bbox centre, gear centre (6.png)
+// palette (brief section 5)
+const COL = { bg: '#001525', ocean: '#003454', deep: '#00243D', line: '#55C5F5', white: '#FFFFFF' };
+
+// ---- geometry in source-file pixels (6.png icon, 5.webp lockup) ----
+const ICON = { cx: 605.5, cy: 632, gx: 638.2, gy: 648.9 };
 const LOCK = { w: 1801, cx: 998.5, cy: 325, icx: 289.5, icy: 325, k: 0.447, tx: 527, ty: 200, split: 213 };
-const LS = Math.min(0.72, 0.86 * W / LOCK.w);                     // lockup scale
-const HERO = { x: W / 2, y: H / 2 - H * 0.037, s: Math.min(0.6, 0.62 * W / 860) };
-const FIN = { x: W / 2 + (LOCK.icx - LOCK.cx) * LS, y: H / 2, s: LOCK.k * LS };
-const WL0 = H * 0.574;                                            // water level
+const WL_ICON = 700;                                   // icon y that sits on the water line
+const WL = H * 0.55;                                   // water line at 55 % of the height
+const HS = Math.min(0.6 * H / 1080, 0.7 * W / 860);    // hero scale of the symbol
+const HERO = { x: W / 2, y: WL - (WL_ICON - ICON.cy) * HS, s: HS };
+const LS = Math.min(0.72, 0.86 * W / LOCK.w);          // lockup scale
+const LOCKY = H / 2 - (SLOGAN ? 40 * u : 0);
+const FIN = { x: W / 2 + (LOCK.icx - LOCK.cx) * LS, y: LOCKY, s: LOCK.k * LS };
 
-// ---- helpers ----
+// ---- easing ----
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const seg = (t, a, b) => clamp((t - a) / (b - a));
 const lerp = (a, b, k) => a + (b - a) * k;
-const eIn = k => k * k * k, eOut = k => 1 - Math.pow(1 - k, 3);
-const eIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-const eBack = (k, s = 1.5) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+function bez(x1, y1, x2, y2) {           // CSS cubic-bezier
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  const X = s => ((ax * s + bx) * s + cx) * s, Y = s => ((ay * s + by) * s + cy) * s, dX = s => (3 * ax * s + 2 * bx) * s + cx;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let s = x; for (let i = 0; i < 8; i++) { const d = dX(s); if (Math.abs(d) < 1e-6) break; s -= (X(s) - x) / d; } return Y(clamp(s)); };
+}
+const E_DESC = bez(.42, 0, 1, 1), E_SUB = bez(.45, 0, .55, 1), E_GEAR = bez(.22, 1, .36, 1), E_BRAND = bez(.16, 1, .3, 1);
+const E_DECEL = bez(.2, .55, .45, 1);
 
-function img(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }); }
+// ---- assets ----
+const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
 let A = {};
-const ready = Promise.all([img('assets/blade.png'), img('assets/ring.png'), img('assets/text.png')]).then(([b, r, t]) => {
-  A = { blade: b, ring: r, text: t };
-  // grain to hide gradient banding
-  const n = document.createElement('canvas'); n.width = 256; n.height = 256;
-  const nx = n.getContext('2d'), d = nx.createImageData(256, 256);
-  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < d.data.length; i += 4) { const v = rnd() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
-  nx.putImageData(d, 0, 0); A.noise = n;
-  A.off = document.createElement('canvas'); A.off.width = W; A.off.height = H;
-});
+const ready = (async () => {
+  const [blade, gear, swoosh, smap, text, ring, path] = await Promise.all(['assets/blade.png', 'assets/gear.png', 'assets/swoosh.png', 'assets/swoosh_s.png', 'assets/text.png', 'assets/ring.png'].map(img).concat(fetch('assets/path.json').then(r => r.json())));
+  const f = new FontFace('Inter', 'url(assets/Inter-500-latin.woff2)', { weight: '500' }); await f.load(); document.fonts.add(f);
+  A = { blade, gear, swoosh, text, ring, path };
+  // swoosh reveal: per-pixel path parameter s (16 bit in R,G)
+  const n = swoosh.width, m = swoosh.height, c1 = document.createElement('canvas'); c1.width = n; c1.height = m;
+  const x1 = c1.getContext('2d'); x1.drawImage(swoosh, 0, 0); const sw = x1.getImageData(0, 0, n, m);
+  x1.clearRect(0, 0, n, m); x1.drawImage(smap, 0, 0); const sm = x1.getImageData(0, 0, n, m).data;
+  A.swA = new Uint8ClampedArray(n * m); A.swS = new Float32Array(n * m);
+  for (let i = 0; i < n * m; i++) { A.swA[i] = sw.data[i * 4 + 3]; A.swS[i] = (sm[i * 4] * 256 + sm[i * 4 + 1]) / 65535; }
+  A.swImg = x1.createImageData(n, m); for (let i = 0; i < n * m; i++) { A.swImg.data[i * 4] = A.swImg.data[i * 4 + 1] = A.swImg.data[i * 4 + 2] = 255; }
+  A.swCanvas = c1; A.swKey = '';
+  A.sym = document.createElement('canvas'); A.sym.width = W; A.sym.height = H;
+})();
 
-const waveY = (x, t, wl, amp) => wl + amp * (7 * Math.sin(x * 0.0042 + t * 1.9) + 4 * Math.sin(x * 0.0093 - t * 1.4 + 1.3));
-function wavePath(c, t, wl, amp, close) {
+function swooshCanvas(lo, hi) {
+  const key = lo.toFixed(4) + ':' + hi.toFixed(4); if (key === A.swKey) return A.swCanvas;
+  const e = 0.014, d = A.swImg.data, a = A.swA, s = A.swS;
+  for (let i = 0; i < a.length; i++) {
+    if (!a[i]) { d[i * 4 + 3] = 0; continue; }
+    const v = s[i], k = clamp((v - lo) / e + .5) * clamp((hi - v) / e + .5);
+    d[i * 4 + 3] = a[i] * k;
+  }
+  A.swCanvas.getContext('2d').putImageData(A.swImg, 0, 0); A.swKey = key; return A.swCanvas;
+}
+
+// point on the swoosh centre line at parameter s (icon coordinates)
+function pathPt(s) {
+  const C = A.path.C, cum = A.path.cum; s = clamp(s);
+  let i = 0; while (i < cum.length - 2 && cum[i + 1] < s) i++;
+  const k = (s - cum[i]) / (cum[i + 1] - cum[i] || 1);
+  return [lerp(C[i][0], C[i + 1][0], k), lerp(C[i][1], C[i + 1][1], k)];
+}
+const S_E = () => A.path.cum[3], S_B = () => A.path.cum[6];
+const cub = (P, k) => { const m = 1 - k; return [0, 1].map(j => m * m * m * P[0][j] + 3 * m * m * k * P[1][j] + 3 * m * k * k * P[2][j] + k * k * k * P[3][j]); };
+
+// blade anchor (icon coords; the blade is drawn translated by anchor - REST)
+const REST = [300, 695];
+const BS0 = 0.36;                                              // the element travels small and grows into place
+const bladeScale = t => lerp(BS0, 1, E_GEAR(seg(t, 1.30, 1.85)));
+function bladeAnchor(t) {
+  const E = A.path.C[3];
+  if (t < .65) {                                              // descent
+    const topIcon = ICON.cy + (-H * .02 - HERO.y) / HERO.s + (REST[1] - 215) * BS0;  // blade fully above frame
+    return [E[0], lerp(Math.min(topIcon, E[1] - 900), E[1], E_DESC(seg(t, .30, .65)))];
+  }
+  if (t < 1.10) return pathPt(lerp(S_E(), S_B(), E_DECEL(seg(t, .65, 1.10))));             // immersion
+  if (t < 1.60) return cub([[385, 880], [355, 885], [312, 830], [303, 748]], E_SUB(seg(t, 1.10, 1.60)));  // turns upward
+  return [lerp(303, REST[0], E_GEAR(seg(t, 1.60, 1.85))), lerp(748, REST[1], E_GEAR(seg(t, 1.60, 1.85)))]; // surfaces, locks
+}
+
+// ---- water ----
+function surfY(x, t, wa) {
+  const dip = 7 * u * Math.exp(-Math.pow((x - A.entryX) / (60 * u), 2)) * Math.sin(Math.PI * seg(t, .64, .95)) * (t > .64);
+  return WL + wa * (2.2 * u * Math.sin(x * .0035 / u + t * 1.3) + 1.4 * u * Math.sin(x * .009 / u - t * 1.1 + 1)) + dip;
+}
+function surfPath(c, t, wa, close) {
   c.beginPath();
-  for (let x = -10; x <= W + 10; x += 8) { const y = waveY(x, t, wl, amp); x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); }
-  if (close === 'below') { c.lineTo(W + 10, H + 10); c.lineTo(-10, H + 10); c.closePath(); }
-  if (close === 'above') { c.lineTo(W + 10, -10); c.lineTo(-10, -10); c.closePath(); }
+  for (let x = -8; x <= W + 8; x += 6) { const y = surfY(x, t, wa); x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+  if (close === 'below') { c.lineTo(W + 8, H + 8); c.lineTo(-8, H + 8); }
+  if (close === 'above') { c.lineTo(W + 8, -8); c.lineTo(-8, -8); }
+  c.closePath();
 }
-
-function background() {
-  const g = ctx.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.hypot(W, H) * .62);
-  g.addColorStop(0, '#0c2036'); g.addColorStop(.55, '#08172a'); g.addColorStop(1, '#040b15');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-}
-
-function water(t, wl, alpha) {
-  if (alpha <= 0) return;
-  ctx.save(); ctx.globalAlpha = alpha;
-  const g = ctx.createLinearGradient(0, wl - 20, 0, H);
-  g.addColorStop(0, '#0e4470'); g.addColorStop(.35, '#0a3156'); g.addColorStop(1, '#061a30');
-  wavePath(ctx, t, wl, 1, 'below'); ctx.fillStyle = g; ctx.fill();
-  // deeper swell bands
-  for (const [o, a, f] of [[H * .12, .35, .7], [H * .25, .3, 1.3]]) {
-    ctx.beginPath();
-    for (let x = -10; x <= W + 10; x += 12) { const y = wl + o + 26 * Math.sin(x * 0.0028 * f + t * .8 + o); x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
-    ctx.lineTo(W + 10, H + 10); ctx.lineTo(-10, H + 10); ctx.closePath();
-    ctx.fillStyle = `rgba(3,14,28,${a})`; ctx.fill();
-  }
-  // surface line
-  wavePath(ctx, t, wl, 1); ctx.strokeStyle = 'rgba(120,190,245,.85)'; ctx.lineWidth = 2.2; ctx.stroke();
-  ctx.globalAlpha = alpha * .35; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(90,170,240,.5)'; ctx.stroke();
+function water(t, wa) {
+  if (wa <= 0) return;
+  ctx.save(); ctx.globalAlpha = wa;
+  surfPath(ctx, t, 1, 'below'); ctx.fillStyle = COL.ocean; ctx.fill();
+  const D = WL + H * .2;
+  ctx.beginPath();
+  for (let x = -8; x <= W + 8; x += 10) { const y = D + 9 * u * Math.sin(x * .0024 / u + t * .7); x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+  ctx.lineTo(W + 8, H + 8); ctx.lineTo(-8, H + 8); ctx.closePath(); ctx.fillStyle = COL.deep; ctx.fill();
+  surfPath(ctx, t, 1); ctx.strokeStyle = COL.line; ctx.lineWidth = 2 * u; ctx.stroke();
   ctx.restore();
 }
-
-function ripples(t, x, y, t0, n, maxR, alpha = 1) {
-  ctx.save();
+function ripples(t, x, y, t0, n, maxR, alpha) {
+  ctx.save(); ctx.strokeStyle = COL.line; ctx.lineWidth = 1.4 * u;
   for (let i = 0; i < n; i++) {
-    const k = seg(t, t0 + i * .11, t0 + i * .11 + 1.5); if (k <= 0 || k >= 1) continue;
-    const r = maxR * eOut(k) * (1 - i * .12);
-    ctx.globalAlpha = alpha * (1 - k) * .9;
-    ctx.beginPath(); ctx.ellipse(x, y, r, r * .16, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = '#8cc8f5'; ctx.lineWidth = 1.6; ctx.stroke();
+    const k = seg(t, t0 + i * .09, t0 + i * .09 + .95); if (k <= 0 || k >= 1) continue;
+    const r = maxR * (1 - Math.pow(1 - k, 2.4)) * (1 - i * .18);
+    ctx.globalAlpha = alpha * (1 - k) * .7;
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * .11, 0, 0, Math.PI * 2); ctx.stroke();
   }
   ctx.restore();
 }
 
-// falling blade: green sliver, tip down, with light streaks
-function fallingBlade(t) {
-  const k = seg(t, 0, .62); if (t > .76) return;
-  const u = H / 1080, x = W / 2, y = lerp(H * .16, WL0, k * k);
-  const sink = seg(t, .62, .76);
-  ctx.save();
-  const len = H * .1 * (.5 + 1.5 * k);
-  for (let i = -2; i <= 2; i++) {
-    const g = ctx.createLinearGradient(0, y - 60 * u - len, 0, y - 50 * u);
-    g.addColorStop(0, 'rgba(60,220,130,0)'); g.addColorStop(1, i ? 'rgba(190,245,215,.4)' : 'rgba(60,220,130,.6)');
-    ctx.fillStyle = g; ctx.fillRect(x + i * 5 * u - .7 * u, y - 60 * u - len, (i ? 1.2 : 2.2) * u, len * (1 - sink));
-  }
-  ctx.beginPath(); ctx.rect(0, 0, W, waveY(x, t, WL0, 1)); ctx.clip();
-  ctx.translate(x, y + sink * 70 * u);
-  ctx.shadowColor = 'rgba(40,230,120,.75)'; ctx.shadowBlur = 24 * u; ctx.fillStyle = '#0aa63a';
-  ctx.beginPath(); ctx.moveTo(-12 * u, -46 * u); ctx.lineTo(12 * u, -64 * u); ctx.lineTo(12 * u, -16 * u); ctx.lineTo(-12 * u, 4 * u); ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
-
-// underwater trail: the swoosh being drawn
-function trail(t, wl) {
-  const k = eOut(seg(t, .66, 1.22)), fade = 1 - seg(t, 1.2, 1.55);
-  if (k <= 0 || fade <= 0) return;
-  const u = H / 1080, x0 = W / 2, y0 = wl + 6 * u;
-  const P = [[x0, y0], [x0 + 8 * u, y0 + 170 * u], [x0 - 90 * u, y0 + 238 * u], [x0 - 270 * u, y0 + 236 * u]];
-  const B = s => { const m = 1 - s; return [0, 1].map(j => m * m * m * P[0][j] + 3 * m * m * s * P[1][j] + 3 * m * s * s * P[2][j] + s * s * s * P[3][j]); };
-  ctx.save(); ctx.globalAlpha = fade; ctx.lineCap = 'round';
-  const N = 60;
-  for (let i = 0; i < N; i++) {
-    const a = i / N * k, b = (i + 1) / N * k; if (b <= a) continue;
-    const p = B(a), q2 = B(b);
-    ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q2[0], q2[1]);
-    ctx.strokeStyle = `rgba(240,248,255,${.25 + .75 * (i / N)})`; ctx.lineWidth = (1 + 13 * Math.pow(b / Math.max(k, .01), 1.4)) * u; ctx.stroke();
-  }
-  // green head
-  const h = B(k), h2 = B(Math.max(0, k - .02)), ang = Math.atan2(h[1] - h2[1], h[0] - h2[0]);
-  ctx.translate(h[0], h[1]); ctx.rotate(ang);
-  ctx.fillStyle = '#068a2c'; ctx.shadowColor = 'rgba(40,230,120,.7)'; ctx.shadowBlur = 18 * u;
-  ctx.beginPath(); ctx.moveTo(34 * u, -2 * u); ctx.lineTo(-4 * u, -9 * u); ctx.lineTo(-12 * u, 8 * u); ctx.lineTo(28 * u, 8 * u); ctx.closePath(); ctx.fill();
-  ctx.restore();
-}
-
-// draw icon layer (image) with transform; centre (x,y) refers to ICON bbox centre
-function drawLayer(c, im, x, y, s, rot, pivot) {
-  c.save(); c.translate(x, y); c.scale(s, s);
-  c.translate(pivot[0] - ICON.cx, pivot[1] - ICON.cy); c.rotate(rot); c.translate(-pivot[0], -pivot[1]);
-  c.drawImage(im, 0, 0); c.restore();
-}
-
+// ---- frame ----
 function render(t) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  background();
-  const u = H / 1080;
-  // water level: falls away after the icon has risen
-  const drop = eIO(seg(t, 1.7, 2.2));
-  const wl = lerp(WL0, H * 1.12, drop), wAlpha = 1 - seg(t, 1.95, 2.2);
+  const c = ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  c.fillStyle = COL.bg; c.fillRect(0, 0, W, H);
+  const toS = (p, T) => [T.x + (p[0] - ICON.cx) * T.s, T.y + (p[1] - ICON.cy) * T.s];
+  A.entryX = toS(A.path.C[3], HERO)[0];
 
-  // icon transform
-  const rise = seg(t, 1.05, 1.9);
-  const lock = eIO(seg(t, 2.3, 2.95));
-  let ix = lerp(HERO.x, FIN.x, lock), iy = lerp(HERO.y, FIN.y, lock), is = lerp(HERO.s, FIN.s, lock);
-  iy += (1 - eBack(rise, 1.1)) * (H * .62);
-  const rot = -0.9 * (1 - eOut(rise));
-  const ringOn = t >= 1.05;
+  const wa = 1 - E_SUB(seg(t, 1.60, 2.00));                 // water dissolves into the background
+  const mv = E_BRAND(seg(t, 2.00, 2.50));                  // symbol to lockup
+  const T = { x: lerp(HERO.x, FIN.x, mv), y: lerp(HERO.y, FIN.y, mv), s: lerp(HERO.s, FIN.s, mv) };
 
-  water(t, wl, wAlpha);
-  trail(t, wl);
+  water(t, wa);
 
-  if (ringOn) {
-    // ring: above-water part solid, underwater part dim & blue
-    const o = A.off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
-    drawLayer(o, A.ring, ix, iy, is, rot, [ICON.gx, ICON.gy]);
-    ctx.save(); wavePath(ctx, t, wl, 1, 'above'); ctx.clip(); ctx.drawImage(A.off, 0, 0); ctx.restore();
-    if (wAlpha > 0) {
-      ctx.save(); wavePath(ctx, t, wl, 1, 'below'); ctx.clip();
-      ctx.globalAlpha = .38 * wAlpha; ctx.drawImage(A.off, 0, 0);
-      ctx.globalCompositeOperation = 'source-atop'; ctx.restore();
+  // --- symbol, composed off-screen in icon space ---
+  const o = A.sym.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
+  o.translate(T.x, T.y); o.scale(T.s, T.s); o.translate(-ICON.cx, -ICON.cy);
+  // swoosh body grows from the entry point: down/around first, then up to the inner tip
+  const hi = lerp(S_E(), 1.03, E_SUB(seg(t, .85, 1.60)));
+  const lo = lerp(S_E(), -0.03, E_GEAR(seg(t, 1.60, 1.95)));
+  const formed = t >= 1.95;   // once complete, draw the original symbol (no seam between layers)
+  if (formed) o.drawImage(A.ring, 0, 0);
+  else if (hi > S_E() + .001 || lo < S_E() - .001) o.drawImage(swooshCanvas(lo, hi), 0, 0);
+  // thin white trail behind the green element
+  const trA = 1 - seg(t, 1.15, 1.45);
+  if (t > .65 && trA > 0) {
+    const sh = lerp(S_E(), S_B(), E_DECEL(seg(t, .65, 1.10))), N = 40;
+    o.save(); o.lineCap = 'round'; o.globalAlpha = trA;
+    for (let i = 0; i < N; i++) {
+      const a = lerp(S_E(), sh, i / N), b = lerp(S_E(), sh, (i + 1) / N); if (b - a < 1e-5) continue;
+      const p = pathPt(a), p2 = pathPt(b);
+      o.beginPath(); o.moveTo(p[0], p[1]); o.lineTo(p2[0], p2[1]);
+      o.strokeStyle = COL.white; o.lineWidth = (2 + 10 * ((i + 1) / N)) * u / T.s; o.stroke();
     }
+    o.restore();
   }
-  // blade pops onto the icon
-  const bk = seg(t, 1.42, 1.86);
-  if (bk > 0) {
-    const s = eBack(bk, 2.2);
-    ctx.save(); ctx.globalAlpha = clamp(bk * 3);
-    const bx = ix + (348 - ICON.cx) * is, by = iy + (520 - ICON.cy) * is - (1 - eOut(bk)) * 90 * u;
-    ctx.translate(bx, by); ctx.scale(s, s); ctx.translate(-bx, -by);
-    if (bk < 1) { ctx.shadowColor = `rgba(40,230,120,${.7 * (1 - bk)})`; ctx.shadowBlur = 40 * u; }
-    drawLayer(ctx, A.blade, ix, by - (520 - ICON.cy) * is, is, 0, [ICON.cx, ICON.cy]);
-    ctx.restore();
+  // gear: controlled circular reveal, clockwise from the top towards the curve
+  const gk = E_GEAR(seg(t, 1.10, 1.95));
+  if (gk > 0 && !formed) {
+    const rot = (1 - gk) * -14 * Math.PI / 180, a0 = -115 * Math.PI / 180, a1 = a0 + 201 * Math.PI / 180 * gk + (gk >= 1 ? .05 : 0);
+    o.save(); o.translate(ICON.gx, ICON.gy); o.rotate(rot);
+    o.beginPath(); o.moveTo(0, 0); o.arc(0, 0, 520, a0 - (gk >= 1 ? .05 : 0), a1); o.closePath(); o.clip();
+    o.translate(-ICON.gx, -ICON.gy); o.drawImage(A.gear, 0, 0); o.restore();
+  }
+  // green element
+  if (t >= .30) {
+    const an = bladeAnchor(t);
+    const bs = bladeScale(t);
+    o.save(); o.translate(an[0], an[1]); o.scale(bs, bs); o.drawImage(A.blade, -REST[0], -REST[1]); o.restore();
+  }
+  // descent trail: extremely discreet
+  if (t > .3 && t < .75) {
+    const an = toS(bladeAnchor(Math.min(t, .65)), T), top = an[1] - (REST[1] - 215) * T.s * BS0;
+    const len = 150 * u * E_DESC(seg(t, .3, .65)), fa = 1 - seg(t, .65, .75);
+    const g = c.createLinearGradient(0, top - len, 0, top); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(1, `rgba(255,255,255,${.22 * fa})`);
+    c.fillStyle = g; c.fillRect(an[0] + (515 - REST[0]) * T.s * BS0 - .75 * u, top - len, 1.5 * u, len);
   }
 
-  fallingBlade(t);
-  // impact splash
-  if (t > .6 && t < 1.4) {
-    ctx.save(); const k = seg(t, .62, 1.15);
-    for (let i = 0; i < 14; i++) {
-      const a = -Math.PI / 2 + (i / 13 - .5) * 2.2, v = (180 + (i * 37 % 90)) * u;
-      const px = W / 2 + Math.cos(a) * v * k * .9, py = WL0 + Math.sin(a) * v * k * 1.1 + 420 * u * k * k;
-      if (py > WL0 + 4) continue;
-      ctx.globalAlpha = (1 - k) * .9; ctx.fillStyle = '#bfe2ff';
-      ctx.beginPath(); ctx.arc(px, py, (2.6 - i % 3 * .6) * u, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
+  // composite: above water at full strength, below water dimmed (dimming fades with the water)
+  c.save(); surfPath(c, t, wa, 'above'); c.clip(); c.drawImage(A.sym, 0, 0); c.restore();
+  c.save(); surfPath(c, t, wa, 'below'); c.clip(); c.globalAlpha = lerp(1, .5, wa); c.drawImage(A.sym, 0, 0); c.restore();
+  if (wa > 0) {   // keep the surface line readable over the symbol
+    c.save(); c.globalAlpha = wa * .9; surfPath(c, t, wa); c.strokeStyle = COL.line; c.lineWidth = 2 * u; c.stroke(); c.restore();
   }
-  ripples(t, W / 2, waveY(W / 2, t, wl, 1), .62, 3, 330 * u, wAlpha);
-  ripples(t, ix, waveY(ix, t, wl, 1), 1.32, 3, 420 * u, wAlpha);
-  // after the water drops: faint ripple "shadow" under the icon
-  const sh = seg(t, 1.9, 2.15) * (1 - seg(t, 2.3, 2.8));
-  if (sh > 0) { ctx.save(); ctx.translate(0, 0); ripples(t, HERO.x, HERO.y + 300 * HERO.s / .6 * u, 1.9, 3, 380 * u, sh * .6); ctx.restore(); }
+  ripples(t, A.entryX, WL, .65, 3, 240 * u, 1);
+  const sx = toS([REST[0] + 60, WL_ICON], HERO)[0];
+  ripples(t, sx, WL, 1.70, 2, 190 * u, wa);
 
-  // text: title wipes in from the left, tagline rises
-  const tk = seg(t, 2.85, 3.45), gk = seg(t, 3.1, 3.65);
+  // --- wordmark: one block revealed by a horizontal mask, then the tagline ---
+  const tk = E_BRAND(seg(t, 2.08, 2.45)), gk2 = E_BRAND(seg(t, 2.25, 2.50));
+  const tx = W / 2 + (LOCK.tx - LOCK.cx) * LS, ty = LOCKY + (LOCK.ty - LOCK.cy) * LS, tw = A.text.width, sp = LOCK.split;
   if (tk > 0) {
-    const tx = W / 2 + (LOCK.tx - LOCK.cx) * LS, ty = H / 2 + (LOCK.ty - LOCK.cy) * LS;
-    const tw = A.text.width, sp = LOCK.split;
-    ctx.save(); ctx.beginPath(); ctx.rect(tx - 20, ty - 20, (tw * LS + 40) * eOut(tk), sp * LS + 20); ctx.clip();
-    ctx.globalAlpha = clamp(tk * 2.2);
-    ctx.drawImage(A.text, 0, 0, tw, sp, tx - (1 - eOut(tk)) * 40 * u, ty, tw * LS, sp * LS);
-    ctx.restore();
-    if (gk > 0) {
-      ctx.save(); ctx.globalAlpha = eOut(gk);
-      ctx.drawImage(A.text, 0, sp, tw, A.text.height - sp, tx, ty + sp * LS + (1 - eOut(gk)) * 18 * u, tw * LS, (A.text.height - sp) * LS);
-      ctx.restore();
+    c.save(); c.beginPath(); c.rect(tx - 4, ty - 10, (tw * LS + 8) * tk, sp * LS + 10); c.clip();
+    c.drawImage(A.text, 0, 0, tw, sp, tx, ty, tw * LS, sp * LS); c.restore();
+  }
+  if (gk2 > 0) {
+    c.save(); c.globalAlpha = gk2;
+    c.drawImage(A.text, 0, sp, tw, A.text.height - sp, tx, ty + sp * LS + (1 - gk2) * 12 * u, tw * LS, (A.text.height - sp) * LS);
+    c.restore();
+  }
+  // institutional version: slogan
+  if (SLOGAN) {
+    const k = E_BRAND(seg(t, 2.85, 3.30));
+    if (k > 0) {
+      c.save(); c.globalAlpha = k * .92; c.fillStyle = COL.white; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.font = `500 ${Math.round((W < H ? 34 : 40) * u)}px Inter`;
+      if ('letterSpacing' in c) c.letterSpacing = `${(1.5 * u).toFixed(1)}px`;
+      c.fillText('Do topo da estrutura ao fundo do casco.', W / 2, LOCKY + 187 * LS / .72 * (W < H ? .8 : 1) + 80 * u + (1 - k) * 10 * u);
+      c.restore();
     }
   }
-  // sheen across the lockup
-  const sk = seg(t, 3.75, 4.55);
-  if (sk > 0 && sk < 1) {
-    const o = A.off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
-    o.drawImage(cv, 0, 0);
-    const x0 = lerp(FIN.x - 300 * u, W / 2 + (LOCK.w - LOCK.cx) * LS + 200 * u, eIO(sk));
-    const g = ctx.createLinearGradient(x0 - 120 * u, 0, x0 + 120 * u, 0);
-    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(190,230,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
-    ctx.save(); ctx.globalCompositeOperation = 'lighter';
-    // only on bright (logo) pixels: build mask from luminance via an offscreen
-    const m = document.createElement('canvas'); m.width = W; m.height = H; const mc = m.getContext('2d');
-    mc.fillStyle = g; mc.fillRect(0, H / 2 - 260 * u, W, 520 * u);
-    mc.globalCompositeOperation = 'destination-in';
-    // logo mask = icon + text layers redrawn
-    mc.save(); drawLayer(mc, A.ring, FIN.x, FIN.y, FIN.s, 0, [ICON.gx, ICON.gy]); drawLayer(mc, A.blade, FIN.x, FIN.y, FIN.s, 0, [ICON.cx, ICON.cy]);
-    mc.drawImage(A.text, W / 2 + (LOCK.tx - LOCK.cx) * LS, H / 2 + (LOCK.ty - LOCK.cy) * LS, A.text.width * LS, A.text.height * LS); mc.restore();
-    ctx.drawImage(m, 0, 0); ctx.restore();
-  }
-  // vignette + grain
-  ctx.save(); ctx.globalAlpha = .035; ctx.globalCompositeOperation = 'overlay';
-  for (let y = 0; y < H; y += 256) for (let x = 0; x < W; x += 256) ctx.drawImage(A.noise, x, y);
-  ctx.restore();
-  const fi = 1 - seg(t, 0, .12), fo = seg(t, DUR - .25, DUR);
-  if (fi + fo > 0) { ctx.fillStyle = `rgba(4,11,21,${Math.max(fi, fo)})`; ctx.fillRect(0, 0, W, H); }
 }
 window.render = render; window.ready = ready; window.DUR = DUR;
 </script></body></html>

@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { const f = path.join(root, decodeURICom
 const port = srv.address().port; fs.mkdirSync(out, { recursive: true });
 const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +w, height: +h } });
 p.on('pageerror', e => console.error('PAGEERR', e.message));
-await p.goto(`http://127.0.0.1:${port}/index.html?w=${w}&h=${h}`); await p.evaluate(() => window.ready);
+await p.goto(`http://127.0.0.1:${port}/index.html?w=${w}&h=${h}&${process.env.QS || ""}`); await p.evaluate(() => window.ready);
 const dur = await p.evaluate(() => window.DUR);
 const times = only.length ? only.map(Number) : [...Array(Math.round(dur * fps)).keys()].map(i => i / fps);
 for (const [i, t] of times.entries()) {
