@@ -1,0 +1,237 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#050d18}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>
+// Impetech logo sting "Do topo ao fundo": render(t) draws one frame at time t (seconds).
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1920), H = +(q.get('h') || 1080);
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const ctx = cv.getContext('2d');
+const DUR = 5.5;
+
+// ---- geometry (pixels of the source files) ----
+const ICON = { cx: 605.5, cy: 632, gx: 638.2, gy: 648.9 };      // icon bbox centre, gear centre (6.png)
+const LOCK = { w: 1801, cx: 998.5, cy: 325, icx: 289.5, icy: 325, k: 0.447, tx: 527, ty: 200, split: 213 };
+const LS = Math.min(0.72, 0.86 * W / LOCK.w);                     // lockup scale
+const HERO = { x: W / 2, y: H / 2 - H * 0.037, s: Math.min(0.6, 0.62 * W / 860) };
+const FIN = { x: W / 2 + (LOCK.icx - LOCK.cx) * LS, y: H / 2, s: LOCK.k * LS };
+const WL0 = H * 0.574;                                            // water level
+
+// ---- helpers ----
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eIn = k => k * k * k, eOut = k => 1 - Math.pow(1 - k, 3);
+const eIO = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eBack = (k, s = 1.5) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+
+function img(src) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }); }
+let A = {};
+const ready = Promise.all([img('assets/blade.png'), img('assets/ring.png'), img('assets/text.png')]).then(([b, r, t]) => {
+  A = { blade: b, ring: r, text: t };
+  // grain to hide gradient banding
+  const n = document.createElement('canvas'); n.width = 256; n.height = 256;
+  const nx = n.getContext('2d'), d = nx.createImageData(256, 256);
+  let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < d.data.length; i += 4) { const v = rnd() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
+  nx.putImageData(d, 0, 0); A.noise = n;
+  A.off = document.createElement('canvas'); A.off.width = W; A.off.height = H;
+});
+
+const waveY = (x, t, wl, amp) => wl + amp * (7 * Math.sin(x * 0.0042 + t * 1.9) + 4 * Math.sin(x * 0.0093 - t * 1.4 + 1.3));
+function wavePath(c, t, wl, amp, close) {
+  c.beginPath();
+  for (let x = -10; x <= W + 10; x += 8) { const y = waveY(x, t, wl, amp); x < 0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+  if (close === 'below') { c.lineTo(W + 10, H + 10); c.lineTo(-10, H + 10); c.closePath(); }
+  if (close === 'above') { c.lineTo(W + 10, -10); c.lineTo(-10, -10); c.closePath(); }
+}
+
+function background() {
+  const g = ctx.createRadialGradient(W / 2, H * .45, 0, W / 2, H * .45, Math.hypot(W, H) * .62);
+  g.addColorStop(0, '#0c2036'); g.addColorStop(.55, '#08172a'); g.addColorStop(1, '#040b15');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+function water(t, wl, alpha) {
+  if (alpha <= 0) return;
+  ctx.save(); ctx.globalAlpha = alpha;
+  const g = ctx.createLinearGradient(0, wl - 20, 0, H);
+  g.addColorStop(0, '#0e4470'); g.addColorStop(.35, '#0a3156'); g.addColorStop(1, '#061a30');
+  wavePath(ctx, t, wl, 1, 'below'); ctx.fillStyle = g; ctx.fill();
+  // deeper swell bands
+  for (const [o, a, f] of [[H * .12, .35, .7], [H * .25, .3, 1.3]]) {
+    ctx.beginPath();
+    for (let x = -10; x <= W + 10; x += 12) { const y = wl + o + 26 * Math.sin(x * 0.0028 * f + t * .8 + o); x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+    ctx.lineTo(W + 10, H + 10); ctx.lineTo(-10, H + 10); ctx.closePath();
+    ctx.fillStyle = `rgba(3,14,28,${a})`; ctx.fill();
+  }
+  // surface line
+  wavePath(ctx, t, wl, 1); ctx.strokeStyle = 'rgba(120,190,245,.85)'; ctx.lineWidth = 2.2; ctx.stroke();
+  ctx.globalAlpha = alpha * .35; ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(90,170,240,.5)'; ctx.stroke();
+  ctx.restore();
+}
+
+function ripples(t, x, y, t0, n, maxR, alpha = 1) {
+  ctx.save();
+  for (let i = 0; i < n; i++) {
+    const k = seg(t, t0 + i * .11, t0 + i * .11 + 1.5); if (k <= 0 || k >= 1) continue;
+    const r = maxR * eOut(k) * (1 - i * .12);
+    ctx.globalAlpha = alpha * (1 - k) * .9;
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * .16, 0, 0, Math.PI * 2);
+    ctx.strokeStyle = '#8cc8f5'; ctx.lineWidth = 1.6; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// falling blade: green sliver, tip down, with light streaks
+function fallingBlade(t) {
+  const k = seg(t, 0, .62); if (t > .76) return;
+  const u = H / 1080, x = W / 2, y = lerp(H * .16, WL0, k * k);
+  const sink = seg(t, .62, .76);
+  ctx.save();
+  const len = H * .1 * (.5 + 1.5 * k);
+  for (let i = -2; i <= 2; i++) {
+    const g = ctx.createLinearGradient(0, y - 60 * u - len, 0, y - 50 * u);
+    g.addColorStop(0, 'rgba(60,220,130,0)'); g.addColorStop(1, i ? 'rgba(190,245,215,.4)' : 'rgba(60,220,130,.6)');
+    ctx.fillStyle = g; ctx.fillRect(x + i * 5 * u - .7 * u, y - 60 * u - len, (i ? 1.2 : 2.2) * u, len * (1 - sink));
+  }
+  ctx.beginPath(); ctx.rect(0, 0, W, waveY(x, t, WL0, 1)); ctx.clip();
+  ctx.translate(x, y + sink * 70 * u);
+  ctx.shadowColor = 'rgba(40,230,120,.75)'; ctx.shadowBlur = 24 * u; ctx.fillStyle = '#0aa63a';
+  ctx.beginPath(); ctx.moveTo(-12 * u, -46 * u); ctx.lineTo(12 * u, -64 * u); ctx.lineTo(12 * u, -16 * u); ctx.lineTo(-12 * u, 4 * u); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+// underwater trail: the swoosh being drawn
+function trail(t, wl) {
+  const k = eOut(seg(t, .66, 1.22)), fade = 1 - seg(t, 1.2, 1.55);
+  if (k <= 0 || fade <= 0) return;
+  const u = H / 1080, x0 = W / 2, y0 = wl + 6 * u;
+  const P = [[x0, y0], [x0 + 8 * u, y0 + 170 * u], [x0 - 90 * u, y0 + 238 * u], [x0 - 270 * u, y0 + 236 * u]];
+  const B = s => { const m = 1 - s; return [0, 1].map(j => m * m * m * P[0][j] + 3 * m * m * s * P[1][j] + 3 * m * s * s * P[2][j] + s * s * s * P[3][j]); };
+  ctx.save(); ctx.globalAlpha = fade; ctx.lineCap = 'round';
+  const N = 60;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * k, b = (i + 1) / N * k; if (b <= a) continue;
+    const p = B(a), q2 = B(b);
+    ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q2[0], q2[1]);
+    ctx.strokeStyle = `rgba(240,248,255,${.25 + .75 * (i / N)})`; ctx.lineWidth = (1 + 13 * Math.pow(b / Math.max(k, .01), 1.4)) * u; ctx.stroke();
+  }
+  // green head
+  const h = B(k), h2 = B(Math.max(0, k - .02)), ang = Math.atan2(h[1] - h2[1], h[0] - h2[0]);
+  ctx.translate(h[0], h[1]); ctx.rotate(ang);
+  ctx.fillStyle = '#068a2c'; ctx.shadowColor = 'rgba(40,230,120,.7)'; ctx.shadowBlur = 18 * u;
+  ctx.beginPath(); ctx.moveTo(34 * u, -2 * u); ctx.lineTo(-4 * u, -9 * u); ctx.lineTo(-12 * u, 8 * u); ctx.lineTo(28 * u, 8 * u); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+// draw icon layer (image) with transform; centre (x,y) refers to ICON bbox centre
+function drawLayer(c, im, x, y, s, rot, pivot) {
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.translate(pivot[0] - ICON.cx, pivot[1] - ICON.cy); c.rotate(rot); c.translate(-pivot[0], -pivot[1]);
+  c.drawImage(im, 0, 0); c.restore();
+}
+
+function render(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  background();
+  const u = H / 1080;
+  // water level: falls away after the icon has risen
+  const drop = eIO(seg(t, 1.7, 2.2));
+  const wl = lerp(WL0, H * 1.12, drop), wAlpha = 1 - seg(t, 1.95, 2.2);
+
+  // icon transform
+  const rise = seg(t, 1.05, 1.9);
+  const lock = eIO(seg(t, 2.3, 2.95));
+  let ix = lerp(HERO.x, FIN.x, lock), iy = lerp(HERO.y, FIN.y, lock), is = lerp(HERO.s, FIN.s, lock);
+  iy += (1 - eBack(rise, 1.1)) * (H * .62);
+  const rot = -0.9 * (1 - eOut(rise));
+  const ringOn = t >= 1.05;
+
+  water(t, wl, wAlpha);
+  trail(t, wl);
+
+  if (ringOn) {
+    // ring: above-water part solid, underwater part dim & blue
+    const o = A.off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
+    drawLayer(o, A.ring, ix, iy, is, rot, [ICON.gx, ICON.gy]);
+    ctx.save(); wavePath(ctx, t, wl, 1, 'above'); ctx.clip(); ctx.drawImage(A.off, 0, 0); ctx.restore();
+    if (wAlpha > 0) {
+      ctx.save(); wavePath(ctx, t, wl, 1, 'below'); ctx.clip();
+      ctx.globalAlpha = .38 * wAlpha; ctx.drawImage(A.off, 0, 0);
+      ctx.globalCompositeOperation = 'source-atop'; ctx.restore();
+    }
+  }
+  // blade pops onto the icon
+  const bk = seg(t, 1.42, 1.86);
+  if (bk > 0) {
+    const s = eBack(bk, 2.2);
+    ctx.save(); ctx.globalAlpha = clamp(bk * 3);
+    const bx = ix + (348 - ICON.cx) * is, by = iy + (520 - ICON.cy) * is - (1 - eOut(bk)) * 90 * u;
+    ctx.translate(bx, by); ctx.scale(s, s); ctx.translate(-bx, -by);
+    if (bk < 1) { ctx.shadowColor = `rgba(40,230,120,${.7 * (1 - bk)})`; ctx.shadowBlur = 40 * u; }
+    drawLayer(ctx, A.blade, ix, by - (520 - ICON.cy) * is, is, 0, [ICON.cx, ICON.cy]);
+    ctx.restore();
+  }
+
+  fallingBlade(t);
+  // impact splash
+  if (t > .6 && t < 1.4) {
+    ctx.save(); const k = seg(t, .62, 1.15);
+    for (let i = 0; i < 14; i++) {
+      const a = -Math.PI / 2 + (i / 13 - .5) * 2.2, v = (180 + (i * 37 % 90)) * u;
+      const px = W / 2 + Math.cos(a) * v * k * .9, py = WL0 + Math.sin(a) * v * k * 1.1 + 420 * u * k * k;
+      if (py > WL0 + 4) continue;
+      ctx.globalAlpha = (1 - k) * .9; ctx.fillStyle = '#bfe2ff';
+      ctx.beginPath(); ctx.arc(px, py, (2.6 - i % 3 * .6) * u, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  ripples(t, W / 2, waveY(W / 2, t, wl, 1), .62, 3, 330 * u, wAlpha);
+  ripples(t, ix, waveY(ix, t, wl, 1), 1.32, 3, 420 * u, wAlpha);
+  // after the water drops: faint ripple "shadow" under the icon
+  const sh = seg(t, 1.9, 2.15) * (1 - seg(t, 2.3, 2.8));
+  if (sh > 0) { ctx.save(); ctx.translate(0, 0); ripples(t, HERO.x, HERO.y + 300 * HERO.s / .6 * u, 1.9, 3, 380 * u, sh * .6); ctx.restore(); }
+
+  // text: title wipes in from the left, tagline rises
+  const tk = seg(t, 2.85, 3.45), gk = seg(t, 3.1, 3.65);
+  if (tk > 0) {
+    const tx = W / 2 + (LOCK.tx - LOCK.cx) * LS, ty = H / 2 + (LOCK.ty - LOCK.cy) * LS;
+    const tw = A.text.width, sp = LOCK.split;
+    ctx.save(); ctx.beginPath(); ctx.rect(tx - 20, ty - 20, (tw * LS + 40) * eOut(tk), sp * LS + 20); ctx.clip();
+    ctx.globalAlpha = clamp(tk * 2.2);
+    ctx.drawImage(A.text, 0, 0, tw, sp, tx - (1 - eOut(tk)) * 40 * u, ty, tw * LS, sp * LS);
+    ctx.restore();
+    if (gk > 0) {
+      ctx.save(); ctx.globalAlpha = eOut(gk);
+      ctx.drawImage(A.text, 0, sp, tw, A.text.height - sp, tx, ty + sp * LS + (1 - eOut(gk)) * 18 * u, tw * LS, (A.text.height - sp) * LS);
+      ctx.restore();
+    }
+  }
+  // sheen across the lockup
+  const sk = seg(t, 3.75, 4.55);
+  if (sk > 0 && sk < 1) {
+    const o = A.off.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H);
+    o.drawImage(cv, 0, 0);
+    const x0 = lerp(FIN.x - 300 * u, W / 2 + (LOCK.w - LOCK.cx) * LS + 200 * u, eIO(sk));
+    const g = ctx.createLinearGradient(x0 - 120 * u, 0, x0 + 120 * u, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(190,230,255,.55)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    // only on bright (logo) pixels: build mask from luminance via an offscreen
+    const m = document.createElement('canvas'); m.width = W; m.height = H; const mc = m.getContext('2d');
+    mc.fillStyle = g; mc.fillRect(0, H / 2 - 260 * u, W, 520 * u);
+    mc.globalCompositeOperation = 'destination-in';
+    // logo mask = icon + text layers redrawn
+    mc.save(); drawLayer(mc, A.ring, FIN.x, FIN.y, FIN.s, 0, [ICON.gx, ICON.gy]); drawLayer(mc, A.blade, FIN.x, FIN.y, FIN.s, 0, [ICON.cx, ICON.cy]);
+    mc.drawImage(A.text, W / 2 + (LOCK.tx - LOCK.cx) * LS, H / 2 + (LOCK.ty - LOCK.cy) * LS, A.text.width * LS, A.text.height * LS); mc.restore();
+    ctx.drawImage(m, 0, 0); ctx.restore();
+  }
+  // vignette + grain
+  ctx.save(); ctx.globalAlpha = .035; ctx.globalCompositeOperation = 'overlay';
+  for (let y = 0; y < H; y += 256) for (let x = 0; x < W; x += 256) ctx.drawImage(A.noise, x, y);
+  ctx.restore();
+  const fi = 1 - seg(t, 0, .12), fo = seg(t, DUR - .25, DUR);
+  if (fi + fo > 0) { ctx.fillStyle = `rgba(4,11,21,${Math.max(fi, fo)})`; ctx.fillRect(0, 0, W, H); }
+}
+window.render = render; window.ready = ready; window.DUR = DUR;
+</script></body></html>
