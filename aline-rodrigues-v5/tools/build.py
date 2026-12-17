@@ -146,7 +146,7 @@ def page():
 </section>
 
 <section class="dots" id="aline" aria-labelledby="dots-h">
-  <figure class="dots__photo" data-in><img src="assets/img/aline.jpg" alt="Retrato da Aline Rodrigues a sorrir" loading="lazy"></figure>
+  <figure class="dots__photo" data-in><img src="assets/img/aline-sepia.jpg" alt="Retrato da Aline Rodrigues a sorrir" loading="lazy"></figure>
   <div class="dots__mark" data-dots aria-hidden="true">{draw_mono('dm--story')}</div>
   <div class="dots__text">
     <p class="kick">Quem a recebe</p>
@@ -221,5 +221,14 @@ def page():
 </html>
 """
 
-(R / 'index.html').write_text(page())
+def sized(h):  # largura e altura em todas as imagens: sem saltos de layout, animações no momento certo
+  import re
+  from PIL import Image
+  def f(m):
+    tag = m.group(0)
+    if ' width=' in tag: return tag
+    w, hh = Image.open(R / m.group(1)).size
+    return tag[:-1] + f' width="{w}" height="{hh}" decoding="async">'
+  return re.sub(r'<img[^>]*?src="(assets/img/[^"]+)"[^>]*>', f, h)
+(R / 'index.html').write_text(sized(page()))
 print('ok')

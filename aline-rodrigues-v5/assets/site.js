@@ -4,6 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const G = window.gsap && window.ScrollTrigger && !reduce;
+  const mobile = matchMedia('(max-width: 960px), (pointer: coarse)').matches;
   if (!G) document.documentElement.classList.add('no-anim');
 
   /* ---------------- texto: palavras separadas, sublinhado à pena no itálico */
@@ -35,11 +36,12 @@
     const y = scrollY;
     nav.classList.toggle('is-scrolled', y > 20);
     if (fab) fab.classList.toggle('on', y > innerHeight * .8 && y < document.body.scrollHeight - innerHeight * 1.8);
-    if (pat && !reduce) pat.setAttribute('patternTransform', `translate(0 ${(-y * .06).toFixed(1)})`);
+    if (pat && !reduce && !mobile) pat.setAttribute('patternTransform', `translate(0 ${(-y * .06).toFixed(1)})`);
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+  if (fab) new IntersectionObserver(es => es.forEach(x => fab.classList.toggle('off', x.isIntersecting)), { rootMargin: '-15% 0px -15% 0px' }).observe($('.phone'));
 
   /* ---------------- cartões: setas e arrastar */
   const cards = $('[data-cards]');
@@ -63,11 +65,11 @@
   async function al(html, cls = '', my) {
     const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
     box.appendChild(t); down(); status.textContent = 'a escrever…';
-    await wait(Math.min(1500, 450 + html.replace(/<[^>]+>/g, '').length * 14));
+    await wait(Math.min(1100, 300 + html.replace(/<[^>]+>/g, '').length * 9));
     t.remove(); status.textContent = 'esteticista';
     if (my !== token) throw 0;
     const el = add(html, 'msg--al ' + cls, cls.includes('img') ? 'figure' : 'p');
-    await wait(260); if (my !== token) throw 0;
+    await wait(180); if (my !== token) throw 0;
     return el;
   }
   const me = txt => add(esc(txt), 'msg--me');
@@ -118,25 +120,30 @@
     } catch (_) { /* conversa recomeçada */ }
   }
   $('[data-restart]').addEventListener('click', () => run());
-  const toChat = () => $('#conversa').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: innerWidth > 960 ? 'center' : 'start' });
+  const toChat = () => (innerWidth > 960 ? $('#conversa') : $('.phone')).scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   $$('[data-book]').forEach(b => b.addEventListener('click', () => { toChat(); run(b.dataset.book); }));
   $$('[data-go-chat]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); toChat(); if (!started) run(); }));
   new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) { if (!started) run(); o.disconnect(); } }), { threshold: .45 }).observe($('.phone'));
 
   if (!G) return;
   gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true, autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
+  let rt; const refresh = () => { clearTimeout(rt); rt = setTimeout(() => ScrollTrigger.refresh(), 200); };
+  document.fonts && document.fonts.ready.then(refresh);
+  $$('img[loading="lazy"]').forEach(i => i.complete || i.addEventListener('load', refresh, { once: true }));
+  let lw = innerWidth; addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; refresh(); } });
   const E = 'expo.out';
 
   /* ---------------- hero: o monograma desenha-se, os pontos caem, a Aline aparece */
   const hero = $('.hero');
-  const tl = gsap.timeline({ defaults: { ease: E } });
+  const tl = gsap.timeline({ defaults: { ease: E } }), k = mobile ? .55 : 1;
   tl.to('.dm--hero .pen', { strokeDashoffset: 0, duration: 1.15, stagger: .3, ease: 'power2.inOut' }, .1)
     .from('.dm--hero .dm__dot', { y: -160, opacity: 0, duration: 1, stagger: .16, ease: 'bounce.out' }, 1.3)
-    .fromTo('.hero__cut', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.6 }, .5)
-    .to('.hero h1 .w', { y: 0, rotate: 0, duration: 1.2, stagger: .08 }, .7)
-    .to('.hero h1 .sw path', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1.45)
-    .to('.hero [data-h]', { opacity: 1, y: 0, duration: 1, stagger: .1 }, 1)
-    .from('.nav', { opacity: 0, y: -16, duration: .9 }, 1.1);
+    .fromTo('.hero__cut', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.4 }, .3 * k)
+    .to('.hero h1 .w', { y: 0, rotate: 0, duration: 1.1, stagger: .07 }, .6 * k)
+    .to('.hero h1 .sw path', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1.4 * k)
+    .to('.hero [data-h]', { opacity: 1, y: 0, duration: .9, stagger: .08 }, .9 * k)
+    .from('.nav', { opacity: 0, y: -16, duration: .9 }, mobile ? 0 : 1.1);
   gsap.to('.hero__mark', { yPercent: -14, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to('.hero__cut', { y: -60, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
   if (matchMedia('(pointer: fine)').matches) {
