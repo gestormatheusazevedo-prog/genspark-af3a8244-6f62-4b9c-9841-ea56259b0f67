@@ -1,6 +1,6 @@
 """Site v5 da Aline Rodrigues: «Os pontos da Aline».
 
-Pontos: os dois do monograma (ela e o marido), as missangas dos brincos que usa em todas as fotografias,
+Pontos: os dois do monograma, as missangas dos brincos que usa em todas as fotografias,
 os pontos de uma conversa. O logótipo desenha-se, cai em padrão gravado, abre-se num ponto que revela o cuidado.
 A conversa ao vivo mostra o cuidado passo a passo e acaba na marcação.
 """
@@ -150,8 +150,8 @@ def page():
   <div class="dots__mark" data-dots aria-hidden="true">{draw_mono('dm--story')}</div>
   <div class="dots__text">
     <p class="kick">Quem a recebe</p>
-    <h2 id="dots-h" class="t t--l" data-split><span class="ln"><span>Dois pontos.</span></span> <span class="ln"><em>Dois nomes.</em></span></h2>
-    <p class="dots__story" data-in>Um «i» de Aline, outro de Rodrigues. Os dois pontos do monograma <mark>somos eu e o meu marido.</mark></p>
+    <h2 id="dots-h" class="t t--l" data-split><span class="ln"><span>Quem cuida</span></span> <span class="ln"><em>de si.</em></span></h2>
+    <p class="dots__story" data-in>Sou a Aline, esteticista. Quem responde à sua mensagem, conversa consigo e faz o cuidado <mark>sou sempre eu.</mark></p>
     <p class="dots__q" data-in>«O que gostaria de manter?» é a primeira pergunta que faço.</p>
     <ol class="promise" data-in>
       <li><b>Antes da máscara, conversamos.</b> Vejo a pele consigo antes de escolher o cuidado.</li>
