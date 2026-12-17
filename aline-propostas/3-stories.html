@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aline Rodrigues · Proposta 3 · Stories</title>
+<meta name="description" content="Esteticista Aline Rodrigues: rosto, corpo e sobrancelhas, por marcação. Antes de começar, conversamos sobre a sua pele.">
+<meta property="og:image" content="share.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{height:auto;flex:none}.mono__ink{fill:currentColor}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.js [data-in]{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.js [data-in].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js [data-in]{opacity:1;transform:none}}
+
+:root{--bg:#1a0f0a;--bg2:#2b1810;--cr:#f6efe5;--mut:rgba(246,239,229,.66);--gold:#d6a866}
+body{background:var(--bg);color:var(--cr);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+.serif{font-family:"Instrument Serif",serif}
+.st{position:relative;height:100svh;min-height:600px;overflow:hidden;user-select:none}
+.st__slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease}
+.st__slide.on{opacity:1}
+.st__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 6s linear}
+.st__slide.on img{transform:scale(1)}
+.st::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,15,10,.92) 0%,rgba(26,15,10,.2) 50%,rgba(26,15,10,.55) 100%);pointer-events:none}
+.bars{position:absolute;top:16px;left:16px;right:16px;display:flex;gap:6px;z-index:3}
+.bars i{flex:1;height:3px;border-radius:3px;background:rgba(246,239,229,.3);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:var(--cr)}
+.who{position:absolute;top:34px;left:16px;z-index:3;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+.who .mono{width:34px;color:var(--cr)}.mono__dot{fill:var(--gold)}
+.who small{font-weight:400;color:var(--mut)}
+.st__txt{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 clamp(20px,6vw,96px) clamp(40px,9vh,90px);max-width:1100px}
+.st__t{font:400 clamp(4rem,10vw,10rem)/.86 "Instrument Serif",serif;margin:0;letter-spacing:-.01em}
+.st__t em{color:var(--gold)}
+.st__s{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:30em;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 26px;border-radius:99px;background:var(--cr);color:var(--bg);font-weight:600;transition:transform .16s,background .2s}
+.btn:hover{background:var(--gold)}.btn:active{transform:scale(.97)}
+.btn--o{background:transparent;color:var(--cr);box-shadow:inset 0 0 0 1.5px var(--cr)}.btn--o:hover{background:var(--cr);color:var(--bg)}
+.tap{position:absolute;top:0;bottom:30%;width:35%;z-index:2}.tap--l{left:0}.tap--r{right:0}
+.sec{padding:clamp(80px,12vh,140px) clamp(20px,6vw,96px)}
+.h2{font:400 clamp(3rem,6.4vw,6.2rem)/.92 "Instrument Serif",serif;margin:0}.h2 em{color:var(--gold)}
+.kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px clamp(20px,6vw,96px) 20px;margin:0 calc(-1*clamp(20px,6vw,96px));scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.rc{flex:none;width:clamp(240px,22vw,300px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;scroll-snap-align:start;background:var(--bg2)}
+.rc img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.rc:hover img{transform:scale(1.05)}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,15,10,.95) 10%,rgba(26,15,10,0) 60%)}
+.rc__t{position:absolute;left:18px;right:18px;bottom:18px;z-index:2}
+.rc__a{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.rc__n{font:400 32px/1 "Instrument Serif",serif;margin:6px 0 8px}
+.rc__s{font-size:14px;color:var(--mut);margin:0 0 14px}
+.rc__b{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;background:var(--cr);color:var(--bg);padding:8px 14px;border-radius:99px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:center;background:var(--bg2)}
+.about figure{margin:0;border-radius:200px 200px 20px 20px;overflow:hidden;aspect-ratio:4/5}.about figure img{width:100%;height:100%;object-fit:cover}
+.about p{color:var(--mut);font-size:18px}
+.prom{list-style:none;padding:0;margin:24px 0 0}.prom li{padding:14px 0;border-top:1px solid rgba(246,239,229,.14)}
+.prom b{display:block;font:400 28px/1.1 "Instrument Serif",serif;color:var(--cr)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.steps div{border:1px solid rgba(246,239,229,.16);border-radius:18px;padding:24px}
+.steps b{font:italic 400 40px/1 "Instrument Serif",serif;color:var(--gold)}.steps h3{font:400 30px "Instrument Serif",serif;margin:12px 0 6px}.steps p{color:var(--mut);margin:0}
+.todo{display:inline-block;border:1.5px dashed var(--gold);color:var(--gold);padding:4px 10px;border-radius:8px;font-size:14px;font-weight:600;margin:4px 6px 4px 0}
+.faq details{border-top:1px solid rgba(246,239,229,.14)}.faq summary{cursor:pointer;list-style:none;padding:18px 0;font:400 26px "Instrument Serif",serif}
+.faq summary::-webkit-details-marker{display:none}.faq p{color:var(--mut);margin:0 0 18px}
+.end{text-align:center}.end .h2{font-size:clamp(3.4rem,9vw,9rem)}.end p{color:var(--mut);margin:20px 0 30px}
+.foot{padding:28px clamp(20px,6vw,96px) 40px;color:var(--mut);font-size:13px;border-top:1px solid rgba(246,239,229,.12)}
+@media (max-width:900px){.about,.steps{grid-template-columns:1fr}.about figure{max-width:340px}.cta{flex-direction:column}.cta .btn{width:100%;justify-content:center}.st__t{font-size:clamp(3.6rem,17vw,5rem)}}
+
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<main>
+<section class="st" data-st aria-label="Apresentação">
+  <div class="bars"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div class="who"><svg class="mono" viewBox="238 205 114 84" aria-hidden="true"><path class="mono__ink" d="M296.972656 280.84375 C 293.191406 279.492188 290.746094 276.90625 289.3125 272.734375 C 287.636719 267.847656 287.789062 262.570312 289.832031 255.316406 C 289.964844 254.839844 288.96875 256.058594 287.625 258.019531 C 278.503906 271.3125 267.9375 278.582031 258.691406 277.925781 C 253.507812 277.5625 249.996094 275.378906 247.976562 271.28125 C 246.964844 269.230469 246.910156 268.914062 247.046875 266.058594 C 247.167969 263.457031 247.367188 262.644531 248.410156 260.457031 C 252.621094 251.625 264.101562 244.902344 275.710938 244.46875 L 279.496094 244.328125 L 275.496094 244.792969 C 270.921875 245.320312 268.007812 246.191406 263.839844 248.273438 C 251.675781 254.355469 246.648438 266.589844 253.746094 272.839844 C 257.597656 276.226562 263.425781 276.328125 269.863281 273.109375 C 276.761719 269.667969 284.585938 261.636719 289.976562 252.476562 C 294.136719 245.40625 296.59375 236.167969 295.511719 231.652344 C 293.996094 225.335938 288.273438 223.359375 279.339844 226.066406 C 276.183594 227.023438 276.351562 226.660156 279.5625 225.59375 C 282.847656 224.5 287.101562 223.914062 289.660156 224.195312 C 293.828125 224.652344 297.050781 227.425781 297.871094 231.246094 C 298.699219 235.109375 298.128906 238.492188 295.144531 247.425781 C 292.441406 255.507812 291.613281 259.558594 291.597656 264.777344 C 291.578125 270.570312 292.84375 274.511719 295.765625 277.746094 C 298.460938 280.738281 302.257812 280.945312 305.070312 278.261719 C 307.398438 276.039062 309.5625 270.273438 310.632812 263.402344 C 312.136719 253.792969 314.625 247.980469 318.820312 244.285156 C 326.230469 237.757812 338.316406 236.011719 342.410156 240.878906 C 342.910156 241.46875 343.316406 242.367188 343.316406 242.871094 C 343.320312 243.378906 343.417969 244.140625 343.53125 244.566406 C 343.65625 245.03125 343.585938 245.339844 343.355469 245.339844 C 343.140625 245.339844 342.96875 245.003906 342.96875 244.601562 C 342.96875 243.449219 340.484375 241.316406 338.4375 240.707031 C 334.765625 239.617188 329.332031 240.261719 325.253906 242.265625 C 318.316406 245.683594 315.4375 250.542969 313.371094 262.3125 C 311.871094 270.878906 310.757812 273.996094 307.925781 277.578125 C 305.351562 280.835938 300.773438 282.203125 296.972656 280.84375 ZM298.542969 272.105469 C 298.230469 270.902344 298.082031 268.359375 298.101562 264.605469 C 298.121094 259.9375 298.257812 258.453125 298.859375 256.265625 C 300.1875 251.433594 302.949219 246.019531 305.835938 242.585938 C 306.378906 241.945312 306.332031 242.117188 305.65625 243.273438 C 302.609375 248.476562 300.855469 252.894531 299.582031 258.585938 C 298.675781 262.609375 298.375 268.253906 298.902344 271.285156 C 299.398438 274.132812 299.1875 274.617188 298.542969 272.105469 Z"/><path class="mono__dot" d="M290.125 220.875 C 289.175781 219.820312 289.261719 216.96875 290.296875 215.292969 C 292.488281 211.746094 296.871094 212.503906 296.871094 216.429688 C 296.871094 217.871094 295.734375 220.007812 294.503906 220.886719 C 293.148438 221.847656 291.003906 221.84375 290.125 220.875 Z"/><path class="mono__dot" d="M318.878906 235.105469 C 317.027344 232.746094 319.988281 227.792969 323.253906 227.792969 C 325.601562 227.792969 326.589844 230.945312 324.988281 233.324219 C 323.179688 236.003906 320.261719 236.855469 318.878906 235.105469 Z"/></svg><span>Aline Rodrigues <small>· Estética &amp; Bem-estar</small></span></div>
+  <div class="st__slide on"><img class="" src="assets/img/hero-facial.jpg" alt="A Aline aplica uma máscara com pincel no rosto de uma cliente deitada">
+    <div class="st__txt"><h1 class="st__t">A sua pele,<br><em>a sua luz.</em></h1><p class="st__s">Esteticista para rosto, corpo e sobrancelhas, por marcação. Antes de começar, conversamos.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a><a class="btn btn--o" href="#cuidados">Ver os cuidados</a></div></div></div><div class="st__slide"><img class="" src="assets/img/rosto.jpg" alt="Creme aplicado na maçã do rosto" loading="lazy">
+    <div class="st__txt"><h2 class="st__t">Antes da<br><em>máscara.</em></h2><p class="st__s">Como sente a pele depois de lavar o rosto? Limpeza de pele profunda e hidratação facial.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a><a class="btn btn--o" href="#cuidados">Ver os cuidados</a></div></div></div><div class="st__slide"><img class="" src="assets/img/massagem.jpg" alt="A Aline faz uma massagem no braço de uma cliente" loading="lazy">
+    <div class="st__txt"><h2 class="st__t">Uma pausa<br><em>para si.</em></h2><p class="st__s">Massagem, drenagem, esfoliação e hidratação. Combinamos a pressão do toque.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a><a class="btn btn--o" href="#cuidados">Ver os cuidados</a></div></div></div><div class="st__slide"><img class="" src="assets/img/sobrancelhas-fio.jpg" alt="Olho e sobrancelha com um fio esticado por cima" loading="lazy">
+    <div class="st__txt"><h2 class="st__t">O arco é<br><em>seu.</em></h2><p class="st__s">Design e coloração. Mantemos o desenho, tiramos apenas o excesso.</p>
+    <div class="cta"><a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a><a class="btn btn--o" href="#cuidados">Ver os cuidados</a></div></div></div>
+  <button class="tap tap--l" type="button" aria-label="Anterior" data-prev></button><button class="tap tap--r" type="button" aria-label="Seguinte" data-next></button>
+</section>
+<section class="sec" id="cuidados"><p class="kick">8 cuidados · deslize</p><h2 class="h2" data-in>Escolha o <em>seu momento.</em></h2>
+  <div class="reel"><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20limpeza%20de%20pele%20profunda.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/creme.jpg" alt="Creme espalhado com um pincel de máscara" loading="lazy"><div class="rc__t"><span class="rc__a">Rosto</span>
+        <p class="rc__n">Limpeza de pele profunda</p><p class="rc__s">Para a pele que pede um recomeço: limpar, preparar e acalmar, sem pressa.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20hidrata%C3%A7%C3%A3o%20facial.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/brilho.jpg" alt="Rosto a sorrir com pontos de creme" loading="lazy"><div class="rc__t"><span class="rc__a">Rosto</span>
+        <p class="rc__n">Hidratação facial</p><p class="rc__s">Para a pele que repuxa. Devolve conforto e deixa-a descansar.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20massagem%20relaxante.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/massagem.jpg" alt="A Aline faz uma massagem no braço de uma cliente" loading="lazy"><div class="rc__t"><span class="rc__a">Corpo</span>
+        <p class="rc__n">Massagem relaxante</p><p class="rc__s">Imagine pousar a cabeça, soltar os ombros e ter um momento sem precisar de conversar.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20drenagem%20linf%C3%A1tica%20manual.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/corpo.jpg" alt="Mãos a deslizar óleo pela perna de uma cliente" loading="lazy"><div class="rc__t"><span class="rc__a">Corpo</span>
+        <p class="rc__n">Drenagem linfática manual</p><p class="rc__s">Movimentos lentos e leves, para quem sente as pernas pesadas ou o corpo cansado.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20esfolia%C3%A7%C3%A3o%20corporal.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/toalha.jpg" alt="Toalha enrolada com o monograma e uma taça de óleo" loading="lazy"><div class="rc__t"><span class="rc__a">Corpo</span>
+        <p class="rc__n">Esfoliação corporal</p><p class="rc__s">Pele renovada e macia, pronta para receber a hidratação.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20hidrata%C3%A7%C3%A3o%20corporal.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/despedida.jpg" alt="A Aline verte leite de banho numa taça" loading="lazy"><div class="rc__t"><span class="rc__a">Corpo</span>
+        <p class="rc__n">Hidratação corporal</p><p class="rc__s">Uma pausa para a pele e para si.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20design%20de%20sobrancelhas.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/pincel.jpg" alt="Mulher a pentear a sobrancelha" loading="lazy"><div class="rc__t"><span class="rc__a">Sobrancelhas</span>
+        <p class="rc__n">Design de sobrancelhas</p><p class="rc__s">Gosta do arco natural das suas sobrancelhas? Começamos por aí.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a><a class="rc" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20colora%C3%A7%C3%A3o%20de%20sobrancelhas.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><img class="" src="assets/img/espelho.jpg" alt="Espelho de mão com o monograma e um fio" loading="lazy"><div class="rc__t"><span class="rc__a">Sobrancelhas</span>
+        <p class="rc__n">Coloração de sobrancelhas</p><p class="rc__s">Um tom que acompanha o seu, sem pesar no olhar.</p><span class="rc__b"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar</span></div></a></div></section>
+<section class="sec about"><figure data-in><img class="" src="assets/img/aline.jpg" alt="Retrato da Aline Rodrigues a sorrir" loading="lazy"></figure>
+  <div data-in><p class="kick">Quem a recebe</p><h2 class="h2">Dois pontos.<br><em>Dois nomes.</em></h2><p>Um «i» de Aline, outro de Rodrigues. Os dois pontos do meu monograma somos eu e o meu marido.</p><ul class="prom"><li><b>Antes da máscara, conversamos.</b>Vejo a pele consigo antes de escolher o cuidado.</li><li><b>A pressão é a sua.</b>Combinamos o toque e ajusto ao longo da sessão.</li><li><b>O arco é seu.</b>Mantemos o desenho, tiramos apenas o excesso.</li></ul></div></section>
+<section class="sec"><p class="kick">Como marcar</p><h2 class="h2" data-in>Três passos, <em>sem compromisso.</em></h2><div class="steps"><div data-in><b>01</b><h3>Escreva-me</h3><p>Diga o que sente ou o cuidado que procura.</p></div><div data-in><b>02</b><h3>Combinamos</h3><p>Valor, duração, dia e hora. Sem compromisso até lá.</p></div><div data-in><b>03</b><h3>O seu momento</h3><p>Conversamos antes, ajusto durante, explico o depois.</p></div></div>
+  <p style="margin-top:36px"><span class="todo">Zona / morada: a Aline confirma</span><span class="todo">Dias e horário: a Aline confirma</span><span class="todo">Preços «desde»: a Aline confirma</span></p></section>
+<section class="sec faq" style="background:var(--bg2)"><p class="kick">Perguntas</p><details><summary>Quanto custa e quanto tempo demora?</summary><p>Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar.</p></details><details><summary>Pedir informação compromete-me a marcar?</summary><p>Não. Só reservo depois de combinarmos o cuidado, o dia e a hora consigo.</p></details><details><summary>E se eu não souber o que escolher?</summary><p>Escreva-me o que sente. Ajudo-a a comparar as opções.</p></details><details><summary>As fotografias são de clientes?</summary><p>Não. São imagens ilustrativas da campanha de lançamento, criadas com IA.</p></details></section>
+<section class="sec end"><h2 class="h2">Que dia lhe<br><em>dá jeito?</em></h2><p>Valor, local e horário por mensagem, antes de reservar.</p>
+  <a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a></section>
+</main>
+<footer class="foot">© 2026 Aline Rodrigues · <a href="https://www.instagram.com/alinerodrigues.estetica/" style="text-decoration:underline">Instagram</a> · As imagens são ilustrativas, criadas com IA para a campanha de lançamento, e não mostram resultados de clientes.</footer>
+<a href="index.html" style="position:fixed;left:12px;top:50%;z-index:99;background:#2b1810;color:#f6efe5;font:600 12px/1 system-ui,sans-serif;padding:10px 12px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.25);writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%)">← Propostas</a>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-in]').forEach(el=>io.observe(el));})();
+(()=>{const st=document.querySelector('[data-st]');const sl=[...st.querySelectorAll('.st__slide')],bars=[...st.querySelectorAll('.bars b')];
+const D=6000,red=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t0=performance.now(),paused=false;
+const go=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('on',k===i));bars.forEach((b,k)=>b.style.width=k<i?'100%':'0');t0=performance.now()};
+st.querySelector('[data-next]').onclick=()=>go(i+1);st.querySelector('[data-prev]').onclick=()=>go(i-1);
+let held=0;st.addEventListener('pointerdown',ev=>{if(ev.target.closest('a'))return;paused=true;held=performance.now()});addEventListener('pointerup',()=>{if(!paused)return;paused=false;t0+=performance.now()-held});
+if(red){bars.forEach(b=>b.style.width='100%');return}
+(function f(now){if(!paused){const p=Math.min(1,(now-t0)/D);bars[i].style.width=p*100+'%';if(p>=1)go(i+1)}requestAnimationFrame(f)})(t0);})();
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aline Rodrigues · Proposta 1 · Revista</title>
+<meta name="description" content="Esteticista Aline Rodrigues: rosto, corpo e sobrancelhas, por marcação. Antes de começar, conversamos sobre a sua pele.">
+<meta property="og:image" content="share.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+[hidden]{display:none!important}.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{height:auto;flex:none}.mono__ink{fill:currentColor}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.js [data-in]{opacity:0;transform:translateY(20px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.js [data-in].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js [data-in]{opacity:1;transform:none}}
+
+:root{--bg:#f3ede4;--ink:#1d130e;--mut:#6b5a4c;--acc:#9a6a35;--rule:#1d130e}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 Jost,system-ui,sans-serif}
+.serif{font-family:"Bodoni Moda",serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.mast{border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:18px 0;gap:16px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.mast__name{font:500 clamp(26px,3.4vw,40px)/1 "Bodoni Moda",serif;letter-spacing:.28em;text-transform:uppercase;text-align:center;display:flex;align-items:center;gap:14px}
+.mast__name .mono{width:38px}.mono__dot{fill:var(--acc)}
+.mast nav{display:flex;gap:22px}.mast nav a:hover{color:var(--acc)}
+.mast__r{justify-self:end}
+.issue{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:10px 0;border-bottom:3px double var(--rule)}
+.cover{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:40px 0 64px;border-bottom:1px solid var(--rule)}
+.cover h1{grid-column:1/-1;margin:0;font:400 clamp(4rem,12.5vw,12.4rem)/.86 "Bodoni Moda",serif;letter-spacing:-.04em}
+.cover h1 em{font-style:italic;color:var(--acc)}
+.cover__photo{grid-column:1/span 7;margin:0;aspect-ratio:4/3;overflow:hidden}
+.cover__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.cover figcaption{font-size:12px;color:var(--mut);margin-top:8px;letter-spacing:.04em}
+.cover__text{grid-column:9/span 4;align-self:end}
+.drop::first-letter{float:left;font:400 5.4em/.78 "Bodoni Moda",serif;margin:.06em .08em 0 0;color:var(--acc)}
+.cover__text p{margin:0 0 24px;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);height:56px;padding:0 28px;font:500 14px Jost;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,transform .16s}
+.btn:hover{background:var(--acc)}.btn:active{transform:scale(.97)}
+.kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 14px}
+.sec{padding:clamp(72px,11vh,120px) 0;border-bottom:1px solid var(--rule)}
+.h2{font:400 clamp(2.8rem,6vw,5.6rem)/.95 "Bodoni Moda",serif;margin:0;letter-spacing:-.03em}.h2 em{color:var(--acc)}
+.index{display:grid;grid-template-columns:4fr 8fr;gap:48px}
+.toc{list-style:none;margin:0;padding:0;counter-reset:t}
+.toc__area{font:italic 400 30px "Bodoni Moda",serif;color:var(--acc);margin:28px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.toc__area:first-child{margin-top:0}
+.toc details{border-bottom:1px solid rgba(29,19,14,.18)}
+.toc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:14px;padding:16px 0}
+.toc summary::-webkit-details-marker{display:none}
+.toc__n{font:400 15px "Bodoni Moda",serif;color:var(--mut);counter-increment:t}
+.toc__n::before{content:counter(t,decimal-leading-zero)}
+.toc__name{font:400 clamp(22px,2.2vw,28px)/1.15 "Bodoni Moda",serif;display:flex;gap:10px;align-items:baseline}
+.toc__name::after{content:"";flex:1;border-bottom:1px dotted rgba(29,19,14,.45);transform:translateY(-6px)}
+.toc__s{font-size:14px;color:var(--mut);text-align:right}
+.toc summary:hover .toc__name{font-style:italic;color:var(--acc)}
+.toc__body{padding:0 0 24px 44px;display:grid;grid-template-columns:1fr 160px;gap:24px;align-items:start}
+.toc__body p{margin:0 0 12px}.toc__body ol{margin:0 0 16px;padding-left:18px;color:var(--mut);font-size:15.5px}
+.toc__body img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.lnk{display:inline-flex;gap:8px;align-items:center;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px}.lnk:hover{color:var(--acc)}
+.inter{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:start}
+.inter figure{margin:0}.inter figure img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:sepia(.15)}
+.qa dt{font:italic 500 24px/1.3 "Bodoni Moda",serif;color:var(--acc);margin:28px 0 8px}.qa dd{margin:0;font-size:18px}
+.pull{font:italic 400 clamp(30px,3.4vw,46px)/1.15 "Bodoni Moda",serif;margin:40px 0 0;padding:24px 0;border-top:3px double var(--rule);border-bottom:3px double var(--rule)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--rule)}
+.cols3>div{padding:28px 28px 8px 0}.cols3>div+div{padding-left:28px;border-left:1px solid var(--rule)}
+.cols3 h3{font:400 30px "Bodoni Moda",serif;margin:0 0 6px}.cols3 p{margin:0 0 16px;color:var(--mut)}
+.todo{display:inline-block;border:1.5px dashed var(--acc);color:var(--acc);font-size:13px;padding:4px 10px;letter-spacing:.04em}
+.faq dt{font:400 22px "Bodoni Moda",serif;margin:22px 0 4px}.faq dd{margin:0;color:var(--mut)}
+.end{text-align:center;padding:clamp(80px,14vh,150px) 0}
+.end .h2{font-size:clamp(3.4rem,9vw,8.6rem)}
+.end p{color:var(--mut);margin:24px 0 32px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);padding:24px 0 40px;border-top:3px double var(--rule)}
+@media (max-width:900px){.mast{grid-template-columns:1fr auto}.mast nav{display:none}.mast__name{justify-self:start;letter-spacing:.16em;font-size:22px}
+.issue span:nth-child(2){display:none}
+.cover__photo,.cover__text{grid-column:1/-1}.index,.inter,.cols3{grid-template-columns:1fr}.cols3>div+div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+.toc__s{display:none}.toc__body{grid-template-columns:1fr;padding-left:0}.toc__body img{max-width:200px}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9}.bar .btn{width:100%;justify-content:center}}
+@media (min-width:901px){.bar{display:none}}
+
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><nav><a href="#indice">Índice</a><a href="#aline">A Aline</a></nav>
+  <a class="mast__name" href="#"><svg class="mono" viewBox="238 205 114 84" aria-hidden="true"><path class="mono__ink" d="M296.972656 280.84375 C 293.191406 279.492188 290.746094 276.90625 289.3125 272.734375 C 287.636719 267.847656 287.789062 262.570312 289.832031 255.316406 C 289.964844 254.839844 288.96875 256.058594 287.625 258.019531 C 278.503906 271.3125 267.9375 278.582031 258.691406 277.925781 C 253.507812 277.5625 249.996094 275.378906 247.976562 271.28125 C 246.964844 269.230469 246.910156 268.914062 247.046875 266.058594 C 247.167969 263.457031 247.367188 262.644531 248.410156 260.457031 C 252.621094 251.625 264.101562 244.902344 275.710938 244.46875 L 279.496094 244.328125 L 275.496094 244.792969 C 270.921875 245.320312 268.007812 246.191406 263.839844 248.273438 C 251.675781 254.355469 246.648438 266.589844 253.746094 272.839844 C 257.597656 276.226562 263.425781 276.328125 269.863281 273.109375 C 276.761719 269.667969 284.585938 261.636719 289.976562 252.476562 C 294.136719 245.40625 296.59375 236.167969 295.511719 231.652344 C 293.996094 225.335938 288.273438 223.359375 279.339844 226.066406 C 276.183594 227.023438 276.351562 226.660156 279.5625 225.59375 C 282.847656 224.5 287.101562 223.914062 289.660156 224.195312 C 293.828125 224.652344 297.050781 227.425781 297.871094 231.246094 C 298.699219 235.109375 298.128906 238.492188 295.144531 247.425781 C 292.441406 255.507812 291.613281 259.558594 291.597656 264.777344 C 291.578125 270.570312 292.84375 274.511719 295.765625 277.746094 C 298.460938 280.738281 302.257812 280.945312 305.070312 278.261719 C 307.398438 276.039062 309.5625 270.273438 310.632812 263.402344 C 312.136719 253.792969 314.625 247.980469 318.820312 244.285156 C 326.230469 237.757812 338.316406 236.011719 342.410156 240.878906 C 342.910156 241.46875 343.316406 242.367188 343.316406 242.871094 C 343.320312 243.378906 343.417969 244.140625 343.53125 244.566406 C 343.65625 245.03125 343.585938 245.339844 343.355469 245.339844 C 343.140625 245.339844 342.96875 245.003906 342.96875 244.601562 C 342.96875 243.449219 340.484375 241.316406 338.4375 240.707031 C 334.765625 239.617188 329.332031 240.261719 325.253906 242.265625 C 318.316406 245.683594 315.4375 250.542969 313.371094 262.3125 C 311.871094 270.878906 310.757812 273.996094 307.925781 277.578125 C 305.351562 280.835938 300.773438 282.203125 296.972656 280.84375 ZM298.542969 272.105469 C 298.230469 270.902344 298.082031 268.359375 298.101562 264.605469 C 298.121094 259.9375 298.257812 258.453125 298.859375 256.265625 C 300.1875 251.433594 302.949219 246.019531 305.835938 242.585938 C 306.378906 241.945312 306.332031 242.117188 305.65625 243.273438 C 302.609375 248.476562 300.855469 252.894531 299.582031 258.585938 C 298.675781 262.609375 298.375 268.253906 298.902344 271.285156 C 299.398438 274.132812 299.1875 274.617188 298.542969 272.105469 Z"/><path class="mono__dot" d="M290.125 220.875 C 289.175781 219.820312 289.261719 216.96875 290.296875 215.292969 C 292.488281 211.746094 296.871094 212.503906 296.871094 216.429688 C 296.871094 217.871094 295.734375 220.007812 294.503906 220.886719 C 293.148438 221.847656 291.003906 221.84375 290.125 220.875 Z"/><path class="mono__dot" d="M318.878906 235.105469 C 317.027344 232.746094 319.988281 227.792969 323.253906 227.792969 C 325.601562 227.792969 326.589844 230.945312 324.988281 233.324219 C 323.179688 236.003906 320.261719 236.855469 318.878906 235.105469 Z"/></svg>Aline Rodrigues</a>
+  <a class="mast__r lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcações</a></header>
+<div class="issue"><span>Nº 01 · Lançamento</span><span>Estética &amp; Bem-estar</span><span>Por marcação</span></div>
+<main>
+<section class="cover">
+  <h1>A sua pele,<br><em>a sua luz.</em></h1>
+  <figure class="cover__photo"><img class="" src="assets/img/hero-facial.jpg" alt="A Aline aplica uma máscara com pincel no rosto de uma cliente deitada"><figcaption>Antes da máscara, conversamos. Imagem ilustrativa.</figcaption></figure>
+  <div class="cover__text">
+    <p class="drop">Limpeza de pele, hidratação, massagem, drenagem e sobrancelhas. Antes de começar, a Aline pergunta como sente a pele e o que quer manter. Só reserva depois de combinarem.</p>
+    <a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a>
+  </div>
+</section>
+<section class="sec index" id="indice">
+  <div data-in><p class="kick">Nesta edição</p><h2 class="h2">Índice dos <em>cuidados.</em></h2><p style="color:var(--mut);margin-top:20px">Oito cuidados, três áreas. Abra cada um para ler como decorre.</p></div>
+  <ol class="toc" data-in><li class="toc__area">Rosto</li><li><details><summary><span class="toc__n"></span><span class="toc__name">Limpeza de pele profunda</span><span class="toc__s">Poros, pontos negros, pele baça</span></summary>
+        <div class="toc__body"><div><p>Para a pele que pede um recomeço: limpar, preparar e acalmar, sem pressa.</p><ol><li>A conversa: Vejo a pele consigo e pergunto como reage aos produtos que usa.</li><li>Limpar e preparar: Limpo, preparo a pele e extraio só o necessário.</li><li>Acalmar: Termino com uma máscara calmante e digo-lhe como cuidar da pele em casa.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20limpeza%20de%20pele%20profunda.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar limpeza de pele profunda <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/creme.jpg" alt="Creme espalhado com um pincel de máscara" loading="lazy"></div></details></li><li><details><summary><span class="toc__n"></span><span class="toc__name">Hidratação facial</span><span class="toc__s">Para a pele que repuxa</span></summary>
+        <div class="toc__body"><div><p>Para a pele que repuxa. Devolve conforto e deixa-a descansar.</p><ol><li>Limpeza suave: Preparo a pele sem a agredir.</li><li>A máscara certa: Escolhemos juntas a máscara pelo que a pele pede nesse dia.</li><li>Massagem facial: Termino com uma massagem leve no rosto e no pescoço.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20hidrata%C3%A7%C3%A3o%20facial.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar hidratação facial <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/brilho.jpg" alt="Rosto a sorrir com pontos de creme" loading="lazy"></div></details></li><li class="toc__area">Corpo</li><li><details><summary><span class="toc__n"></span><span class="toc__name">Massagem relaxante</span><span class="toc__s">Ombros e pescoço tensos</span></summary>
+        <div class="toc__body"><div><p>Imagine pousar a cabeça, soltar os ombros e ter um momento sem precisar de conversar.</p><ol><li>Onde sente tensão: Diga-me onde sente mais tensão. Começo por aí.</li><li>A pressão ao seu ritmo: Começo devagar, pergunto como sente a pressão e ajusto consigo.</li><li>A pausa: No fim, fica uns minutos deitada, sem pressa de se levantar.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20massagem%20relaxante.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar massagem relaxante <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/massagem.jpg" alt="A Aline faz uma massagem no braço de uma cliente" loading="lazy"></div></details></li><li><details><summary><span class="toc__n"></span><span class="toc__name">Drenagem linfática manual</span><span class="toc__s">Pernas pesadas, toque leve</span></summary>
+        <div class="toc__body"><div><p>Movimentos lentos e leves, para quem sente as pernas pesadas ou o corpo cansado.</p><ol><li>A conversa: Pergunto onde sente mais peso e se há alguma razão para adaptar o cuidado.</li><li>Movimentos lentos: O toque é leve e ritmado, sempre no sentido da circulação.</li><li>Sem pressa: Termino com calma e dou-lhe tempo para se levantar.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20drenagem%20linf%C3%A1tica%20manual.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar drenagem linfática manual <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/corpo.jpg" alt="Mãos a deslizar óleo pela perna de uma cliente" loading="lazy"></div></details></li><li><details><summary><span class="toc__n"></span><span class="toc__name">Esfoliação corporal</span><span class="toc__s">Pele áspera ou sem brilho</span></summary>
+        <div class="toc__body"><div><p>Pele renovada e macia, pronta para receber a hidratação.</p><ol><li>Preparar: Aqueço a pele com movimentos suaves.</li><li>Esfoliar: Movimentos circulares, zona a zona, com a pressão que pedir.</li><li>Retirar: Retiro com calma e deixo a pele pronta para hidratar.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20esfolia%C3%A7%C3%A3o%20corporal.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar esfoliação corporal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/toalha.jpg" alt="Toalha enrolada com o monograma e uma taça de óleo" loading="lazy"></div></details></li><li><details><summary><span class="toc__n"></span><span class="toc__name">Hidratação corporal</span><span class="toc__s">Pele seca, uma pausa leve</span></summary>
+        <div class="toc__body"><div><p>Uma pausa para a pele e para si.</p><ol><li>Escolher: Escolhemos o creme ou o óleo pela sua pele.</li><li>Aplicar: Aplico com uma massagem leve, sem pressa.</li><li>Absorver: Deixo a pele absorver antes de terminar.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20hidrata%C3%A7%C3%A3o%20corporal.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar hidratação corporal <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/despedida.jpg" alt="A Aline verte leite de banho numa taça" loading="lazy"></div></details></li><li class="toc__area">Sobrancelhas</li><li><details><summary><span class="toc__n"></span><span class="toc__name">Design de sobrancelhas</span><span class="toc__s">Mantém o seu arco natural</span></summary>
+        <div class="toc__body"><div><p>Gosta do arco natural das suas sobrancelhas? Começamos por aí.</p><ol><li>O que quer manter: Pergunto e olhamos juntas ao espelho.</li><li>Marcar o desenho: Marco o desenho antes de tirar qualquer pelo.</li><li>Só o excesso: Tiro apenas o excesso e mostro-lhe o resultado ao espelho.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20design%20de%20sobrancelhas.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar design de sobrancelhas <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/pincel.jpg" alt="Mulher a pentear a sobrancelha" loading="lazy"></div></details></li><li><details><summary><span class="toc__n"></span><span class="toc__name">Coloração de sobrancelhas</span><span class="toc__s">Um tom que acompanha o seu</span></summary>
+        <div class="toc__body"><div><p>Um tom que acompanha o seu, sem pesar no olhar.</p><ol><li>Escolher o tom: Comparamos com a sua pele e o seu cabelo.</li><li>Testar primeiro: Se for a primeira vez, testamos numa pequena zona antes.</li><li>Aplicar e retirar: Aplico, espero o tempo certo e retiro com cuidado.</li></ol><a class="lnk" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20colora%C3%A7%C3%A3o%20de%20sobrancelhas.%20Pode%20dizer-me%20o%20valor%2C%20a%20dura%C3%A7%C3%A3o%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener">Marcar coloração de sobrancelhas <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div><img class="" src="assets/img/espelho.jpg" alt="Espelho de mão com o monograma e um fio" loading="lazy"></div></details></li></ol>
+</section>
+<section class="sec inter" id="aline">
+  <figure data-in><img class="" src="assets/img/aline.jpg" alt="Retrato da Aline Rodrigues a sorrir" loading="lazy"></figure>
+  <div data-in><p class="kick">Entrevista</p><h2 class="h2">Dois pontos. <em>Dois nomes.</em></h2>
+    <p style="font-size:19px;margin-top:24px">Um «i» de Aline, outro de Rodrigues. Os dois pontos do meu monograma somos eu e o meu marido.</p>
+    <dl class="qa"><dt>Antes da máscara, conversamos.</dt><dd>Vejo a pele consigo antes de escolher o cuidado.</dd><dt>A pressão é a sua.</dt><dd>Combinamos o toque e ajusto ao longo da sessão.</dd><dt>O arco é seu.</dt><dd>Mantemos o desenho, tiramos apenas o excesso.</dd></dl>
+    <p class="pull">«O que gostaria de manter?» é a primeira pergunta que faço.</p></div>
+</section>
+<section class="sec"><p class="kick">Como marcar</p><div class="cols3" data-in><div><p class="kick">Passo 1</p><h3>Escreva-me</h3><p>Diga o que sente ou o cuidado que procura.</p></div><div><p class="kick">Passo 2</p><h3>Combinamos</h3><p>Valor, duração, dia e hora. Sem compromisso até lá.</p></div><div><p class="kick">Passo 3</p><h3>O seu momento</h3><p>Conversamos antes, ajusto durante, explico o depois.</p></div></div></section>
+<section class="sec"><p class="kick">Informações práticas</p><div class="cols3" data-in><div><p class="kick">Onde</p><p class="todo">Zona / morada: a Aline confirma</p></div><div><p class="kick">Quando</p><p class="todo">Dias e horário: a Aline confirma</p></div><div><p class="kick">Valores</p><p class="todo">Preços «desde»: a Aline confirma</p></div></div></section>
+<section class="sec"><p class="kick">Perguntas</p><dl class="faq" data-in><dt>Quanto custa e quanto tempo demora?</dt><dd>Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar.</dd><dt>Pedir informação compromete-me a marcar?</dt><dd>Não. Só reservo depois de combinarmos o cuidado, o dia e a hora consigo.</dd><dt>E se eu não souber o que escolher?</dt><dd>Escreva-me o que sente. Ajudo-a a comparar as opções.</dd><dt>As fotografias são de clientes?</dt><dd>Não. São imagens ilustrativas da campanha de lançamento, criadas com IA.</dd></dl></section>
+<section class="end"><h2 class="h2">Que dia lhe<br><em>dá jeito?</em></h2><p>Envie mensagem. Valor, local e horário antes de reservar.</p>
+  <a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a></section>
+</main>
+<footer class="foot"><span>© 2026 Aline Rodrigues · <a class="lnk" href="https://www.instagram.com/alinerodrigues.estetica/">Instagram</a></span><span>As imagens são ilustrativas, criadas com IA para a campanha de lançamento, e não mostram resultados de clientes.</span></footer>
+</div>
+<div class="bar"><a class="btn" href="https://wa.me/351911503985?text=Ol%C3%A1%2C%20Aline%21%20Gostava%20de%20marcar%20um%20cuidado.%20Pode%20dizer-me%20o%20valor%2C%20o%20local%20e%20os%20pr%C3%B3ximos%20hor%C3%A1rios%3F" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Marcar pelo WhatsApp</a></div>
+<a href="index.html" style="position:fixed;left:12px;top:50%;z-index:99;background:#2b1810;color:#f6efe5;font:600 12px/1 system-ui,sans-serif;padding:10px 12px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.25);writing-mode:vertical-rl;transform:rotate(180deg) translateY(50%)">← Propostas</a>
+<script>
+(()=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-in]').forEach(el=>io.observe(el));})();
+
+</script>
+</body>
+</html>
