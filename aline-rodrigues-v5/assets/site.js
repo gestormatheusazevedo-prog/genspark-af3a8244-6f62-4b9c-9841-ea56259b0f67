@@ -6,6 +6,28 @@
   const G = window.gsap && window.ScrollTrigger && !reduce;
   if (!G) document.documentElement.classList.add('no-anim');
 
+  /* ---------------- texto: palavras separadas, sublinhado à pena no itálico */
+  const words = (root, cls) => {
+    const walk = n => [...n.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const f = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) f.appendChild(document.createTextNode(t));
+          else { const w = document.createElement('span'); w.className = cls; w.textContent = t; f.appendChild(w); }
+        });
+        c.replaceWith(f);
+      } else if (c.nodeType === 1 && !c.classList.contains('beads')) walk(c);
+    });
+    walk(root);
+  };
+  const SW = '<svg class="sw" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8.5C38 3.5 92 2.2 140 4.6c22 1.1 40 3 57 5.6"/></svg>';
+  if (G) {
+    $$('.t .ln > *').forEach(el => words(el, 'w'));
+    $$('.t em').forEach(em => em.insertAdjacentHTML('beforeend', SW));
+    $$('[data-read]').forEach(el => words(el, 'rw'));
+  }
+
   /* ---------------- navegação, botão fixo, padrão vivo */
   const nav = $('[data-nav]'), fab = $('[data-fab]'), pat = $('#pat');
   let ticking = false;
@@ -111,7 +133,8 @@
   tl.to('.dm--hero .pen', { strokeDashoffset: 0, duration: 1.15, stagger: .3, ease: 'power2.inOut' }, .1)
     .from('.dm--hero .dm__dot', { y: -160, opacity: 0, duration: 1, stagger: .16, ease: 'bounce.out' }, 1.3)
     .fromTo('.hero__cut', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.6 }, .5)
-    .to('.hero h1 .ln > *', { y: 0, duration: 1.2, stagger: .12 }, .7)
+    .to('.hero h1 .w', { y: 0, rotate: 0, duration: 1.2, stagger: .08 }, .7)
+    .to('.hero h1 .sw path', { strokeDashoffset: 0, duration: 1.1, ease: 'power2.inOut' }, 1.45)
     .to('.hero [data-h]', { opacity: 1, y: 0, duration: 1, stagger: .1 }, 1)
     .from('.nav', { opacity: 0, y: -16, duration: .9 }, 1.1);
   gsap.to('.hero__mark', { yPercent: -14, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
@@ -122,8 +145,16 @@
   }
 
   /* ---------------- títulos e entradas */
-  $$('[data-split]').forEach(el => gsap.to($$('.ln > *', el), { y: 0, duration: 1.2, ease: E, stagger: .1, scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
-  $$('.band .t, .foot .t').forEach(el => gsap.from(el.children, { yPercent: 60, opacity: 0, duration: 1.2, ease: E, stagger: .1, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+  $$('[data-split]').forEach(el => gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 86%', once: true } })
+    .to($$('.w', el), { y: 0, rotate: 0, duration: 1.1, ease: E, stagger: .07 })
+    .to($$('.sw path', el), { strokeDashoffset: 0, duration: 1, ease: 'power2.inOut' }, '-=.55'));
+
+  /* manifesto: as palavras acendem-se à medida que lê */
+  $$('[data-read]').forEach(el => gsap.fromTo($$('.rw', el), { opacity: .14 }, { opacity: 1, ease: 'none', stagger: .1,
+    scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 45%', scrub: .6 } }));
+
+  /* palavras em destaque: o marcador passa quando a frase chega */
+  $$('mark').forEach(m => ScrollTrigger.create({ trigger: m, start: 'top 82%', once: true, onEnter: () => setTimeout(() => m.classList.add('on'), 450) }));
   ScrollTrigger.batch('[data-in]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: E, stagger: .08, overwrite: true }) });
   gsap.from('.card', { x: 120, opacity: 0, duration: 1.2, ease: E, stagger: .07, scrollTrigger: { trigger: '.cards', start: 'top 80%', once: true } });
 

@@ -39,11 +39,12 @@ CHAT = {
   'wa': WA,
 }
 
+def ROS(cx, cy):  # roseta do cartão de visita: o monograma quatro vezes, a rodar à volta de um centro
+  return ''.join(f'<g transform="translate({cx} {cy}) rotate({r})"><use href="#mono" x="-19" y="-36" width="38" height="28"/></g>' for r in (0, 90, 180, 270))
 def sym():  # o monograma como símbolo, para o padrão e para os desenhos
   return (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
           f'<symbol id="mono" viewBox="238 205 114 84"><path d="{L["ink"]}"/><path style="fill:var(--dot,currentColor)" d="{L["dotA"]}"/><path style="fill:var(--dot,currentColor)" d="{L["dotM"]}"/></symbol>'
-          f'<pattern id="pat" width="150" height="132" patternUnits="userSpaceOnUse">'
-          f'<use href="#mono" x="8" y="10" width="62" height="46"/><use href="#mono" x="83" y="76" width="62" height="46"/></pattern>'
+          f'<pattern id="pat" width="200" height="200" patternUnits="userSpaceOnUse"><g fill="#f8f3ec" fill-opacity=".13" style="--dot:rgba(248,243,236,.18)">' + ROS(50, 50) + ROS(150, 150) + '</g></pattern>'
           f'</defs></svg>')
 def pattern(cls=''):
   return f'<svg class="pat {cls}" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pat)"/></svg>'
@@ -109,16 +110,21 @@ def page():
   <div class="hero__text">
     <p class="kick" data-h>Esteticista · Rosto, corpo e sobrancelhas {beads(5)}</p>
     <h1 id="hero-h" class="t t--xl"><span class="ln"><span>A sua pele,</span></span> <span class="ln"><em>a sua luz.</em></span></h1>
-    <p class="hero__lede" data-h>Cuidados por marcação, com tempo para conversar. A Aline pergunta como sente a pele e o que quer manter, e só depois começa.</p>
+    <p class="hero__lede" data-h>Cuidados por marcação, com <mark>tempo para conversar.</mark> A Aline pergunta como sente a pele e o que quer manter, e <mark>só depois começa.</mark></p>
     <div class="hero__cta" data-h><a class="btn" href="#conversa" data-go-chat>Marcar o meu horário</a><a class="ul" href="#cuidados">Ver os cuidados</a></div>
   </div>
+</section>
+
+<section class="say" aria-label="Como trabalho">
+  <p class="kick">Como trabalho {beads(5)}</p>
+  <p class="say__t" data-read>Antes de cuidar da sua pele, <em>pergunto como a sente.</em> Combinamos o toque, explico cada passo e só depois começo. <em>Sem pressa, à sua medida.</em></p>
 </section>
 
 <section class="care" id="cuidados" aria-labelledby="care-h">
   <div class="care__head">
     <p class="kick">Os 8 cuidados</p>
     <h2 id="care-h" class="t t--l" data-split><span class="ln"><span>Cada cuidado começa</span></span> <span class="ln"><em>numa conversa.</em></span></h2>
-    <p data-in>Escolha um cuidado: a Aline explica-lhe como decorre e marca consigo.</p>
+    <p data-in>Escolha um cuidado: a Aline <mark>explica-lhe como decorre</mark> e marca consigo.</p>
     <div class="care__nav" data-in><button type="button" class="round" data-scroll="-1" aria-label="Anteriores">←</button><button type="button" class="round" data-scroll="1" aria-label="Seguintes">→</button></div>
   </div>
   <div class="cards" data-cards>{cards_html()}</div>
@@ -134,7 +140,7 @@ def page():
   <div class="talk__text">
     <p class="kick">A conversa {beads(5)}</p>
     <h2 id="talk-h" class="t t--l" data-split><span class="ln"><span>Antes da máscara,</span></span> <span class="ln"><em>conversamos.</em></span></h2>
-    <p data-in>Experimente: responda como responderia à Aline. Ela mostra-lhe, passo a passo, como decorre o cuidado, e a sua marcação segue pronta para o WhatsApp.</p>
+    <p data-in>Experimente: responda como responderia à Aline. Ela mostra-lhe, passo a passo, como decorre o cuidado, e a sua marcação segue <mark>pronta para o WhatsApp.</mark></p>
     <ul class="ok" data-in><li>Sem compromisso até combinarem</li><li>Valor e duração antes de reservar</li><li>Quem responde é a própria Aline</li></ul>
   </div>
 </section>
@@ -145,7 +151,7 @@ def page():
   <div class="dots__text">
     <p class="kick">Quem a recebe</p>
     <h2 id="dots-h" class="t t--l" data-split><span class="ln"><span>Dois pontos.</span></span> <span class="ln"><em>Dois nomes.</em></span></h2>
-    <p class="dots__story" data-in>Um «i» de Aline, outro de Rodrigues. Os dois pontos do monograma somos eu e o meu marido.</p>
+    <p class="dots__story" data-in>Um «i» de Aline, outro de Rodrigues. Os dois pontos do monograma <mark>somos eu e o meu marido.</mark></p>
     <p class="dots__q" data-in>«O que gostaria de manter?» é a primeira pergunta que faço.</p>
     <ol class="promise" data-in>
       <li><b>Antes da máscara, conversamos.</b> Vejo a pele consigo antes de escolher o cuidado.</li>
@@ -158,8 +164,8 @@ def page():
 <section class="band" aria-labelledby="band-h">
   {pattern()}
   <div class="band__in">
-    <div><p class="kick kick--light">Um momento só seu</p><h2 id="band-h" class="t t--l"><span>Uma pausa</span> <em>para si.</em></h2></div>
-    <div><p>Diga-me o que sente. Explico-lhe as opções, o valor e a duração, e só reservo depois de combinarmos.</p>
+    <div><p class="kick kick--light">Um momento só seu</p><h2 id="band-h" class="t t--l" data-split><span class="ln"><span>Uma pausa</span></span> <span class="ln"><em>para si.</em></span></h2></div>
+    <div><p>Diga-me o que sente. Explico-lhe as opções, o valor e a duração, e <mark>só reservo depois de combinarmos.</mark></p>
     <a class="btn btn--light" href="#conversa" data-go-chat>Marcar o meu horário</a></div>
   </div>
   <img class="band__cut" src="assets/img/cut-facial.webp" alt="" loading="lazy">
@@ -178,13 +184,13 @@ def page():
     <p data-in>Novidades, cuidados e a conversa de cada semana.</p>
     <a class="ul" href="{IG}" target="_blank" rel="noopener">Seguir @alinerodrigues.estetica →</a>
     <h3 class="social__h3" data-in>Prefere escrever já?</h3>
-    <p data-in>Mande uma mensagem com a sua dúvida. Quem responde é a Aline.</p>
+    <p data-in>Mande uma mensagem com a sua dúvida. Quem responde é <mark>a própria Aline.</mark></p>
     <a class="ul" href="{e(wa('Olá, Aline! Tenho uma pergunta: '))}" target="_blank" rel="noopener">Enviar mensagem no WhatsApp →</a>
   </div>
 </section>
 
 <section class="info" id="perguntas" aria-labelledby="info-h">
-  <div class="info__prac" data-in><p class="kick">Informações</p><h2 id="info-h" class="t t--m">Onde, quando <em>e quanto.</em></h2>
+  <div class="info__prac" data-in><p class="kick">Informações</p><h2 id="info-h" class="t t--m" data-split><span class="ln"><span>Onde, quando</span></span> <span class="ln"><em>e quanto.</em></span></h2>
     <dl><dt>Onde</dt><dd><span class="todo">Zona: a Aline confirma</span>A morada segue com a marcação.</dd>
     <dt>Quando</dt><dd><span class="todo">Dias e horário: a Aline confirma</span>Só por marcação.</dd>
     <dt>Valores</dt><dd><span class="todo">Preços «desde»: a Aline confirma</span>O valor exato antes de reservar.</dd></dl></div>
@@ -196,7 +202,7 @@ def page():
   {pattern()}
   <div class="foot__cta">
     {mono_use('foot__mono')}
-    <h2 class="t t--xl"><span>Que dia lhe</span> <em>dá jeito?</em></h2>
+    <h2 class="t t--xl" data-split><span class="ln"><span>Que dia lhe</span></span> <span class="ln"><em>dá jeito?</em></span></h2>
     <a class="btn btn--light" href="#conversa" data-go-chat>Marcar o meu horário</a>
   </div>
   <div class="foot__cols">
