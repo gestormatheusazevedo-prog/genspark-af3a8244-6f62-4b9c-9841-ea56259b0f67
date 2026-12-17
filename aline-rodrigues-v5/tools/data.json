@@ -1,0 +1,337 @@
+{
+ "CATS": {
+  "rosto": {
+   "tab": "Facial",
+   "name": "Rosto",
+   "word": "rosto",
+   "n": "01",
+   "title": "Antes da máscara, conversamos.",
+   "note": "Como sente a pele depois de a lavar?",
+   "hero": "cat-rosto.jpg",
+   "intro": "Como sente a pele depois de lavar o rosto? Se tem dúvidas entre uma limpeza de pele profunda e uma hidratação facial, escreva-me. Explico-lhe como funciona cada sessão.",
+   "quote": "Como sente a pele depois de lavar o rosto?",
+   "gallery": [
+    "ig-feed-1.jpg",
+    "cat-rosto.jpg",
+    "d-hidratacao-facial.jpg",
+    "ig-story-4.jpg",
+    "hero.jpg",
+    "oval-rosto.jpg"
+   ]
+  },
+  "corpo": {
+   "tab": "Corporal",
+   "name": "Corpo",
+   "word": "corpo",
+   "n": "02",
+   "title": "Solte os ombros.",
+   "note": "Do detalhe ao gesto",
+   "hero": "cat-corpo.jpg",
+   "intro": "Uma pausa para si. Na massagem relaxante, combinamos a pressão do toque e ajustamos ao longo da sessão. Em cada cuidado do corpo, o ritmo é o seu.",
+   "quote": "Combinamos a pressão do toque e ajustamos ao longo da sessão.",
+   "gallery": [
+    "ig-feed-2.jpg",
+    "cat-corpo.jpg",
+    "d-massagem.jpg",
+    "d-drenagem.jpg",
+    "oval-corpo.jpg",
+    "visita-despedida.jpg"
+   ]
+  },
+  "olhar": {
+   "tab": "Sobrancelhas",
+   "name": "Sobrancelhas",
+   "word": "olhar",
+   "n": "03",
+   "title": "O arco é seu.",
+   "note": "Mantemos o desenho, tiramos o excesso",
+   "hero": "cat-olhar.jpg",
+   "intro": "Gosta do arco natural das suas sobrancelhas? Podemos manter o desenho e tirar apenas o excesso. Se procura coloração, também combinamos o tom antes de começar.",
+   "quote": "Gosta do arco natural das suas sobrancelhas?",
+   "gallery": [
+    "ig-feed-3.jpg",
+    "ig-story-2.jpg",
+    "d-design.jpg",
+    "ig-story-3.jpg",
+    "oval-olhar.jpg",
+    "historia.jpg"
+   ]
+  }
+ },
+ "PRICE": [
+  "Quanto custa e quanto tempo demora?",
+  "Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar."
+ ],
+ "HOLD": [
+  "O meu horário fica logo reservado?",
+  "Só depois de combinarmos. Confirmo consigo o dia, a hora e o cuidado antes de reservar."
+ ],
+ "SERVICES": [
+  {
+   "id": "limpeza",
+   "cat": "rosto",
+   "name": "Limpeza de pele profunda",
+   "img": "cat-rosto.jpg",
+   "lead": "Para a pele que pede um recomeço: limpar, preparar e acalmar, sem pressa.",
+   "who": [
+    "Poros visíveis ou pontos negros",
+    "Pele baça ou cansada",
+    "Quem quer começar uma rotina com orientação"
+   ],
+   "steps": [
+    [
+     "A conversa",
+     "Vejo a pele consigo e pergunto como reage aos produtos que usa."
+    ],
+    [
+     "Limpar e preparar",
+     "Limpo, preparo a pele e extraio só o necessário."
+    ],
+    [
+     "Acalmar",
+     "Termino com uma máscara calmante e digo-lhe como cuidar da pele em casa."
+    ]
+   ],
+   "after": "Evite maquilhagem e sol direto no próprio dia. Antes de sair, explico-lhe o resto.",
+   "faq": [
+    "A pele fica vermelha depois?",
+    "Pode ficar um pouco rosada nas horas seguintes. Antes de sair, digo-lhe como cuidar dela em casa."
+   ]
+  },
+  {
+   "id": "hidratacao-facial",
+   "cat": "rosto",
+   "name": "Hidratação facial",
+   "img": "oval-rosto.jpg",
+   "lead": "Para a pele que repuxa. Devolve conforto e deixa-a descansar.",
+   "who": [
+    "Pele que repuxa depois de lavar",
+    "Pele exposta ao frio, ao sol ou ao ar condicionado",
+    "Quem quer uma pausa curta só para o rosto"
+   ],
+   "steps": [
+    [
+     "Limpeza suave",
+     "Preparo a pele sem a agredir."
+    ],
+    [
+     "A máscara certa",
+     "Escolhemos juntas a máscara pelo que a pele pede nesse dia."
+    ],
+    [
+     "Massagem facial",
+     "Termino com uma massagem leve no rosto e no pescoço."
+    ]
+   ],
+   "after": "Mantenha o seu hidratante habitual. A pele agradece a rotina.",
+   "faq": [
+    "Limpeza ou hidratação: qual escolho?",
+    "Se tem dúvidas, escreva-me. Explico-lhe como funciona cada sessão e decidimos juntas."
+   ]
+  },
+  {
+   "id": "drenagem",
+   "cat": "corpo",
+   "name": "Drenagem linfática manual",
+   "img": "d-drenagem.jpg",
+   "lead": "Movimentos lentos e leves, para quem sente as pernas pesadas ou o corpo cansado.",
+   "who": [
+    "Pernas pesadas ao fim do dia",
+    "Sensação de inchaço",
+    "Quem procura um toque leve e ritmado"
+   ],
+   "steps": [
+    [
+     "A conversa",
+     "Pergunto onde sente mais peso e se há alguma razão para adaptar o cuidado."
+    ],
+    [
+     "Movimentos lentos",
+     "O toque é leve e ritmado, sempre no sentido da circulação."
+    ],
+    [
+     "Sem pressa",
+     "Termino com calma e dou-lhe tempo para se levantar."
+    ]
+   ],
+   "after": "Beba água ao longo do dia. Se tiver alguma condição de saúde, fale primeiro com o seu médico.",
+   "faq": [
+    "Dói?",
+    "Não deve doer. Se algo a incomodar, diga-me e ajusto o gesto ou paramos."
+   ]
+  },
+  {
+   "id": "massagem",
+   "cat": "corpo",
+   "name": "Massagem relaxante",
+   "img": "cat-corpo.jpg",
+   "lead": "Imagine pousar a cabeça, soltar os ombros e ter um momento sem precisar de conversar.",
+   "who": [
+    "Ombros e pescoço tensos",
+    "Semanas de pouco descanso",
+    "Quem quer um momento em silêncio"
+   ],
+   "steps": [
+    [
+     "Onde sente tensão",
+     "Diga-me onde sente mais tensão. Começo por aí."
+    ],
+    [
+     "A pressão ao seu ritmo",
+     "Começo devagar, pergunto como sente a pressão e ajusto consigo."
+    ],
+    [
+     "A pausa",
+     "No fim, fica uns minutos deitada, sem pressa de se levantar."
+    ]
+   ],
+   "after": "Se puder, não marque nada logo a seguir. A calma também faz parte do cuidado.",
+   "faq": [
+    "E se a pressão for demasiado forte?",
+    "Basta dizer «mais leve». Posso reduzir a pressão, mudar de zona ou parar."
+   ]
+  },
+  {
+   "id": "esfoliacao",
+   "cat": "corpo",
+   "name": "Esfoliação corporal",
+   "img": "oval-corpo.jpg",
+   "lead": "Pele renovada e macia, pronta para receber a hidratação.",
+   "who": [
+    "Pele áspera ou sem brilho",
+    "Antes de uma hidratação",
+    "Mudança de estação"
+   ],
+   "steps": [
+    [
+     "Preparar",
+     "Aqueço a pele com movimentos suaves."
+    ],
+    [
+     "Esfoliar",
+     "Movimentos circulares, zona a zona, com a pressão que pedir."
+    ],
+    [
+     "Retirar",
+     "Retiro com calma e deixo a pele pronta para hidratar."
+    ]
+   ],
+   "after": "Hidrate a pele nos dias seguintes e evite sol direto no próprio dia.",
+   "faq": [
+    "Tenho a pele sensível. Posso fazer?",
+    "Diga-me antes de começar. Escolho um gesto mais suave e começamos por uma pequena zona."
+   ]
+  },
+  {
+   "id": "hidratacao-corporal",
+   "cat": "corpo",
+   "name": "Hidratação corporal",
+   "img": "visita-despedida.jpg",
+   "lead": "Uma pausa para a pele e para si.",
+   "who": [
+    "Pele seca ou que repuxa",
+    "Depois de uma esfoliação",
+    "Quem quer uma pausa leve"
+   ],
+   "steps": [
+    [
+     "Escolher",
+     "Escolhemos o creme ou o óleo pela sua pele."
+    ],
+    [
+     "Aplicar",
+     "Aplico com uma massagem leve, sem pressa."
+    ],
+    [
+     "Absorver",
+     "Deixo a pele absorver antes de terminar."
+    ]
+   ],
+   "after": "Pode vestir-se logo a seguir. Mantenha a hidratação em casa.",
+   "faq": [
+    "Posso vestir-me logo a seguir?",
+    "Pode. Deixo a pele absorver antes de terminar."
+   ]
+  },
+  {
+   "id": "design",
+   "cat": "olhar",
+   "name": "Design de sobrancelhas",
+   "img": "cat-olhar.jpg",
+   "lead": "Gosta do arco natural das suas sobrancelhas? Começamos por aí.",
+   "who": [
+    "Quem quer manter o desenho natural",
+    "Sobrancelhas que perderam a forma",
+    "Antes de um dia especial"
+   ],
+   "steps": [
+    [
+     "O que quer manter",
+     "Pergunto e olhamos juntas ao espelho."
+    ],
+    [
+     "Marcar o desenho",
+     "Marco o desenho antes de tirar qualquer pelo."
+    ],
+    [
+     "Só o excesso",
+     "Tiro apenas o excesso e mostro-lhe o resultado ao espelho."
+    ]
+   ],
+   "after": "Evite esfregar a zona no próprio dia. Combinamos juntas quando voltar.",
+   "faq": [
+    "E se eu quiser mudar o desenho?",
+    "Mostro-lhe ao espelho o que muda e decidimos juntas, passo a passo."
+   ]
+  },
+  {
+   "id": "coloracao",
+   "cat": "olhar",
+   "name": "Coloração de sobrancelhas",
+   "img": "d-coloracao.jpg",
+   "lead": "Um tom que acompanha o seu, sem pesar no olhar.",
+   "who": [
+    "Sobrancelhas claras ou com falhas de cor",
+    "Quem quer um olhar mais definido",
+    "Pelos brancos nas sobrancelhas"
+   ],
+   "steps": [
+    [
+     "Escolher o tom",
+     "Comparamos com a sua pele e o seu cabelo."
+    ],
+    [
+     "Testar primeiro",
+     "Se for a primeira vez, testamos numa pequena zona antes."
+    ],
+    [
+     "Aplicar e retirar",
+     "Aplico, espero o tempo certo e retiro com cuidado."
+    ]
+   ],
+   "after": "Evite molhar a zona nas primeiras horas.",
+   "faq": [
+    "Quanto tempo dura a cor?",
+    "Depende da pele e dos cuidados. Explico-lhe na sessão o que pode esperar."
+   ]
+  }
+ ],
+ "ANSWERS": [
+  [
+   "Escolhemos juntas.",
+   "Pode pedir uma conversa sem escolher um serviço. Diga-me o que sente ou o que gostaria de mudar e ajudo-a a comparar as opções."
+  ],
+  [
+   "Antes de decidir.",
+   "Escolha o cuidado que lhe interessa e peça os detalhes por mensagem. Combinamos o valor e a duração antes de confirmar."
+  ],
+  [
+   "Perto de si, com calma.",
+   "Digo-lhe a morada e como chegar quando combinarmos o horário. O espaço é tranquilo e o tempo é só seu."
+  ],
+  [
+   "Só depois de combinarmos.",
+   "O pedido fica pendente até eu responder. Confirmo consigo o dia, a hora e o cuidado antes de reservar."
+  ]
+ ]
+}

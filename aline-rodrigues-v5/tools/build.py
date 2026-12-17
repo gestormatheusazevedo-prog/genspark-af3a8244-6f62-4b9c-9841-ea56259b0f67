@@ -1,0 +1,219 @@
+"""Site v5 da Aline Rodrigues: «Os pontos da Aline».
+
+Pontos: os dois do monograma (ela e o marido), as missangas dos brincos que usa em todas as fotografias,
+os pontos de uma conversa. O logótipo desenha-se, cai em padrão gravado, abre-se num ponto que revela o cuidado.
+A conversa ao vivo mostra o cuidado passo a passo e acaba na marcação.
+"""
+import json, pathlib, html, urllib.parse
+
+R = pathlib.Path(__file__).resolve().parent.parent
+D = json.loads((R / 'tools/data.json').read_text())
+L = json.loads((R / 'tools/logo.json').read_text())
+WA = '351911503985'          # confirmar com a Aline
+IG = 'https://www.instagram.com/alinerodrigues.estetica/'
+e = lambda s: html.escape(str(s), quote=True)
+SERV = D['SERVICES']; BY = {s['id']: s for s in SERV}
+def wa(t): return f'https://wa.me/{WA}?text=' + urllib.parse.quote(t)
+BOOK = wa('Olá, Aline! Gostava de marcar um cuidado. Pode dizer-me o valor, o local e os próximos horários?')
+
+PHOTO = {'limpeza': 'creme', 'hidratacao-facial': 'brilho', 'drenagem': 'corpo', 'massagem': 'massagem',
+         'esfoliacao': 'toalha', 'hidratacao-corporal': 'despedida', 'design': 'pincel', 'coloracao': 'espelho'}
+SHORT = {'limpeza': 'Poros, pontos negros, pele baça', 'hidratacao-facial': 'Para a pele que repuxa',
+         'drenagem': 'Pernas pesadas, toque leve', 'massagem': 'Ombros e pescoço tensos',
+         'esfoliacao': 'Pele áspera ou sem brilho', 'hidratacao-corporal': 'Pele seca, uma pausa leve',
+         'design': 'Mantém o seu arco natural', 'coloracao': 'Um tom que acompanha o seu'}
+AREAS = [
+  ('rosto', 'Rosto', 'Antes da', 'máscara.', 'ig-rosto', ['limpeza', 'hidratacao-facial'], 'Como sente a pele depois de a lavar?',
+   [('Repuxa', 'hidratacao-facial', 'Sinto a pele a repuxar depois de a lavar'), ('Baça, cansada', 'limpeza', 'Sinto a pele baça e cansada'),
+    ('Poros, pontos negros', 'limpeza', 'Tenho poros visíveis e pontos negros'), ('Castigada pelo frio ou sol', 'hidratacao-facial', 'Sinto a pele castigada pelo frio e pelo sol')]),
+  ('corpo', 'Corpo', 'Uma pausa', 'para si.', 'ig-corpo', ['massagem', 'drenagem', 'esfoliacao', 'hidratacao-corporal'], 'O que é que o corpo lhe está a pedir?',
+   [('Soltar os ombros', 'massagem', 'Tenho os ombros e o pescoço tensos'), ('Pernas leves', 'drenagem', 'Sinto as pernas pesadas ao fim do dia'),
+    ('Pele macia', 'esfoliacao', 'Tenho a pele do corpo áspera, sem brilho'), ('Pele hidratada', 'hidratacao-corporal', 'Tenho a pele do corpo seca')]),
+  ('olhar', 'Sobrancelhas', 'O arco é', 'seu.', 'ig-olhar', ['design', 'coloracao'], 'Gosta do arco natural das suas sobrancelhas?',
+   [('Sim, quero manter', 'design', 'Gosto do meu arco natural e quero mantê-lo'), ('Perderam a forma', 'design', 'As minhas sobrancelhas perderam a forma'),
+    ('Quero mais cor', 'coloracao', 'As minhas sobrancelhas são claras ou têm falhas'), ('Tenho pelos brancos', 'coloracao', 'Tenho pelos brancos nas sobrancelhas')]),
+]
+CHAT = {
+  'areas': [{'k': k, 'n': n, 'q': q, 'opts': [{'t': t, 's': s, 'm': m} for t, s, m in opts]} for k, n, a, b, post, ids, q, opts in AREAS],
+  'svc': {sid: {'n': s['name'], 'lead': s['lead'], 'p': PHOTO[sid], 'steps': s['steps'], 'after': s['after']} for sid, s in BY.items()},
+  'wa': WA,
+}
+
+def sym():  # o monograma como símbolo, para o padrão e para os desenhos
+  return (f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'
+          f'<symbol id="mono" viewBox="238 205 114 84"><path d="{L["ink"]}"/><path style="fill:var(--dot,currentColor)" d="{L["dotA"]}"/><path style="fill:var(--dot,currentColor)" d="{L["dotM"]}"/></symbol>'
+          f'<pattern id="pat" width="150" height="132" patternUnits="userSpaceOnUse">'
+          f'<use href="#mono" x="8" y="10" width="62" height="46"/><use href="#mono" x="83" y="76" width="62" height="46"/></pattern>'
+          f'</defs></svg>')
+def pattern(cls=''):
+  return f'<svg class="pat {cls}" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pat)"/></svg>'
+def draw_mono(cls):  # traço desenhado pela «caneta» (máscara) + dois pontos que caem
+  pens = ''.join(f'<path class="pen" pathLength="1" d="{L[k]}"/>' for k in ('penA', 'penB', 'penC'))
+  mid = 'm' + cls.replace(' ', '')
+  return (f'<svg class="dm {cls}" viewBox="236 200 118 92" aria-hidden="true"><defs><mask id="{mid}" maskUnits="userSpaceOnUse" x="230" y="195" width="130" height="100">{pens}</mask></defs>'
+          f'<path class="dm__ink" mask="url(#{mid})" d="{L["ink"]}"/>'
+          f'<path class="dm__dot dm__dot--a" d="{L["dotA"]}"/><path class="dm__dot dm__dot--m" d="{L["dotM"]}"/></svg>')
+def mono_use(cls=''):
+  return f'<svg class="{cls}" viewBox="0 0 114 84" aria-hidden="true"><use href="#mono" width="114" height="84"/></svg>'
+def beads(n=9):
+  return '<span class="beads" aria-hidden="true">' + ''.join(f'<i style="--d:{i}"></i>' for i in range(n)) + '</span>'
+WAI = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>'
+
+def cards_html():
+  out = ''
+  for k, n, a, b, post, ids, q, opts in AREAS:
+    for sid in ids:
+      out += f"""<button type="button" class="card" data-book="{sid}">
+        <img src="assets/img/{PHOTO[sid]}.jpg" alt="" loading="lazy">
+        <span class="card__t"><small>{n}</small><b>{e(BY[sid]['name'])}</b><span>{e(SHORT[sid])}</span><em>Ver e marcar →</em></span></button>"""
+  return out
+
+FAQ = [('Quanto custa e quanto tempo demora?', 'Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar.'),
+       ('Pedir informação compromete-me a marcar?', 'Não. Só reservo depois de combinarmos o cuidado, o dia e a hora consigo.'),
+       ('Onde é o atendimento?', 'Digo-lhe a morada e como chegar quando combinarmos o horário.'),
+       ('As fotografias são de clientes?', 'Não. São imagens ilustrativas da campanha de lançamento, criadas com IA.')]
+
+def page():
+  faq = ''.join(f'<details><summary>{e(q)}<i aria-hidden="true"></i></summary><p>{e(a)}</p></details>' for q, a in FAQ)
+  hl = ''.join(f'<span class="ig__hl"><i>{mono_use()}</i>{h}</span>' for h in ('Aline', 'Rosto', 'Corpo', 'Olhar', 'Marcar'))
+  grid = ''.join(f'<img src="assets/img/{k}.jpg" alt="" loading="lazy">' for k in ('ig-rosto', 'ig-corpo', 'ig-olhar', 'story-pontos', 'story-traco', 'story-pele'))
+  return f"""<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aline Rodrigues · Estética &amp; Bem-estar</title>
+<meta name="description" content="A sua pele, a sua luz. Rosto, corpo e sobrancelhas com a esteticista Aline Rodrigues. Antes da máscara, conversamos. Marcação pelo WhatsApp.">
+<meta property="og:title" content="Aline Rodrigues · A sua pele, a sua luz.">
+<meta property="og:image" content="share.jpg">
+<meta name="theme-color" content="#f8f3ec">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..500,50;1,9..144,300..500,50&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+{sym()}
+<header class="nav" data-nav>
+  <a class="nav__logo" href="#top" aria-label="Aline Rodrigues, início">{mono_use('nav__mono')}<span>Aline Rodrigues<small>Estética &amp; Bem-estar</small></span></a>
+  <nav class="nav__links" aria-label="Principal"><a href="#cuidados">Cuidados</a><a href="#conversa">A conversa</a><a href="#aline">A Aline</a><a href="#perguntas">Perguntas</a></nav>
+  <a class="btn btn--sm" href="#conversa" data-go-chat>Marcar horário</a>
+</header>
+<main id="top">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="hero__mark" aria-hidden="true">{draw_mono('dm--hero')}</div>
+  <figure class="hero__cut"><img src="assets/img/cut-massagem.webp" alt="A Aline, com os seus brincos de missangas, faz uma massagem no braço de uma cliente" fetchpriority="high"></figure>
+  <p class="hero__bubble" data-h><span>Aline</span>Antes de começar, diga-me: onde sente mais tensão?</p>
+  <div class="hero__text">
+    <p class="kick" data-h>Esteticista · Rosto, corpo e sobrancelhas {beads(5)}</p>
+    <h1 id="hero-h" class="t t--xl"><span class="ln"><span>A sua pele,</span></span> <span class="ln"><em>a sua luz.</em></span></h1>
+    <p class="hero__lede" data-h>Cuidados por marcação, com tempo para conversar. A Aline pergunta como sente a pele e o que quer manter, e só depois começa.</p>
+    <div class="hero__cta" data-h><a class="btn" href="#conversa" data-go-chat>Marcar o meu horário</a><a class="ul" href="#cuidados">Ver os cuidados</a></div>
+  </div>
+</section>
+
+<section class="care" id="cuidados" aria-labelledby="care-h">
+  <div class="care__head">
+    <p class="kick">Os 8 cuidados</p>
+    <h2 id="care-h" class="t t--l" data-split><span class="ln"><span>Cada cuidado começa</span></span> <span class="ln"><em>numa conversa.</em></span></h2>
+    <p data-in>Escolha um cuidado: a Aline explica-lhe como decorre e marca consigo.</p>
+    <div class="care__nav" data-in><button type="button" class="round" data-scroll="-1" aria-label="Anteriores">←</button><button type="button" class="round" data-scroll="1" aria-label="Seguintes">→</button></div>
+  </div>
+  <div class="cards" data-cards>{cards_html()}</div>
+</section>
+
+<section class="talk" id="conversa" aria-labelledby="talk-h">
+  <div class="talk__mark" aria-hidden="true">{mono_use()}</div>
+  <div class="phone" data-in>
+    <div class="phone__top"><span class="phone__av">{mono_use()}</span><div><b>Aline Rodrigues</b><small data-status>esteticista</small></div><button type="button" class="phone__re" data-restart aria-label="Recomeçar a conversa">↺</button></div>
+    <div class="phone__body" data-chat aria-live="polite"></div>
+    <p class="phone__note">Simulação: a resposta real chega da Aline, por mensagem.</p>
+  </div>
+  <div class="talk__text">
+    <p class="kick">A conversa {beads(5)}</p>
+    <h2 id="talk-h" class="t t--l" data-split><span class="ln"><span>Antes da máscara,</span></span> <span class="ln"><em>conversamos.</em></span></h2>
+    <p data-in>Experimente: responda como responderia à Aline. Ela mostra-lhe, passo a passo, como decorre o cuidado, e a sua marcação segue pronta para o WhatsApp.</p>
+    <ul class="ok" data-in><li>Sem compromisso até combinarem</li><li>Valor e duração antes de reservar</li><li>Quem responde é a própria Aline</li></ul>
+  </div>
+</section>
+
+<section class="dots" id="aline" aria-labelledby="dots-h">
+  <figure class="dots__photo" data-in><img src="assets/img/aline.jpg" alt="Retrato da Aline Rodrigues a sorrir" loading="lazy"></figure>
+  <div class="dots__mark" data-dots aria-hidden="true">{draw_mono('dm--story')}</div>
+  <div class="dots__text">
+    <p class="kick">Quem a recebe</p>
+    <h2 id="dots-h" class="t t--l" data-split><span class="ln"><span>Dois pontos.</span></span> <span class="ln"><em>Dois nomes.</em></span></h2>
+    <p class="dots__story" data-in>Um «i» de Aline, outro de Rodrigues. Os dois pontos do monograma somos eu e o meu marido.</p>
+    <p class="dots__q" data-in>«O que gostaria de manter?» é a primeira pergunta que faço.</p>
+    <ol class="promise" data-in>
+      <li><b>Antes da máscara, conversamos.</b> Vejo a pele consigo antes de escolher o cuidado.</li>
+      <li><b>A pressão é a sua.</b> Combinamos o toque e ajusto ao longo da sessão.</li>
+      <li><b>O arco é seu.</b> Mantemos o desenho, tiramos apenas o excesso.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="band-h">
+  {pattern()}
+  <div class="band__in">
+    <div><p class="kick kick--light">Um momento só seu</p><h2 id="band-h" class="t t--l"><span>Uma pausa</span> <em>para si.</em></h2></div>
+    <div><p>Diga-me o que sente. Explico-lhe as opções, o valor e a duração, e só reservo depois de combinarmos.</p>
+    <a class="btn btn--light" href="#conversa" data-go-chat>Marcar o meu horário</a></div>
+  </div>
+  <img class="band__cut" src="assets/img/cut-facial.webp" alt="" loading="lazy">
+</section>
+
+<section class="social" aria-labelledby="ig-h">
+  <div class="ig" data-in>
+    <div class="ig__head"><span class="ig__av">{mono_use()}</span><div><b>alinerodrigues.estetica</b><small>Aline Rodrigues | Estética &amp; Bem-estar</small></div></div>
+    <p class="ig__bio">A sua pele, a sua luz.<br>Rosto, corpo e sobrancelhas<br>Atendimento por marcação. Envie mensagem.</p>
+    <div class="ig__hls">{hl}</div>
+    <div class="ig__grid">{grid}</div>
+  </div>
+  <div class="social__text">
+    <p class="kick">À sua disposição</p>
+    <h2 id="ig-h" class="t t--m" data-split><span class="ln"><span>Siga o dia a dia</span></span> <span class="ln"><em>no Instagram.</em></span></h2>
+    <p data-in>Novidades, cuidados e a conversa de cada semana.</p>
+    <a class="ul" href="{IG}" target="_blank" rel="noopener">Seguir @alinerodrigues.estetica →</a>
+    <h3 class="social__h3" data-in>Prefere escrever já?</h3>
+    <p data-in>Mande uma mensagem com a sua dúvida. Quem responde é a Aline.</p>
+    <a class="ul" href="{e(wa('Olá, Aline! Tenho uma pergunta: '))}" target="_blank" rel="noopener">Enviar mensagem no WhatsApp →</a>
+  </div>
+</section>
+
+<section class="info" id="perguntas" aria-labelledby="info-h">
+  <div class="info__prac" data-in><p class="kick">Informações</p><h2 id="info-h" class="t t--m">Onde, quando <em>e quanto.</em></h2>
+    <dl><dt>Onde</dt><dd><span class="todo">Zona: a Aline confirma</span>A morada segue com a marcação.</dd>
+    <dt>Quando</dt><dd><span class="todo">Dias e horário: a Aline confirma</span>Só por marcação.</dd>
+    <dt>Valores</dt><dd><span class="todo">Preços «desde»: a Aline confirma</span>O valor exato antes de reservar.</dd></dl></div>
+  <div class="info__faq" data-in><p class="kick">Perguntas</p>{faq}</div>
+</section>
+</main>
+
+<footer class="foot">
+  {pattern()}
+  <div class="foot__cta">
+    {mono_use('foot__mono')}
+    <h2 class="t t--xl"><span>Que dia lhe</span> <em>dá jeito?</em></h2>
+    <a class="btn btn--light" href="#conversa" data-go-chat>Marcar o meu horário</a>
+  </div>
+  <div class="foot__cols">
+    <div><b>Aline Rodrigues</b><p>Estética &amp; Bem-estar<br>A sua pele, a sua luz.</p></div>
+    <div><b>Cuidados</b><a href="#cuidados">Rosto</a><a href="#cuidados">Corpo</a><a href="#cuidados">Sobrancelhas</a></div>
+    <div><b>Fale comigo</b><a href="{e(BOOK)}" target="_blank" rel="noopener">WhatsApp</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a></div>
+  </div>
+  <p class="foot__legal">© 2026 Aline Rodrigues · As imagens são ilustrativas, criadas com IA para a campanha de lançamento, e não mostram resultados de clientes.</p>
+</footer>
+<a class="fab" href="#conversa" data-go-chat data-fab>{WAI}Marcar horário</a>
+<script type="application/json" id="chat-data">{json.dumps(CHAT, ensure_ascii=False)}</script>
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
+"""
+
+(R / 'index.html').write_text(page())
+print('ok')

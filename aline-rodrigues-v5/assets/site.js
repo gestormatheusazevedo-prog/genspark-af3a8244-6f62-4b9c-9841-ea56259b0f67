@@ -1,0 +1,142 @@
+/* Aline Rodrigues v5 · movimento + a conversa ao vivo */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = window.gsap && window.ScrollTrigger && !reduce;
+  if (!G) document.documentElement.classList.add('no-anim');
+
+  /* ---------------- navegação, botão fixo, padrão vivo */
+  const nav = $('[data-nav]'), fab = $('[data-fab]'), pat = $('#pat');
+  let ticking = false;
+  const onScroll = () => {
+    const y = scrollY;
+    nav.classList.toggle('is-scrolled', y > 20);
+    if (fab) fab.classList.toggle('on', y > innerHeight * .8 && y < document.body.scrollHeight - innerHeight * 1.8);
+    if (pat && !reduce) pat.setAttribute('patternTransform', `translate(0 ${(-y * .06).toFixed(1)})`);
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  /* ---------------- cartões: setas e arrastar */
+  const cards = $('[data-cards]');
+  if (cards) {
+    $$('[data-scroll]').forEach(b => b.addEventListener('click', () => cards.scrollBy({ left: +b.dataset.scroll * (cards.firstElementChild.offsetWidth + 16) * 2, behavior: reduce ? 'auto' : 'smooth' })));
+    let down = false, sx = 0, sl = 0, moved = 0;
+    cards.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') return; down = true; moved = 0; sx = ev.clientX; sl = cards.scrollLeft; cards.style.scrollSnapType = 'none'; });
+    addEventListener('pointermove', ev => { if (!down) return; moved = Math.abs(ev.clientX - sx); cards.scrollLeft = sl - (ev.clientX - sx); });
+    addEventListener('pointerup', () => { if (!down) return; down = false; cards.style.scrollSnapType = ''; });
+    cards.addEventListener('click', ev => { if (moved > 6) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+  }
+
+  /* ---------------- a conversa ao vivo: mostra o cuidado e faz a marcação */
+  const D = JSON.parse($('#chat-data').textContent);
+  const box = $('[data-chat]'), status = $('[data-status]');
+  let token = 0, started = false;
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const down = () => { box.scrollTop = box.scrollHeight; };
+  const add = (html, cls, tag = 'p') => { const el = document.createElement(tag); el.className = 'msg ' + cls; el.innerHTML = html; box.appendChild(el); down(); return el; };
+  async function al(html, cls = '', my) {
+    const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+    box.appendChild(t); down(); status.textContent = 'a escrever…';
+    await wait(Math.min(1500, 450 + html.replace(/<[^>]+>/g, '').length * 14));
+    t.remove(); status.textContent = 'esteticista';
+    if (my !== token) throw 0;
+    const el = add(html, 'msg--al ' + cls, cls.includes('img') ? 'figure' : 'p');
+    await wait(260); if (my !== token) throw 0;
+    return el;
+  }
+  const me = txt => add(esc(txt), 'msg--me');
+  function choose(opts, my) {
+    return new Promise((res, rej) => {
+      const row = document.createElement('div'); row.className = 'choices';
+      opts.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'choice'; b.textContent = o;
+        b.onclick = () => { row.remove(); if (my !== token) return rej(0); me(o); res(i); }; row.appendChild(b); });
+      box.appendChild(row); down();
+    });
+  }
+  async function run(sid) {
+    const my = ++token; box.innerHTML = ''; started = true;
+    try {
+      let feel = '';
+      if (!sid) {
+        await al('Olá! Sou a Aline. Antes de qualquer cuidado, gosto de conversar um bocadinho.', '', my);
+        await al('Onde quer cuidar?', '', my);
+        const a = D.areas[await choose(D.areas.map(x => x.n), my)];
+        await al(esc(a.q), '', my);
+        const o = a.opts[await choose(a.opts.map(x => x.t), my)];
+        feel = o.m; sid = o.s;
+        await al(`Obrigada por me dizer. Para isso, sugiro <em>${esc(D.svc[sid].n)}</em>.`, '', my);
+      } else {
+        me(`Gostava de saber mais sobre ${D.svc[sid].n.toLowerCase()}.`);
+        await al('Com todo o gosto! Conto-lhe como é.', '', my);
+      }
+      const s = D.svc[sid];
+      await al(`<img src="assets/img/${s.p}.jpg" alt=""><figcaption>${esc(s.lead)}</figcaption>`, 'msg--img', my);
+      await al('É assim que decorre a sessão:', '', my);
+      for (let i = 0; i < s.steps.length; i++)
+        await al(`<i>${i + 1}</i><span><b>${esc(s.steps[i][0])}</b>${esc(s.steps[i][1])}</span>`, 'msg--step', my);
+      await al(`E depois? ${esc(s.after)}`, '', my);
+      await al('Que dia lhe dá jeito?', '', my);
+      const days = ['Esta semana', 'Na próxima semana', 'Ainda não sei'];
+      const d = await choose(days, my);
+      await al('E a melhor altura do dia?', '', my);
+      const times = ['De manhã', 'À tarde', 'Ao fim do dia'];
+      const t = await choose(times, my);
+      const when = d === 2 ? `Ainda não sei o dia, mas prefiro ${times[t].toLowerCase()}` : `Prefiro ${days[d].toLowerCase()}, ${times[t].toLowerCase()}`;
+      const text = `Olá, Aline! Gostava de marcar ${s.n.toLowerCase()}.${feel ? ' ' + feel + '.' : ''} ${when}. Pode dizer-me o valor, a duração e o local?`;
+      await al('Perfeito. Envie-me esta mensagem e confirmo consigo o valor, a hora e o local. Só reservo depois de combinarmos.', '', my);
+      add(esc(text), 'msg--me msg--sum');
+      const a = document.createElement('a'); a.className = 'send'; a.target = '_blank'; a.rel = 'noopener';
+      a.href = `https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`;
+      a.innerHTML = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>Enviar à Aline no WhatsApp';
+      box.appendChild(a); down();
+    } catch (_) { /* conversa recomeçada */ }
+  }
+  $('[data-restart]').addEventListener('click', () => run());
+  const toChat = () => $('#conversa').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: innerWidth > 960 ? 'center' : 'start' });
+  $$('[data-book]').forEach(b => b.addEventListener('click', () => { toChat(); run(b.dataset.book); }));
+  $$('[data-go-chat]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); toChat(); if (!started) run(); }));
+  new IntersectionObserver((es, o) => es.forEach(x => { if (x.isIntersecting) { if (!started) run(); o.disconnect(); } }), { threshold: .45 }).observe($('.phone'));
+
+  if (!G) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const E = 'expo.out';
+
+  /* ---------------- hero: o monograma desenha-se, os pontos caem, a Aline aparece */
+  const hero = $('.hero');
+  const tl = gsap.timeline({ defaults: { ease: E } });
+  tl.to('.dm--hero .pen', { strokeDashoffset: 0, duration: 1.15, stagger: .3, ease: 'power2.inOut' }, .1)
+    .from('.dm--hero .dm__dot', { y: -160, opacity: 0, duration: 1, stagger: .16, ease: 'bounce.out' }, 1.3)
+    .fromTo('.hero__cut', { opacity: 0, y: 70 }, { opacity: 1, y: 0, duration: 1.6 }, .5)
+    .to('.hero h1 .ln > *', { y: 0, duration: 1.2, stagger: .12 }, .7)
+    .to('.hero [data-h]', { opacity: 1, y: 0, duration: 1, stagger: .1 }, 1)
+    .from('.nav', { opacity: 0, y: -16, duration: .9 }, 1.1);
+  gsap.to('.hero__mark', { yPercent: -14, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero__cut', { y: -60, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+  if (matchMedia('(pointer: fine)').matches) {
+    const mx = gsap.quickTo('.hero__mark', 'x', { duration: 1.2, ease: 'power3' }), my = gsap.quickTo('.hero__mark', 'y', { duration: 1.2, ease: 'power3' });
+    hero.addEventListener('pointermove', ev => { mx((ev.clientX / innerWidth - .5) * -30); my((ev.clientY / innerHeight - .5) * -20); });
+  }
+
+  /* ---------------- títulos e entradas */
+  $$('[data-split]').forEach(el => gsap.to($$('.ln > *', el), { y: 0, duration: 1.2, ease: E, stagger: .1, scrollTrigger: { trigger: el, start: 'top 86%', once: true } }));
+  $$('.band .t, .foot .t').forEach(el => gsap.from(el.children, { yPercent: 60, opacity: 0, duration: 1.2, ease: E, stagger: .1, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }));
+  ScrollTrigger.batch('[data-in]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: E, stagger: .08, overwrite: true }) });
+  gsap.from('.card', { x: 120, opacity: 0, duration: 1.2, ease: E, stagger: .07, scrollTrigger: { trigger: '.cards', start: 'top 80%', once: true } });
+
+  /* ---------------- dois pontos: o traço desenha-se com o scroll */
+  const dots = $('[data-dots]');
+  gsap.set('.dm--story .dm__dot', { y: -120, opacity: 0 });
+  gsap.timeline({ scrollTrigger: { trigger: dots, start: 'top 85%', end: 'top 30%', scrub: .8 } })
+    .to('.dm--story .pen', { strokeDashoffset: 0, stagger: .3, ease: 'none', duration: 1 })
+    .to('.dm--story .dm__dot', { y: 0, opacity: 1, ease: 'bounce.out', stagger: .15, duration: .5 }, '>-0.1');
+  gsap.fromTo('.dots__photo img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.dots', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* ---------------- faixa e rodapé */
+  gsap.from('.band__cut', { y: 120, opacity: 0, duration: 1.4, ease: E, scrollTrigger: { trigger: '.band', start: 'top 75%', once: true } });
+  gsap.from('.foot__mono', { scale: .6, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.foot', start: 'top 80%', once: true } });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
