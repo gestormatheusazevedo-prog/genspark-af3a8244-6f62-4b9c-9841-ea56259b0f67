@@ -149,15 +149,16 @@ def page():
   <figure class="dots__photo" data-in><img src="assets/img/aline-sepia.jpg" alt="Retrato da Aline Rodrigues a sorrir" loading="lazy"></figure>
   <div class="dots__mark" data-dots aria-hidden="true">{draw_mono('dm--story')}</div>
   <div class="dots__text">
-    <p class="kick">Quem a recebe</p>
-    <h2 id="dots-h" class="t t--l" data-split><span class="ln"><span>Quem cuida</span></span> <span class="ln"><em>de si.</em></span></h2>
-    <p class="dots__story" data-in>Sou a Aline, esteticista. Quem responde à sua mensagem, conversa consigo e faz o cuidado <mark>sou sempre eu.</mark></p>
-    <p class="dots__q" data-in>«O que gostaria de manter?» é a primeira pergunta que faço.</p>
-    <ol class="promise" data-in>
-      <li><b>Antes da máscara, conversamos.</b> Vejo a pele consigo antes de escolher o cuidado.</li>
-      <li><b>A pressão é a sua.</b> Combinamos o toque e ajusto ao longo da sessão.</li>
-      <li><b>O arco é seu.</b> Mantemos o desenho, tiramos apenas o excesso.</li>
-    </ol>
+    <p class="kick">Quem sou eu</p>
+    <h2 id="dots-h" class="t t--l" data-split><span class="ln"><span>Olá! Sou</span></span> <span class="ln"><em>a Aline.</em></span></h2>
+    <p class="dots__story" data-in>Sou profissional de estética, formada pelo SENAC RJ, no Brasil. Ao longo da minha trajetória trabalhei com <mark>grandes marcas do universo da beleza</mark>, experiências que ampliaram o meu conhecimento e a minha paixão pelo cuidado e pela autoestima.</p>
+    <p class="dots__p" data-in>Hoje, o meu propósito é proporcionar momentos de cuidado, bem-estar e valorização da beleza de cada pessoa, <mark>respeitando a individualidade e as necessidades de cada pele.</mark></p>
+    <ul class="promise cred" data-in>
+      <li><small>Formação</small><b>Estética pelo SENAC RJ</b>Rio de Janeiro, Brasil.</li>
+      <li><small>Experiência</small><b>Maybelline New York e Quem Disse, Berenice?</b>Grandes marcas do universo da beleza.</li>
+      <li><small>Sempre a aprender</small><b>Formações contínuas</b>Para um atendimento cada vez mais qualificado e atualizado.</li>
+    </ul>
+    <blockquote class="dots__q" data-in><p>«Estou aqui para cuidar de si, da sua pele e da sua autoestima, com dedicação, conhecimento e carinho.»</p><footer>Aline Rodrigues · <em>A sua pele, a sua luz.</em></footer></blockquote>
   </div>
 </section>
 
