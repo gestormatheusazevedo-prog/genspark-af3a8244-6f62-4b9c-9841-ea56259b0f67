@@ -1,0 +1,17 @@
+/* page CSS: only what the kit lacks (the client's monogram as the logo, the develop frame, step rows, the Instagram tiles) */
+.nav__logo .logo-mono { width: 40px; height: 30px; fill: currentColor; flex: none; }
+.nav__logo .logo-mono .logo-dot { fill: var(--accent); }
+/* picture-develops: the section's one photograph, as tall as the text beside it */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+#visita .panel { --p-h: 300px; }
+#visita .panel .frame__img { object-position: 60% 35%; }
+.ig { aspect-ratio: 4 / 5; }
+.steps-rows { counter-reset: st; }
+.steps-rows > li { grid-template-columns: 40px minmax(0, 1fr); }
+.steps-rows > li::before { counter-increment: st; content: counter(st); grid-row: 1 / span 2; font: 400 var(--t-h3)/1 var(--font-display); color: var(--accent); }
+.steps-rows > li > p { grid-column: 2; }
+.hero__kicker a { color: inherit; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-7); } }
+@media (max-width: 1023px) { .faq-photo { aspect-ratio: 4 / 3; height: auto; min-height: 0; margin-top: var(--s-7); } }
+h1, h2 { hyphens: manual; -webkit-hyphens: manual; }

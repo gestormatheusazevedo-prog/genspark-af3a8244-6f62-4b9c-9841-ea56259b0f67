@@ -1,0 +1,4 @@
+[
+  {"check": "copy-headings", "target": "Conversar sobre a pele", "reason": "The page is in European Portuguese; the checker's noun list is English. Step titles are a verb and an object as the steps recipe asks."},
+  {"check": "phone-number", "target": "wa.me/351911503985", "reason": "The brief gives the number: it is the client's own WhatsApp for bookings, taken from her video (to be confirmed by her)."}
+]
