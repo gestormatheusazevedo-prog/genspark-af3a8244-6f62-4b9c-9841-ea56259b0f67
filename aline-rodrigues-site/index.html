@@ -41,10 +41,11 @@
 <div class="menu" id="menu" hidden>
   <nav aria-label="Secções">
     <a href="#historia" style="--i:0"><small>01</small>A Aline</a>
-    <a href="#escolha" style="--i:1"><small>02</small>Rosto, corpo, olhar</a>
-    <a href="#cuidados" style="--i:2"><small>03</small>Os cuidados</a>
-    <a href="#visita" style="--i:3"><small>04</small>A primeira visita</a>
-    <a href="#perguntas" style="--i:4"><small>05</small>Perguntas</a>
+    <a href="#rosto" style="--i:1"><small>02</small>Rosto</a>
+    <a href="#corpo" style="--i:2"><small>03</small>Corpo</a>
+    <a href="#olhar" style="--i:3"><small>04</small>Sobrancelhas</a>
+    <a href="#visita" style="--i:4"><small>05</small>A primeira visita</a>
+    <a href="#perguntas" style="--i:5"><small>06</small>Perguntas</a>
   </nav>
   <div class="menu-foot">
     <button class="pill" type="button" data-book>Pedir horário <b aria-hidden="true">→</b></button>
@@ -53,6 +54,7 @@
 </div>
 
 <main id="conteudo">
+<div class="view" id="v-home">
 
 <!-- 1 · HERO -->
 <section class="hero" id="topo" data-tone="dark" aria-labelledby="h-hero" style="--lux:.15">
@@ -60,6 +62,7 @@
     <img src="assets/img/hero.jpg" alt="" width="1280" height="1312" fetchpriority="high">
     <div class="hero-light"></div>
   </div>
+  <div class="hero-fx" aria-hidden="true"></div>
   <div class="wrap hero-copy">
     <div class="lux-row enter" style="--d:5">
       <span class="lux-label">Deslize a luz</span>
@@ -73,17 +76,17 @@
     </h1>
     <p class="hero-sub enter" style="--d:3">Sou a Aline, esteticista. Cuido de rosto, corpo e sobrancelhas, por marcação. Que cuidado procura hoje?</p>
     <ul class="hero-links enter" style="--d:4" role="list">
-      <li><a href="#cuidados" data-go-cat="rosto"><small>01</small>Facial</a></li>
-      <li><a href="#cuidados" data-go-cat="corpo"><small>02</small>Corporal</a></li>
-      <li><a href="#cuidados" data-go-cat="olhar"><small>03</small>Sobrancelhas</a></li>
+      <li><a href="#rosto"><small>01</small>Facial</a></li>
+      <li><a href="#corpo"><small>02</small>Corporal</a></li>
+      <li><a href="#olhar"><small>03</small>Sobrancelhas</a></li>
     </ul>
   </div>
 </section>
 
 <!-- 2 · HISTÓRIA -->
 <section class="story" id="historia" data-tone="dark" aria-labelledby="h-story" data-state="gesto">
-  <figure class="story-media">
-    <img src="assets/img/historia.jpg" alt="A Aline, sorridente, com a mão apoiada no rosto e brincos de missangas" width="1122" height="1251" loading="lazy">
+  <figure class="story-media rv">
+    <img data-px src="assets/img/historia.jpg" alt="A Aline, sorridente, com a mão apoiada no rosto e brincos de missangas" width="1122" height="1251" loading="lazy">
   </figure>
   <div class="story-copy">
     <p class="kicker">Aline Rodrigues <span aria-hidden="true">/</span> Esteticista</p>
@@ -121,7 +124,7 @@
       <div class="lux lux-steps" role="slider" tabindex="0" aria-label="Escolher cuidado" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Rosto" data-steps="3">
         <span class="lux-track"></span><span class="lux-fill"></span><span class="lux-knob"></span>
       </div>
-      <a class="ulink pick-more" href="#cuidados" data-go-cat-current>Ver os cuidados de <span data-cat-word>rosto</span> <b aria-hidden="true">↓</b></a>
+      <a class="ulink pick-more" href="#rosto" data-pick-link>Conhecer os cuidados de <span data-cat-word>rosto</span> <b aria-hidden="true">→</b></a>
     </div>
     <div class="pick-visual">
       <svg class="orbit" viewBox="0 0 100 120" aria-hidden="true" preserveAspectRatio="none"><ellipse cx="50" cy="60" rx="49.4" ry="59.4"/></svg>
@@ -139,9 +142,9 @@
 <!-- 4 · CUIDADOS -->
 <section class="care" id="cuidados" data-tone="dark" aria-labelledby="h-care" data-cat="rosto" style="--lux:.55">
   <div class="care-media" aria-hidden="true">
-    <img data-cat-img="rosto" class="on" src="assets/img/cat-rosto.jpg" alt="" width="1100" height="1374" loading="lazy">
-    <img data-cat-img="corpo" src="assets/img/cat-corpo.jpg" alt="" width="1100" height="1374" loading="lazy">
-    <img data-cat-img="olhar" src="assets/img/cat-olhar.jpg" alt="" width="941" height="950" loading="lazy">
+    <img data-px data-cat-img="rosto" class="on" src="assets/img/cat-rosto.jpg" alt="" width="1100" height="1374" loading="lazy">
+    <img data-px data-cat-img="corpo" src="assets/img/cat-corpo.jpg" alt="" width="1100" height="1374" loading="lazy">
+    <img data-px data-cat-img="olhar" src="assets/img/cat-olhar.jpg" alt="" width="941" height="950" loading="lazy">
   </div>
   <div class="care-title">
     <p class="kicker" data-cat-kicker>Rosto</p>
@@ -166,7 +169,7 @@
 
 <!-- 5 · PRIMEIRA VISITA -->
 <section class="visit" id="visita" data-tone="dark" aria-labelledby="h-visit" data-step="0">
-  <div class="visit-media" aria-hidden="true">
+  <div class="visit-media" aria-hidden="true" data-px-wrap>
     <img class="on" src="assets/img/visita-conversa.jpg" alt="" width="1920" height="840" loading="lazy">
     <img src="assets/img/visita-toque.jpg" alt="" width="1920" height="840" loading="lazy">
     <img src="assets/img/visita-despedida.jpg" alt="" width="941" height="1050" loading="lazy" class="pos-right">
@@ -200,7 +203,7 @@
   <div class="wrap faq-grid">
     <div>
       <p class="kicker">Antes de marcar</p>
-      <h2 id="h-faq">Posso perguntar?</h2>
+      <h2 id="h-faq" class="split">Posso perguntar?</h2>
       <ul class="faq-q" role="tablist" aria-label="Perguntas" aria-orientation="vertical">
         <li><button role="tab" aria-selected="true" aria-controls="faq-card" data-q="0">E se eu não souber o que escolher?</button></li>
         <li><button role="tab" aria-selected="false" aria-controls="faq-card" data-q="1">Quanto custa e quanto tempo devo reservar?</button></li>
@@ -218,17 +221,37 @@
   </div>
 </section>
 
+<!-- 6b · INSTAGRAM -->
+<section class="diary" id="diario" data-tone="dark" aria-labelledby="h-diary">
+  <div class="wrap diary-grid">
+    <div class="diary-copy">
+      <p class="kicker">No Instagram</p>
+      <h2 id="h-diary" class="split">Uma conversa de cada vez.</h2>
+      <p class="lead">Os Stories da semana de lançamento: o traço, o espelho, a pele e os dois pontos. Responda com uma palavra.</p>
+      <a class="ulink" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener">Seguir @alinerodrigues.estetica <b aria-hidden="true">→</b></a>
+    </div>
+    <div class="fan" role="list">
+      <a role="listitem" class="fan-card" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener" style="--k:0"><img src="assets/img/ig-story-1.jpg" alt="Story: Dois pontos. Dois nomes." width="600" height="1066" loading="lazy"></a>
+      <a role="listitem" class="fan-card" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener" style="--k:1"><img src="assets/img/ig-story-2.jpg" alt="Story: O meu traço? O delineado." width="600" height="1066" loading="lazy"></a>
+      <a role="listitem" class="fan-card" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener" style="--k:2"><img src="assets/img/ig-story-3.jpg" alt="Story: E o seu traço? Responda com uma palavra." width="600" height="1066" loading="lazy"></a>
+      <a role="listitem" class="fan-card" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener" style="--k:3"><img src="assets/img/ig-story-4.jpg" alt="Story: Como sente a sua pele?" width="600" height="1066" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
 <!-- 7 · FECHO -->
 <section class="close" id="marcar" data-tone="dark" aria-labelledby="h-close">
   <div class="close-pattern" aria-hidden="true"></div>
   <div class="close-light" aria-hidden="true"></div>
   <div class="wrap close-copy">
     <svg class="draw" viewBox="238 205 114 84" aria-hidden="true"><defs><mask id="m-cl" maskUnits="userSpaceOnUse" x="230" y="200" width="130" height="95"><path class="pen pa" pathLength="1" d="M276.2 226.6 C281 225 287 223.6 291 225 C296.5 227 298.4 233 297.8 238 C297 244 294.4 249 291.8 253.6 C287.5 261 281 267.8 273.5 271.4 C268.8 274.8 263 276.4 258 276.2 C253 275.8 248.8 272.6 248.4 267.6 C248 262.4 250.4 258 254.6 254.6 C259.6 250.6 265.5 247.8 271.5 246.2 C274.5 245.4 277 245 279.4 244.6"/><path class="pen pb" pathLength="1" d="M291.6 253.4 C290 259 289.4 265 290 270.4 C290.8 275.6 293.6 279.6 298.6 280.8 C303.4 281.6 307.4 279 309.6 274.8 C311.6 270.6 312.6 264.8 313.6 259 C314.6 253.4 317.2 248.2 321.4 244.6 C326 241 331.6 239 336.2 239.2 C340 239.4 342.4 241.8 343.2 245.4"/><path class="pen pc" pathLength="1" d="M306.2 242.2 C303.2 247 300.6 252.6 299.4 258.6 C298.4 263.6 298.4 268.6 298.6 273.6"/></mask></defs><path class="ink" mask="url(#m-cl)" d="M296.972656 280.84375 C 293.191406 279.492188 290.746094 276.90625 289.3125 272.734375 C 287.636719 267.847656 287.789062 262.570312 289.832031 255.316406 C 289.964844 254.839844 288.96875 256.058594 287.625 258.019531 C 278.503906 271.3125 267.9375 278.582031 258.691406 277.925781 C 253.507812 277.5625 249.996094 275.378906 247.976562 271.28125 C 246.964844 269.230469 246.910156 268.914062 247.046875 266.058594 C 247.167969 263.457031 247.367188 262.644531 248.410156 260.457031 C 252.621094 251.625 264.101562 244.902344 275.710938 244.46875 L 279.496094 244.328125 L 275.496094 244.792969 C 270.921875 245.320312 268.007812 246.191406 263.839844 248.273438 C 251.675781 254.355469 246.648438 266.589844 253.746094 272.839844 C 257.597656 276.226562 263.425781 276.328125 269.863281 273.109375 C 276.761719 269.667969 284.585938 261.636719 289.976562 252.476562 C 294.136719 245.40625 296.59375 236.167969 295.511719 231.652344 C 293.996094 225.335938 288.273438 223.359375 279.339844 226.066406 C 276.183594 227.023438 276.351562 226.660156 279.5625 225.59375 C 282.847656 224.5 287.101562 223.914062 289.660156 224.195312 C 293.828125 224.652344 297.050781 227.425781 297.871094 231.246094 C 298.699219 235.109375 298.128906 238.492188 295.144531 247.425781 C 292.441406 255.507812 291.613281 259.558594 291.597656 264.777344 C 291.578125 270.570312 292.84375 274.511719 295.765625 277.746094 C 298.460938 280.738281 302.257812 280.945312 305.070312 278.261719 C 307.398438 276.039062 309.5625 270.273438 310.632812 263.402344 C 312.136719 253.792969 314.625 247.980469 318.820312 244.285156 C 326.230469 237.757812 338.316406 236.011719 342.410156 240.878906 C 342.910156 241.46875 343.316406 242.367188 343.316406 242.871094 C 343.320312 243.378906 343.417969 244.140625 343.53125 244.566406 C 343.65625 245.03125 343.585938 245.339844 343.355469 245.339844 C 343.140625 245.339844 342.96875 245.003906 342.96875 244.601562 C 342.96875 243.449219 340.484375 241.316406 338.4375 240.707031 C 334.765625 239.617188 329.332031 240.261719 325.253906 242.265625 C 318.316406 245.683594 315.4375 250.542969 313.371094 262.3125 C 311.871094 270.878906 310.757812 273.996094 307.925781 277.578125 C 305.351562 280.835938 300.773438 282.203125 296.972656 280.84375 ZM298.542969 272.105469 C 298.230469 270.902344 298.082031 268.359375 298.101562 264.605469 C 298.121094 259.9375 298.257812 258.453125 298.859375 256.265625 C 300.1875 251.433594 302.949219 246.019531 305.835938 242.585938 C 306.378906 241.945312 306.332031 242.117188 305.65625 243.273438 C 302.609375 248.476562 300.855469 252.894531 299.582031 258.585938 C 298.675781 262.609375 298.375 268.253906 298.902344 271.285156 C 299.398438 274.132812 299.1875 274.617188 298.542969 272.105469 Z"/><path class="dot d1" d="M290.125 220.875 C 289.175781 219.820312 289.261719 216.96875 290.296875 215.292969 C 292.488281 211.746094 296.871094 212.503906 296.871094 216.429688 C 296.871094 217.871094 295.734375 220.007812 294.503906 220.886719 C 293.148438 221.847656 291.003906 221.84375 290.125 220.875 Z"/><path class="dot d2" d="M318.878906 235.105469 C 317.027344 232.746094 319.988281 227.792969 323.253906 227.792969 C 325.601562 227.792969 326.589844 230.945312 324.988281 233.324219 C 323.179688 236.003906 320.261719 236.855469 318.878906 235.105469 Z"/></svg>
-    <h2 id="h-close">Agora, é consigo.</h2>
+    <h2 id="h-close" class="split">Agora, é consigo.</h2>
     <p data-close-text>Escreva-me o que tem em mente. Combinamos juntas o cuidado, o valor, o local e o horário.</p>
     <button class="pill" type="button" data-book>Pedir horário <b aria-hidden="true">→</b></button>
   </div>
 </section>
+</div>
+<div class="view" id="v-page" hidden></div>
 </main>
 
 <footer class="foot">
@@ -240,12 +263,9 @@
   <p class="wrap foot-note">Imagens ilustrativas da campanha da marca, criadas com IA. Não mostram resultados de clientes.</p>
 </footer>
 
-<!-- Gaveta de cuidado -->
 <div class="scrim" data-scrim hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
-  <button class="x" type="button" data-close aria-label="Fechar">×</button>
-  <div class="drawer-body" id="drawer-body"></div>
-</aside>
+<div class="preview" aria-hidden="true"><img alt=""></div>
+<div class="curtain" aria-hidden="true"><svg class="draw" viewBox="238 205 114 84" aria-hidden="true"><defs><mask id="m-ct" maskUnits="userSpaceOnUse" x="230" y="200" width="130" height="95"><path class="pen pa" pathLength="1" d="M276.2 226.6 C281 225 287 223.6 291 225 C296.5 227 298.4 233 297.8 238 C297 244 294.4 249 291.8 253.6 C287.5 261 281 267.8 273.5 271.4 C268.8 274.8 263 276.4 258 276.2 C253 275.8 248.8 272.6 248.4 267.6 C248 262.4 250.4 258 254.6 254.6 C259.6 250.6 265.5 247.8 271.5 246.2 C274.5 245.4 277 245 279.4 244.6"/><path class="pen pb" pathLength="1" d="M291.6 253.4 C290 259 289.4 265 290 270.4 C290.8 275.6 293.6 279.6 298.6 280.8 C303.4 281.6 307.4 279 309.6 274.8 C311.6 270.6 312.6 264.8 313.6 259 C314.6 253.4 317.2 248.2 321.4 244.6 C326 241 331.6 239 336.2 239.2 C340 239.4 342.4 241.8 343.2 245.4"/><path class="pen pc" pathLength="1" d="M306.2 242.2 C303.2 247 300.6 252.6 299.4 258.6 C298.4 263.6 298.4 268.6 298.6 273.6"/></mask></defs><path class="ink" mask="url(#m-ct)" d="M296.972656 280.84375 C 293.191406 279.492188 290.746094 276.90625 289.3125 272.734375 C 287.636719 267.847656 287.789062 262.570312 289.832031 255.316406 C 289.964844 254.839844 288.96875 256.058594 287.625 258.019531 C 278.503906 271.3125 267.9375 278.582031 258.691406 277.925781 C 253.507812 277.5625 249.996094 275.378906 247.976562 271.28125 C 246.964844 269.230469 246.910156 268.914062 247.046875 266.058594 C 247.167969 263.457031 247.367188 262.644531 248.410156 260.457031 C 252.621094 251.625 264.101562 244.902344 275.710938 244.46875 L 279.496094 244.328125 L 275.496094 244.792969 C 270.921875 245.320312 268.007812 246.191406 263.839844 248.273438 C 251.675781 254.355469 246.648438 266.589844 253.746094 272.839844 C 257.597656 276.226562 263.425781 276.328125 269.863281 273.109375 C 276.761719 269.667969 284.585938 261.636719 289.976562 252.476562 C 294.136719 245.40625 296.59375 236.167969 295.511719 231.652344 C 293.996094 225.335938 288.273438 223.359375 279.339844 226.066406 C 276.183594 227.023438 276.351562 226.660156 279.5625 225.59375 C 282.847656 224.5 287.101562 223.914062 289.660156 224.195312 C 293.828125 224.652344 297.050781 227.425781 297.871094 231.246094 C 298.699219 235.109375 298.128906 238.492188 295.144531 247.425781 C 292.441406 255.507812 291.613281 259.558594 291.597656 264.777344 C 291.578125 270.570312 292.84375 274.511719 295.765625 277.746094 C 298.460938 280.738281 302.257812 280.945312 305.070312 278.261719 C 307.398438 276.039062 309.5625 270.273438 310.632812 263.402344 C 312.136719 253.792969 314.625 247.980469 318.820312 244.285156 C 326.230469 237.757812 338.316406 236.011719 342.410156 240.878906 C 342.910156 241.46875 343.316406 242.367188 343.316406 242.871094 C 343.320312 243.378906 343.417969 244.140625 343.53125 244.566406 C 343.65625 245.03125 343.585938 245.339844 343.355469 245.339844 C 343.140625 245.339844 342.96875 245.003906 342.96875 244.601562 C 342.96875 243.449219 340.484375 241.316406 338.4375 240.707031 C 334.765625 239.617188 329.332031 240.261719 325.253906 242.265625 C 318.316406 245.683594 315.4375 250.542969 313.371094 262.3125 C 311.871094 270.878906 310.757812 273.996094 307.925781 277.578125 C 305.351562 280.835938 300.773438 282.203125 296.972656 280.84375 ZM298.542969 272.105469 C 298.230469 270.902344 298.082031 268.359375 298.101562 264.605469 C 298.121094 259.9375 298.257812 258.453125 298.859375 256.265625 C 300.1875 251.433594 302.949219 246.019531 305.835938 242.585938 C 306.378906 241.945312 306.332031 242.117188 305.65625 243.273438 C 302.609375 248.476562 300.855469 252.894531 299.582031 258.585938 C 298.675781 262.609375 298.375 268.253906 298.902344 271.285156 C 299.398438 274.132812 299.1875 274.617188 298.542969 272.105469 Z"/><path class="dot d1" d="M290.125 220.875 C 289.175781 219.820312 289.261719 216.96875 290.296875 215.292969 C 292.488281 211.746094 296.871094 212.503906 296.871094 216.429688 C 296.871094 217.871094 295.734375 220.007812 294.503906 220.886719 C 293.148438 221.847656 291.003906 221.84375 290.125 220.875 Z"/><path class="dot d2" d="M318.878906 235.105469 C 317.027344 232.746094 319.988281 227.792969 323.253906 227.792969 C 325.601562 227.792969 326.589844 230.945312 324.988281 233.324219 C 323.179688 236.003906 320.261719 236.855469 318.878906 235.105469 Z"/></svg></div>
 
 <!-- Gaveta de pedido -->
 <aside class="drawer" id="book" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden>
@@ -263,6 +283,8 @@
   </form>
 </aside>
 
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="main.js" defer></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
