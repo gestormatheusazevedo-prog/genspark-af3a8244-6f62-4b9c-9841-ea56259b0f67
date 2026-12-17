@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aline Rodrigues · Estética e bem-estar</title>
+<meta name="claude:search" content="Site de uma esteticista com cuidados de rosto, corpo e sobrancelhas. Tons de café e linho, letra serifada itálica, fotografias quentes e um ponto de luz que se arrasta para iluminar a pele. Mostra os cuidados com detalhe em gaveta lateral, os passos da primeira visita, perguntas frequentes e um pedido de horário por WhatsApp. Uma landing page de spa, salão de beleza ou clínica de estética.">
+<meta name="description" content="Aline Rodrigues, esteticista. Cuidados de rosto, corpo e sobrancelhas, por marcação. Peça o seu horário por mensagem.">
+<meta name="theme-color" content="#1a110c">
+<meta property="og:title" content="Aline Rodrigues · A sua pele, a sua luz.">
+<meta property="og:description" content="Rosto, corpo e sobrancelhas. Atendimento por marcação.">
+<meta property="og:image" content="assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+</head>
+<body>
+{{SYMBOL}}
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="head" id="head" data-tone="dark">
+  <a class="brand" href="#topo" aria-label="Aline Rodrigues, início">
+    {{DRAW:hd}}
+    <span class="brand-name">Aline Rodrigues</span>
+  </a>
+  <nav class="head-actions" aria-label="Principal">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open-menu>
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+    <button class="pill" type="button" data-book>Pedir horário <b aria-hidden="true">→</b></button>
+  </nav>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Secções">
+    <a href="#historia" style="--i:0"><small>01</small>A Aline</a>
+    <a href="#escolha" style="--i:1"><small>02</small>Rosto, corpo, olhar</a>
+    <a href="#cuidados" style="--i:2"><small>03</small>Os cuidados</a>
+    <a href="#visita" style="--i:3"><small>04</small>A primeira visita</a>
+    <a href="#perguntas" style="--i:4"><small>05</small>Perguntas</a>
+  </nav>
+  <div class="menu-foot">
+    <button class="pill" type="button" data-book>Pedir horário <b aria-hidden="true">→</b></button>
+    <a class="ulink" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener">@alinerodrigues.estetica →</a>
+  </div>
+</div>
+
+<main id="conteudo">
+
+<!-- 1 · HERO -->
+<section class="hero" id="topo" data-tone="dark" aria-labelledby="h-hero" style="--lux:.15">
+  <div class="hero-media" aria-hidden="true">
+    <img src="assets/img/hero.jpg" alt="" width="1280" height="1312" fetchpriority="high">
+    <div class="hero-light"></div>
+  </div>
+  <div class="wrap hero-copy">
+    <div class="lux-row enter" style="--d:5">
+      <span class="lux-label">Deslize a luz</span>
+      <div class="lux" role="slider" tabindex="0" aria-label="Luz sobre a fotografia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15" data-lux-target="#topo">
+        <span class="lux-track"></span><span class="lux-fill"></span><span class="lux-knob"></span>
+      </div>
+    </div>
+    <h1 id="h-hero" class="hero-title">
+      <span class="line"><span class="enter" style="--d:1">A sua pele,</span></span>
+      <span class="line"><span class="enter" style="--d:2">a sua luz.</span></span>
+    </h1>
+    <p class="hero-sub enter" style="--d:3">Sou a Aline, esteticista. Cuido de rosto, corpo e sobrancelhas, por marcação. Que cuidado procura hoje?</p>
+    <ul class="hero-links enter" style="--d:4" role="list">
+      <li><a href="#cuidados" data-go-cat="rosto"><small>01</small>Facial</a></li>
+      <li><a href="#cuidados" data-go-cat="corpo"><small>02</small>Corporal</a></li>
+      <li><a href="#cuidados" data-go-cat="olhar"><small>03</small>Sobrancelhas</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 · HISTÓRIA -->
+<section class="story" id="historia" data-tone="dark" aria-labelledby="h-story" data-state="gesto">
+  <figure class="story-media">
+    <img src="assets/img/historia.jpg" alt="A Aline, sorridente, com a mão apoiada no rosto e brincos de missangas" width="1122" height="1251" loading="lazy">
+  </figure>
+  <div class="story-copy">
+    <p class="kicker">Aline Rodrigues <span aria-hidden="true">/</span> Esteticista</p>
+    <div class="swap" aria-live="polite">
+      <div class="swap-item" data-for="gesto">
+        <h2 id="h-story">O que gostaria de manter?</h2>
+        <p class="lead">É a primeira pergunta que faço quando alguém me pede para mudar o desenho das sobrancelhas. Gosto de começar pelo que já é seu.</p>
+      </div>
+      <div class="swap-item" data-for="pontos" hidden>
+        <h2>Dois pontos. A minha família.</h2>
+        <p class="lead">Um «i» de Aline, outro de Rodrigues. Um ponto sou eu, o outro é o meu marido. As curvas do «a» e do «r» guardam a história de quando me tornei mãe.</p>
+      </div>
+    </div>
+    <div class="story-mark" aria-hidden="true">
+      <svg viewBox="0 0 114 84"><use href="#mono-ink"/><g class="story-dots"><use href="#mono-dots"/></g></svg>
+    </div>
+    <div class="steps-dots" role="tablist" aria-label="A história da marca">
+      <button role="tab" aria-selected="true" data-story="gesto"><i></i>O meu gesto</button>
+      <span class="steps-line" aria-hidden="true"></span>
+      <button role="tab" aria-selected="false" data-story="pontos"><i></i>Os dois pontos</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · ESCOLHA -->
+<section class="pick" id="escolha" data-tone="light" aria-labelledby="h-pick" data-cat="rosto">
+  <div class="wrap pick-grid">
+    <div class="pick-copy">
+      <h2 id="h-pick" class="kicker">Deslize a luz ou toque no nome</h2>
+      <ol class="pick-names" role="list">
+        <li><button type="button" data-cat-btn="rosto" aria-pressed="true"><small>01</small>Rosto</button></li>
+        <li><button type="button" data-cat-btn="corpo" aria-pressed="false"><small>02</small>Corpo</button></li>
+        <li><button type="button" data-cat-btn="olhar" aria-pressed="false"><small>03</small>Sobrancelhas</button></li>
+      </ol>
+      <div class="lux lux-steps" role="slider" tabindex="0" aria-label="Escolher cuidado" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0" aria-valuetext="Rosto" data-steps="3">
+        <span class="lux-track"></span><span class="lux-fill"></span><span class="lux-knob"></span>
+      </div>
+      <a class="ulink pick-more" href="#cuidados" data-go-cat-current>Ver os cuidados de <span data-cat-word>rosto</span> <b aria-hidden="true">↓</b></a>
+    </div>
+    <div class="pick-visual">
+      <svg class="orbit" viewBox="0 0 100 120" aria-hidden="true" preserveAspectRatio="none"><ellipse cx="50" cy="60" rx="49.4" ry="59.4"/></svg>
+      <span class="orbit-dot" aria-hidden="true"></span>
+      <div class="oval">
+        <img data-oval="rosto" class="on" src="assets/img/oval-rosto.jpg" alt="Creme facial e pincel sobre linho, à luz da tarde" width="1000" height="855">
+        <img data-oval="corpo" src="assets/img/oval-corpo.jpg" alt="Toalha enrolada com o monograma e uma taça de óleo" width="1000" height="855" loading="lazy">
+        <img data-oval="olhar" src="assets/img/oval-olhar.jpg" alt="Grande plano de um olho com a linha da sobrancelha marcada por um fio" width="1000" height="855" loading="lazy">
+      </div>
+      <svg class="oval-mark" aria-hidden="true"><use href="#mono"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CUIDADOS -->
+<section class="care" id="cuidados" data-tone="dark" aria-labelledby="h-care" data-cat="rosto" style="--lux:.55">
+  <div class="care-media" aria-hidden="true">
+    <img data-cat-img="rosto" class="on" src="assets/img/cat-rosto.jpg" alt="" width="1100" height="1374" loading="lazy">
+    <img data-cat-img="corpo" src="assets/img/cat-corpo.jpg" alt="" width="1100" height="1374" loading="lazy">
+    <img data-cat-img="olhar" src="assets/img/cat-olhar.jpg" alt="" width="941" height="950" loading="lazy">
+  </div>
+  <div class="care-title">
+    <p class="kicker" data-cat-kicker>Rosto</p>
+    <h2 id="h-care" data-cat-title>Antes da máscara, conversamos.</h2>
+    <p class="care-note" data-cat-note>Do detalhe ao gesto</p>
+    <div class="lux" role="slider" tabindex="0" aria-label="Luz sobre a fotografia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" data-lux-target="#cuidados">
+      <span class="lux-track"></span><span class="lux-fill"></span><span class="lux-knob"></span>
+    </div>
+  </div>
+  <div class="care-list">
+    <p class="kicker">Escolha o que quer conhecer</p>
+    <div class="tabs" role="tablist" aria-label="Tipo de cuidado">
+      <button role="tab" data-tab="rosto" aria-selected="true">Facial</button>
+      <button role="tab" data-tab="corpo" aria-selected="false">Corporal</button>
+      <button role="tab" data-tab="olhar" aria-selected="false">Sobrancelhas</button>
+      <span class="tab-bar" aria-hidden="true"></span>
+    </div>
+    <ol class="services" id="services" role="list"></ol>
+    <button class="ulink" type="button" data-book="ainda">Aline, pode ajudar-me a escolher? <b aria-hidden="true">→</b></button>
+  </div>
+</section>
+
+<!-- 5 · PRIMEIRA VISITA -->
+<section class="visit" id="visita" data-tone="dark" aria-labelledby="h-visit" data-step="0">
+  <div class="visit-media" aria-hidden="true">
+    <img class="on" src="assets/img/visita-conversa.jpg" alt="" width="1920" height="840" loading="lazy">
+    <img src="assets/img/visita-toque.jpg" alt="" width="1920" height="840" loading="lazy">
+    <img src="assets/img/visita-despedida.jpg" alt="" width="941" height="1050" loading="lazy" class="pos-right">
+  </div>
+  <div class="wrap visit-copy">
+    <p class="kicker">A primeira visita</p>
+    <div class="swap" aria-live="polite">
+      <div class="swap-item" data-for="0">
+        <h2 id="h-visit">Antes de lhe tocar.</h2>
+        <p>Sente-se comigo um momento. Pode contar-me o que a trouxe ou mostrar-me ao espelho o que a preocupa. A partir daí, explico-lhe as opções.</p>
+      </div>
+      <div class="swap-item" data-for="1" hidden>
+        <h2>Assim está bem?</h2>
+        <p>Começo devagar. Diga-me se prefere um toque mais leve, uma pausa ou simplesmente fechar os olhos e ficar em silêncio.</p>
+      </div>
+      <div class="swap-item" data-for="2" hidden>
+        <h2>Leve o cuidado consigo.</h2>
+        <p>No fim, digo-lhe o que vi na sua pele e o que pode fazer em casa. Sem pressa e sem lhe vender nada.</p>
+      </div>
+    </div>
+    <div class="visit-steps" role="tablist" aria-label="Passos da primeira visita">
+      <button role="tab" aria-selected="true" data-visit="0"><small>01</small>A conversa</button>
+      <button role="tab" aria-selected="false" data-visit="1"><small>02</small>O toque</button>
+      <button role="tab" aria-selected="false" data-visit="2"><small>03</small>A despedida</button>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · PERGUNTAS -->
+<section class="faq" id="perguntas" data-tone="light" aria-labelledby="h-faq">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="kicker">Antes de marcar</p>
+      <h2 id="h-faq">Posso perguntar?</h2>
+      <ul class="faq-q" role="tablist" aria-label="Perguntas" aria-orientation="vertical">
+        <li><button role="tab" aria-selected="true" aria-controls="faq-card" data-q="0">E se eu não souber o que escolher?</button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="faq-card" data-q="1">Quanto custa e quanto tempo devo reservar?</button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="faq-card" data-q="2">Onde é o atendimento?</button></li>
+        <li><button role="tab" aria-selected="false" aria-controls="faq-card" data-q="3">O meu horário fica logo reservado?</button></li>
+      </ul>
+    </div>
+    <div class="faq-stage">
+      <article class="card" id="faq-card" role="tabpanel" aria-live="polite">
+        <svg class="card-mark" aria-hidden="true"><use href="#mono"/></svg>
+        <h3 data-a-title>Escolhemos juntas.</h3>
+        <p data-a-text>Pode pedir uma conversa sem escolher um serviço. Diga-me o que sente ou o que gostaria de mudar e ajudo-a a comparar as opções.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · FECHO -->
+<section class="close" id="marcar" data-tone="dark" aria-labelledby="h-close">
+  <div class="close-pattern" aria-hidden="true"></div>
+  <div class="close-light" aria-hidden="true"></div>
+  <div class="wrap close-copy">
+    {{DRAW:cl}}
+    <h2 id="h-close">Agora, é consigo.</h2>
+    <p data-close-text>Escreva-me o que tem em mente. Combinamos juntas o cuidado, o valor, o local e o horário.</p>
+    <button class="pill" type="button" data-book>Pedir horário <b aria-hidden="true">→</b></button>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>© Aline Rodrigues · Estética e bem-estar</span>
+    <a class="ulink" href="https://www.instagram.com/alinerodrigues.estetica/" target="_blank" rel="noopener">@alinerodrigues.estetica →</a>
+    <a class="ulink" href="#topo">Voltar ao início ↑</a>
+  </div>
+  <p class="wrap foot-note">Imagens ilustrativas da campanha da marca, criadas com IA. Não mostram resultados de clientes.</p>
+</footer>
+
+<!-- Gaveta de cuidado -->
+<div class="scrim" data-scrim hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title" hidden>
+  <button class="x" type="button" data-close aria-label="Fechar">×</button>
+  <div class="drawer-body" id="drawer-body"></div>
+</aside>
+
+<!-- Gaveta de pedido -->
+<aside class="drawer" id="book" role="dialog" aria-modal="true" aria-labelledby="bk-title" hidden>
+  <button class="x" type="button" data-close aria-label="Fechar">×</button>
+  <form class="drawer-body book" id="book-form" novalidate>
+    <p class="kicker">Pedido por WhatsApp</p>
+    <h2 id="bk-title">Pedir horário</h2>
+    <label for="bk-service">Que cuidado procura?</label>
+    <div class="select"><select id="bk-service" name="service"></select></div>
+    <label for="bk-msg">A sua mensagem</label>
+    <textarea id="bk-msg" name="message" rows="6"></textarea>
+    <p class="small">Acrescente a sua disponibilidade ou uma pergunta. Quem envia a mensagem no WhatsApp é a própria pessoa. A marcação fica pendente até combinarmos os detalhes.</p>
+    <a class="pill pill-dark" id="bk-send" href="#" target="_blank" rel="noopener">Abrir WhatsApp <b aria-hidden="true">→</b></a>
+    <p class="small" id="bk-number"></p>
+  </form>
+</aside>
+
+<script src="main.js" defer></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
