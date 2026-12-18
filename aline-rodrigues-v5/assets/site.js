@@ -43,15 +43,36 @@
   onScroll();
   if (fab) new IntersectionObserver(es => es.forEach(x => fab.classList.toggle('off', x.isIntersecting)), { rootMargin: '-15% 0px -15% 0px' }).observe($('.phone'));
 
-  /* ---------------- cartões: setas e arrastar */
-  const cards = $('[data-cards]');
-  if (cards) {
-    $$('[data-scroll]').forEach(b => b.addEventListener('click', () => cards.scrollBy({ left: +b.dataset.scroll * (cards.firstElementChild.offsetWidth + 16) * 2, behavior: reduce ? 'auto' : 'smooth' })));
-    let down = false, sx = 0, sl = 0, moved = 0;
-    cards.addEventListener('pointerdown', ev => { if (ev.pointerType !== 'mouse') return; down = true; moved = 0; sx = ev.clientX; sl = cards.scrollLeft; cards.style.scrollSnapType = 'none'; });
-    addEventListener('pointermove', ev => { if (!down) return; moved = Math.abs(ev.clientX - sx); cards.scrollLeft = sl - (ev.clientX - sx); });
-    addEventListener('pointerup', () => { if (!down) return; down = false; cards.style.scrollSnapType = ''; });
-    cards.addEventListener('click', ev => { if (moved > 6) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+  /* ---------------- cuidados: separadores por área, foto que muda, pré-visualização ao passar */
+  const care = $('#cuidados'), tabs = $$('[data-tab]', care), bar = $('.tabs__bar', care);
+  const moveBar = t => { bar.style.width = t.offsetWidth + 'px'; bar.style.transform = `translateX(${t.offsetLeft}px)`; };
+  const setArea = (t, anim = true) => {
+    const k = t.dataset.tab;
+    tabs.forEach(x => x.setAttribute('aria-selected', x === t));
+    $$('.svcs', care).forEach(l => { const on = l.id === 'list-' + k; l.hidden = !on;
+      if (on && anim && !reduce) { $$('li', l).forEach((li, i) => li.style.setProperty('--i', i)); l.classList.remove('in'); void l.offsetWidth; l.classList.add('in'); } });
+    $$('[data-area-img]', care).forEach(i => i.classList.toggle('on', i.dataset.areaImg === k));
+    $('[data-area-k]', care).textContent = t.dataset.k; $('[data-area-t]', care).innerHTML = t.dataset.t;
+    moveBar(t);
+  };
+  tabs.forEach(t => t.addEventListener('click', () => setArea(t)));
+  $('[role=tablist]', care).addEventListener('keydown', ev => {
+    const i = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true'), d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+    if (d) { const t = tabs[(i + d + tabs.length) % tabs.length]; t.focus(); setArea(t); }
+  });
+  setArea(tabs[0], false); addEventListener('load', () => moveBar($('[aria-selected=true]', care)));
+  addEventListener('resize', () => moveBar($('[aria-selected=true]', care)));
+  const peek = $('[data-peek]');
+  if (matchMedia('(pointer: fine)').matches && !reduce) {
+    let px = 0, py = 0, tx = 0, ty = 0, raf = 0;
+    const loop = () => { px += (tx - px) * .18; py += (ty - py) * .18; peek.style.transform = `translate(${px + 70}px, ${py - 93}px) rotate(${(tx - px) * .04}deg)`;
+      raf = Math.abs(tx - px) + Math.abs(ty - py) > .3 ? requestAnimationFrame(loop) : 0; };
+    $$('.svc', care).forEach(r => {
+      r.addEventListener('pointerenter', ev => { if (peek.getAttribute('src') !== r.dataset.img) peek.src = r.dataset.img; if (!peek.classList.contains('on')) { px = tx = ev.clientX; py = ty = ev.clientY; } peek.classList.add('on'); });
+      r.addEventListener('pointerleave', () => peek.classList.remove('on'));
+    });
+    care.addEventListener('pointermove', ev => { tx = ev.clientX; ty = ev.clientY; if (!raf) raf = requestAnimationFrame(loop); });
+    addEventListener('scroll', () => peek.classList.remove('on'), { passive: true });
   }
 
   /* ---------------- a conversa ao vivo: mostra o cuidado e faz a marcação */
@@ -163,7 +184,8 @@
   /* palavras em destaque: o marcador passa quando a frase chega */
   $$('mark').forEach(m => ScrollTrigger.create({ trigger: m, start: 'top 82%', once: true, onEnter: () => setTimeout(() => m.classList.add('on'), 450) }));
   ScrollTrigger.batch('[data-in]', { start: 'top 90%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: E, stagger: .08, overwrite: true }) });
-  gsap.from('.card', { x: 120, opacity: 0, duration: 1.2, ease: E, stagger: .07, scrollTrigger: { trigger: '.cards', start: 'top 80%', once: true } });
+  gsap.from('.care__media', { clipPath: 'inset(18% 10% 18% 10% round 26px)', duration: 1.4, ease: E, scrollTrigger: { trigger: '.care__media', start: 'top 85%', once: true } });
+  gsap.from('.care__list .kick, .tabs, .svcs:not([hidden]) li, .care__help', { y: 24, opacity: 0, duration: 1, ease: E, stagger: .07, scrollTrigger: { trigger: '.care__list', start: 'top 85%', once: true } });
 
   /* ---------------- dois pontos: o traço desenha-se com o scroll */
   const dots = $('[data-dots]');

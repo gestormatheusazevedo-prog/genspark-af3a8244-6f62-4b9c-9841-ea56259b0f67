@@ -60,13 +60,20 @@ def beads(n=9):
   return '<span class="beads" aria-hidden="true">' + ''.join(f'<i style="--d:{i}"></i>' for i in range(n)) + '</span>'
 WAI = '<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c-4.4 0-7.5 3-7.5 6.8 0 1.6.6 3 1.6 4.1L3.5 17l3.9-1.3c.8.3 1.7.4 2.6.4 4.4 0 7.5-3 7.5-6.8S14.4 2.5 10 2.5Z"/></svg>'
 
-def cards_html():
+AREA_IMG = {'rosto': 'hero-facial', 'corpo': 'massagem', 'olhar': 'sobrancelhas'}
+TAB = {'rosto': 'Facial', 'corpo': 'Corporal', 'olhar': 'Sobrancelhas'}
+def area_imgs():
+  return ''.join(f'<img src="assets/img/{AREA_IMG[k]}.jpg" alt="" loading="lazy" data-area-img="{k}"{" class=on" if i == 0 else ""}>' for i, (k, *_r) in enumerate(AREAS))
+def tabs_html():
+  return ''.join(f'<button type="button" role="tab" id="tab-{k}" aria-controls="list-{k}" aria-selected="{"true" if i == 0 else "false"}" data-tab="{k}" data-t="{e(a)} <em>{e(b)}</em>" data-k="{n}">{TAB[k]}</button>'
+                 for i, (k, n, a, b, *_r) in enumerate(AREAS))
+def lists_html():
   out = ''
-  for k, n, a, b, post, ids, q, opts in AREAS:
-    for sid in ids:
-      out += f"""<button type="button" class="card" data-book="{sid}">
-        <img src="assets/img/{PHOTO[sid]}.jpg" alt="" loading="lazy">
-        <span class="card__t"><small>{n}</small><b>{e(BY[sid]['name'])}</b><span>{e(SHORT[sid])}</span><em>Ver e marcar →</em></span></button>"""
+  for i, (k, n, a, b, post, ids, q, opts) in enumerate(AREAS):
+    rows = ''.join(f"""<li><button type="button" class="svc" data-book="{sid}" data-img="assets/img/{PHOTO[sid]}.jpg">
+        <small>{j + 1:02d}</small><img src="assets/img/{PHOTO[sid]}.jpg" alt="" loading="lazy"><span><b>{e(BY[sid]['name'])}</b><span>{e(SHORT[sid])}</span></span><i aria-hidden="true">→</i></button></li>"""
+                   for j, sid in enumerate(ids))
+    out += f'<ol class="svcs" role="tabpanel" id="list-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>{rows}</ol>'
   return out
 
 FAQ = [('Quanto custa e quanto tempo demora?', 'Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar.'),
@@ -108,7 +115,7 @@ def page():
   <figure class="hero__cut"><img src="assets/img/cut-massagem.webp" alt="A Aline, com os seus brincos de missangas, faz uma massagem no braço de uma cliente" fetchpriority="high"></figure>
   <p class="hero__bubble" data-h><span>Aline</span>Antes de começar, diga-me: onde sente mais tensão?</p>
   <div class="hero__text">
-    <p class="kick" data-h>Esteticista · Rosto, corpo e sobrancelhas {beads(5)}</p>
+    <p class="kick" data-h>Estética · Rosto, corpo e sobrancelhas {beads(5)}</p>
     <h1 id="hero-h" class="t t--xl"><span class="ln"><span>A sua pele,</span></span> <span class="ln"><em>a sua luz.</em></span></h1>
     <p class="hero__lede" data-h>Cuidados por marcação, com <mark>tempo para conversar.</mark> A Aline pergunta como sente a pele e o que quer manter, e <mark>só depois começa.</mark></p>
     <div class="hero__cta" data-h><a class="btn" href="#conversa" data-go-chat>Marcar o meu horário</a><a class="ul" href="#cuidados">Ver os cuidados</a></div>
@@ -120,14 +127,21 @@ def page():
   <p class="say__t" data-read>Antes de cuidar da sua pele, <em>pergunto como a sente.</em> Combinamos o toque, explico cada passo e só depois começo. <em>Sem pressa, à sua medida.</em></p>
 </section>
 
-<section class="care" id="cuidados" aria-labelledby="care-h">
+<section class="care" id="cuidados" aria-labelledby="care-h" data-area="rosto">
   <div class="care__head">
-    <p class="kick">Os 8 cuidados</p>
+    <p class="kick">Os cuidados</p>
     <h2 id="care-h" class="t t--l" data-split><span class="ln"><span>Cada cuidado começa</span></span> <span class="ln"><em>numa conversa.</em></span></h2>
-    <p data-in>Escolha um cuidado: a Aline <mark>explica-lhe como decorre</mark> e marca consigo.</p>
-    <div class="care__nav" data-in><button type="button" class="round" data-scroll="-1" aria-label="Anteriores">←</button><button type="button" class="round" data-scroll="1" aria-label="Seguintes">→</button></div>
   </div>
-  <div class="cards" data-cards>{cards_html()}</div>
+  <div class="care__media" aria-hidden="true">{area_imgs()}
+    <p class="care__cap"><small data-area-k>Rosto</small><span data-area-t>Antes da <em>máscara.</em></span></p>
+  </div>
+  <div class="care__list">
+    <p class="kick">Escolha o que quer conhecer</p>
+    <div class="tabs" role="tablist" aria-label="Tipo de cuidado">{tabs_html()}<span class="tabs__bar" aria-hidden="true"></span></div>
+    {lists_html()}
+    <a class="ul care__help" href="#conversa" data-go-chat>Aline, pode ajudar-me a escolher? →</a>
+  </div>
+  <img class="care__peek" data-peek alt="" aria-hidden="true">
 </section>
 
 <section class="talk" id="conversa" aria-labelledby="talk-h">
