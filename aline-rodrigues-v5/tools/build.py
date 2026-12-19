@@ -106,7 +106,7 @@ def page():
 <header class="nav" data-nav>
   <a class="nav__logo" href="#top" aria-label="Aline Rodrigues, início">{mono_use('nav__mono')}<span>Aline Rodrigues<small>Estética &amp; Bem-estar</small></span></a>
   <nav class="nav__links" aria-label="Principal"><a href="#cuidados">Cuidados</a><a href="#conversa">A conversa</a><a href="#aline">A Aline</a><a href="#perguntas">Perguntas</a></nav>
-  <a class="btn btn--sm" href="#conversa" data-go-chat>Marcar horário</a>
+  <a class="btn btn--sm" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar horário</a>
 </header>
 <main id="top">
 
@@ -118,7 +118,7 @@ def page():
     <p class="kick" data-h>Estética · Rosto, corpo e sobrancelhas {beads(5)}</p>
     <h1 id="hero-h" class="t t--xl"><span class="ln"><span>A sua pele,</span></span> <span class="ln"><em>a sua luz.</em></span></h1>
     <p class="hero__lede" data-h>Cuidados por marcação, com <mark>tempo para conversar.</mark> A Aline pergunta como sente a pele e o que quer manter, e <mark>só depois começa.</mark></p>
-    <div class="hero__cta" data-h><a class="btn" href="#conversa" data-go-chat>Marcar o meu horário</a><a class="ul" href="#cuidados">Ver os cuidados</a></div>
+    <div class="hero__cta" data-h><a class="btn" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar o meu horário</a><a class="ul" href="#cuidados">Ver os cuidados</a></div>
   </div>
 </section>
 
@@ -181,7 +181,7 @@ def page():
   <div class="band__in">
     <div><p class="kick kick--light">Um momento só seu</p><h2 id="band-h" class="t t--l" data-split><span class="ln"><span>Uma pausa</span></span> <span class="ln"><em>para si.</em></span></h2></div>
     <div><p>Diga-me o que sente. Explico-lhe as opções, o valor e a duração, e <mark>só reservo depois de combinarmos.</mark></p>
-    <a class="btn btn--light" href="#conversa" data-go-chat>Marcar o meu horário</a></div>
+    <a class="btn btn--light" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar o meu horário</a></div>
   </div>
   <img class="band__cut" src="assets/img/cut-facial.webp" alt="" loading="lazy">
 </section>
@@ -218,7 +218,7 @@ def page():
   <div class="foot__cta">
     {mono_use('foot__mono')}
     <h2 class="t t--xl" data-split><span class="ln"><span>Que dia lhe</span></span> <span class="ln"><em>dá jeito?</em></span></h2>
-    <a class="btn btn--light" href="#conversa" data-go-chat>Marcar o meu horário</a>
+    <a class="btn btn--light" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar o meu horário</a>
   </div>
   <div class="foot__cols">
     <div><b>Aline Rodrigues</b><p>Estética &amp; Bem-estar<br>A sua pele, a sua luz.</p></div>
@@ -227,7 +227,7 @@ def page():
   </div>
   <p class="foot__legal">© 2026 Aline Rodrigues · As imagens são ilustrativas, criadas com IA para a campanha de lançamento, e não mostram resultados de clientes.</p>
 </footer>
-<a class="fab" href="#conversa" data-go-chat data-fab>{WAI}Marcar horário</a>
+<a class="fab" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa data-fab>{WAI}Marcar horário</a>
 <script type="application/json" id="chat-data">{json.dumps(CHAT, ensure_ascii=False)}</script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
