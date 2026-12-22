@@ -10,7 +10,7 @@ R = pathlib.Path(__file__).resolve().parent.parent
 D = json.loads((R / 'tools/data.json').read_text())
 L = json.loads((R / 'tools/logo.json').read_text())
 WA = '351911503985'          # confirmar com a Aline
-IG = 'https://www.instagram.com/alinerodrigues.estetica/'
+IG = 'https://www.instagram.com/alinerodriguesestetica.pt/'
 e = lambda s: html.escape(str(s), quote=True)
 SERV = D['SERVICES']; BY = {s['id']: s for s in SERV}
 def wa(t): return f'https://wa.me/{WA}?text=' + urllib.parse.quote(t)
@@ -188,8 +188,8 @@ def page():
 
 <section class="social" aria-labelledby="ig-h">
   <div class="ig" data-in>
-    <div class="ig__head"><span class="ig__av">{mono_use()}</span><div><b>alinerodrigues.estetica</b><small>Aline Rodrigues | Estética &amp; Bem-estar</small></div></div>
-    <p class="ig__bio">A sua pele, a sua luz.<br>Rosto, corpo e sobrancelhas<br>Atendimento com hora marcada. Envie mensagem.</p>
+    <div class="ig__head"><span class="ig__av">{mono_use()}</span><div><b>alinerodriguesestetica.pt</b><small>Aline Rodrigues | Esteticista em Caldas da Rainha</small></div></div>
+    <p class="ig__bio">A sua pele, a sua luz.<br>Rosto, corpo e sobrancelhas<br>📍 Caldas da Rainha<br>Cada cuidado começa numa conversa.<br>↓ Marque o seu horário</p>
     <div class="ig__hls">{hl}</div>
     <div class="ig__grid">{grid}</div>
   </div>
@@ -197,7 +197,7 @@ def page():
     <p class="kick">À sua disposição</p>
     <h2 id="ig-h" class="t t--m" data-split><span class="ln"><span>Siga o dia a dia</span></span> <span class="ln"><em>no Instagram.</em></span></h2>
     <p data-in>Novidades, cuidados e a conversa de cada semana.</p>
-    <a class="ul" href="{IG}" target="_blank" rel="noopener">Seguir @alinerodrigues.estetica →</a>
+    <a class="ul" href="{IG}" target="_blank" rel="noopener">Seguir @alinerodriguesestetica.pt →</a>
     <h3 class="social__h3" data-in>Prefere escrever agora?</h3>
     <p data-in>Mande uma mensagem com a sua dúvida. Quem responde é <mark>a própria Aline.</mark></p>
     <a class="ul" href="{e(wa('Olá, Aline! Tenho uma pergunta: '))}" target="_blank" rel="noopener">Enviar mensagem no WhatsApp →</a>
@@ -206,7 +206,7 @@ def page():
 
 <section class="info" id="perguntas" aria-labelledby="info-h">
   <div class="info__prac" data-in><p class="kick">Informações</p><h2 id="info-h" class="t t--m" data-split><span class="ln"><span>Onde, quando</span></span> <span class="ln"><em>e quanto.</em></span></h2>
-    <dl><dt>Onde</dt><dd><span class="todo">Zona: a Aline confirma</span>A morada segue com a confirmação.</dd>
+    <dl><dt>Onde</dt><dd>Caldas da Rainha.<br>A morada exata segue com a confirmação.</dd>
     <dt>Quando</dt><dd><span class="todo">Dias e horário: a Aline confirma</span>Só com hora marcada.</dd>
     <dt>Valores</dt><dd><span class="todo">Preços «desde»: a Aline confirma</span>O valor exato antes de reservar.</dd></dl></div>
   <div class="info__faq" data-in><p class="kick">Perguntas</p>{faq}</div>

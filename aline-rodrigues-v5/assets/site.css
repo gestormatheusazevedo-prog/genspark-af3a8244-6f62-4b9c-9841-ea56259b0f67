@@ -293,3 +293,4 @@ mark.on, .no-anim mark { background-size: 100% 100%; }
   .fab.on.off { transform: translateY(160%); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; } }
+.ig__head small{line-height:1.35;margin-top:2px}
