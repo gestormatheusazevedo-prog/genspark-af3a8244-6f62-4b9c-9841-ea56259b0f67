@@ -85,7 +85,7 @@
   const add = (html, cls, tag = 'p') => { const el = document.createElement(tag); el.className = 'msg ' + cls; el.innerHTML = html; box.appendChild(el); down(); return el; };
   async function al(html, cls = '', my) {
     const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
-    box.appendChild(t); down(); status.textContent = 'a escrever…';
+    box.appendChild(t); down(); status.textContent = 'online';
     await wait(Math.min(1100, 300 + html.replace(/<[^>]+>/g, '').length * 9));
     t.remove(); status.textContent = 'esteticista';
     if (my !== token) throw 0;
@@ -107,32 +107,32 @@
     try {
       let feel = '';
       if (!sid) {
-        await al('Olá! Sou a Aline. Antes de qualquer cuidado, gosto de conversar um bocadinho.', '', my);
+        await al('Olá! Sou a Aline. Antes de qualquer cuidado, gosto de conversar um pouco.', '', my);
         await al('Onde quer cuidar?', '', my);
         const a = D.areas[await choose(D.areas.map(x => x.n), my)];
         await al(esc(a.q), '', my);
         const o = a.opts[await choose(a.opts.map(x => x.t), my)];
         feel = o.m; sid = o.s;
-        await al(`Obrigada por me dizer. Para isso, sugiro <em>${esc(D.svc[sid].n)}</em>.`, '', my);
+        await al(`Obrigada por contar. Para isso, sugiro <em>${esc(D.svc[sid].n)}</em>.`, '', my);
       } else {
-        me(`Gostava de saber mais sobre ${D.svc[sid].n.toLowerCase()}.`);
-        await al('Com todo o gosto! Conto-lhe como é.', '', my);
+        me(`Gostaria de saber mais sobre ${D.svc[sid].n.toLowerCase()}.`);
+        await al('Com todo o prazer! Vou contar como é.', '', my);
       }
       const s = D.svc[sid];
       await al(`<img src="assets/img/${s.p}.jpg" alt=""><figcaption>${esc(s.lead)}</figcaption>`, 'msg--img', my);
-      await al('É assim que decorre a sessão:', '', my);
+      await al('A sessão é assim:', '', my);
       for (let i = 0; i < s.steps.length; i++)
         await al(`<i>${i + 1}</i><span><b>${esc(s.steps[i][0])}</b>${esc(s.steps[i][1])}</span>`, 'msg--step', my);
       await al(`E depois? ${esc(s.after)}`, '', my);
-      await al('Que dia lhe dá jeito?', '', my);
+      await al('Qual o melhor dia?', '', my);
       const days = ['Esta semana', 'Na próxima semana', 'Ainda não sei'];
       const d = await choose(days, my);
       await al('E a melhor altura do dia?', '', my);
       const times = ['De manhã', 'À tarde', 'Ao fim do dia'];
       const t = await choose(times, my);
       const when = d === 2 ? `Ainda não sei o dia, mas prefiro ${times[t].toLowerCase()}` : `Prefiro ${days[d].toLowerCase()}, ${times[t].toLowerCase()}`;
-      const text = `Olá, Aline! Gostava de marcar ${s.n.toLowerCase()}.${feel ? ' ' + feel + '.' : ''} ${when}. Pode dizer-me o valor, a duração e o local?`;
-      await al('Perfeito. Envie-me esta mensagem e confirmo consigo o valor, a hora e o local. Só reservo depois de combinarmos.', '', my);
+      const text = `Olá, Aline! Gostaria de marcar ${s.n.toLowerCase()}.${feel ? ' ' + feel + '.' : ''} ${when}. Pode informar o valor, a duração e o local?`;
+      await al('Perfeito. Envie esta mensagem e confirmo o valor, a hora e o local. Só reservo depois de combinarmos.', '', my);
       add(esc(text), 'msg--me msg--sum');
       const a = document.createElement('a'); a.className = 'send'; a.target = '_blank'; a.rel = 'noopener';
       a.href = `https://wa.me/${D.wa}?text=${encodeURIComponent(text)}`;

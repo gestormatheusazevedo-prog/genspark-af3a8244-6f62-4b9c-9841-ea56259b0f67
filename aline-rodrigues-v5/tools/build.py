@@ -14,19 +14,19 @@ IG = 'https://www.instagram.com/alinerodrigues.estetica/'
 e = lambda s: html.escape(str(s), quote=True)
 SERV = D['SERVICES']; BY = {s['id']: s for s in SERV}
 def wa(t): return f'https://wa.me/{WA}?text=' + urllib.parse.quote(t)
-BOOK = wa('Olá, Aline! Gostava de marcar um cuidado. Pode dizer-me o valor, o local e os próximos horários?')
+BOOK = wa('Olá, Aline! Gostaria de marcar um cuidado. Pode informar o valor, o local e os próximos horários?')
 
 PHOTO = {'limpeza': 'creme', 'hidratacao-facial': 'brilho', 'drenagem': 'corpo', 'massagem': 'massagem',
          'esfoliacao': 'toalha', 'hidratacao-corporal': 'despedida', 'design': 'pincel', 'coloracao': 'espelho'}
-SHORT = {'limpeza': 'Poros, pontos negros, pele baça', 'hidratacao-facial': 'Para a pele que repuxa',
+SHORT = {'limpeza': 'Poros dilatados, pele opaca', 'hidratacao-facial': 'Para a pele que repuxa',
          'drenagem': 'Pernas pesadas, toque leve', 'massagem': 'Ombros e pescoço tensos',
          'esfoliacao': 'Pele áspera ou sem brilho', 'hidratacao-corporal': 'Pele seca, uma pausa leve',
          'design': 'Mantém o seu arco natural', 'coloracao': 'Um tom que acompanha o seu'}
 AREAS = [
-  ('rosto', 'Rosto', 'Antes da', 'máscara.', 'ig-rosto', ['limpeza', 'hidratacao-facial'], 'Como sente a pele depois de a lavar?',
-   [('Repuxa', 'hidratacao-facial', 'Sinto a pele a repuxar depois de a lavar'), ('Baça, cansada', 'limpeza', 'Sinto a pele baça e cansada'),
-    ('Poros, pontos negros', 'limpeza', 'Tenho poros visíveis e pontos negros'), ('Castigada pelo frio ou sol', 'hidratacao-facial', 'Sinto a pele castigada pelo frio e pelo sol')]),
-  ('corpo', 'Corpo', 'Uma pausa', 'para si.', 'ig-corpo', ['massagem', 'drenagem', 'esfoliacao', 'hidratacao-corporal'], 'O que é que o corpo lhe está a pedir?',
+  ('rosto', 'Rosto', 'Antes da', 'máscara.', 'ig-rosto', ['limpeza', 'hidratacao-facial'], 'Como sente a pele depois de lavar?',
+   [('Repuxa', 'hidratacao-facial', 'Sinto a pele repuxar depois de lavar'), ('Opaca, cansada', 'limpeza', 'Sinto a pele opaca e cansada'),
+    ('Poros dilatados', 'limpeza', 'Tenho poros dilatados e obstruídos'), ('Castigada pelo frio ou sol', 'hidratacao-facial', 'Sinto a pele castigada pelo frio e pelo sol')]),
+  ('corpo', 'Corpo', 'Uma pausa', 'só sua.', 'ig-corpo', ['massagem', 'drenagem', 'esfoliacao', 'hidratacao-corporal'], 'O que o seu corpo pede agora?',
    [('Soltar os ombros', 'massagem', 'Tenho os ombros e o pescoço tensos'), ('Pernas leves', 'drenagem', 'Sinto as pernas pesadas ao fim do dia'),
     ('Pele macia', 'esfoliacao', 'Tenho a pele do corpo áspera, sem brilho'), ('Pele hidratada', 'hidratacao-corporal', 'Tenho a pele do corpo seca')]),
   ('olhar', 'Sobrancelhas', 'O arco é', 'seu.', 'ig-olhar', ['design', 'coloracao'], 'Gosta do arco natural das suas sobrancelhas?',
@@ -76,9 +76,9 @@ def lists_html():
     out += f'<ol class="svcs" role="tabpanel" id="list-{k}" aria-labelledby="tab-{k}"{"" if i == 0 else " hidden"}>{rows}</ol>'
   return out
 
-FAQ = [('Quanto custa e quanto tempo demora?', 'Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar.'),
-       ('Pedir informação compromete-me a marcar?', 'Não. Só reservo depois de combinarmos o cuidado, o dia e a hora consigo.'),
-       ('Onde é o atendimento?', 'Digo-lhe a morada e como chegar quando combinarmos o horário.'),
+FAQ = [('Quanto custa e quanto tempo demora?', 'Depende do cuidado e da sua pele. Informo o valor e a duração por mensagem, antes de marcar.'),
+       ('Pedir informação obriga a marcar?', 'Não. Só reservo depois de combinarmos juntas o cuidado, o dia e a hora.'),
+       ('Onde é o atendimento?', 'Envio a morada e como chegar quando combinarmos o horário.'),
        ('As fotografias são de clientes?', 'Não. São imagens ilustrativas da campanha de lançamento, criadas com IA.')]
 
 def page():
@@ -91,7 +91,7 @@ def page():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aline Rodrigues · Estética &amp; Bem-estar</title>
-<meta name="description" content="A sua pele, a sua luz. Rosto, corpo e sobrancelhas com a esteticista Aline Rodrigues. Antes da máscara, conversamos. Marcação pelo WhatsApp.">
+<meta name="description" content="A sua pele, a sua luz. Rosto, corpo e sobrancelhas com a esteticista Aline Rodrigues. Antes da máscara, conversamos. Horário marcado pelo WhatsApp.">
 <meta property="og:title" content="Aline Rodrigues · A sua pele, a sua luz.">
 <meta property="og:image" content="share.jpg">
 <meta name="theme-color" content="#f8f3ec">
@@ -113,11 +113,11 @@ def page():
 <section class="hero" aria-labelledby="hero-h">
   <div class="hero__mark" aria-hidden="true">{draw_mono('dm--hero')}</div>
   <figure class="hero__cut"><img src="assets/img/cut-massagem.webp" alt="A Aline, com os seus brincos de missangas, faz uma massagem no braço de uma cliente" fetchpriority="high"></figure>
-  <p class="hero__bubble" data-h><span>Aline</span>Antes de começar, diga-me: onde sente mais tensão?</p>
+  <p class="hero__bubble" data-h><span>Aline</span>Antes de começar, conte: onde sente mais tensão?</p>
   <div class="hero__text">
     <p class="kick" data-h>Estética · Rosto, corpo e sobrancelhas {beads(5)}</p>
     <h1 id="hero-h" class="t t--xl"><span class="ln"><span>A sua pele,</span></span> <span class="ln"><em>a sua luz.</em></span></h1>
-    <p class="hero__lede" data-h>Cuidados por marcação, com <mark>tempo para conversar.</mark> A Aline pergunta como sente a pele e o que quer manter, e <mark>só depois começa.</mark></p>
+    <p class="hero__lede" data-h>Atendimento com hora marcada e <mark>tempo para conversar.</mark> A Aline pergunta como sente a pele e o que quer manter, e <mark>só depois começa.</mark></p>
     <div class="hero__cta" data-h><a class="btn" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar o meu horário</a><a class="ul" href="#cuidados">Ver os cuidados</a></div>
   </div>
 </section>
@@ -139,7 +139,7 @@ def page():
     <p class="kick">Escolha o que quer conhecer</p>
     <div class="tabs" role="tablist" aria-label="Tipo de cuidado">{tabs_html()}<span class="tabs__bar" aria-hidden="true"></span></div>
     {lists_html()}
-    <a class="ul care__help" href="#conversa" data-go-chat>Aline, pode ajudar-me a escolher? →</a>
+    <a class="ul care__help" href="#conversa" data-go-chat>Aline, qual cuidado escolho? →</a>
   </div>
   <img class="care__peek" data-peek alt="" aria-hidden="true">
 </section>
@@ -154,7 +154,7 @@ def page():
   <div class="talk__text">
     <p class="kick">A conversa {beads(5)}</p>
     <h2 id="talk-h" class="t t--l" data-split><span class="ln"><span>Antes da máscara,</span></span> <span class="ln"><em>conversamos.</em></span></h2>
-    <p data-in>Experimente: responda como responderia à Aline. Ela mostra-lhe, passo a passo, como decorre o cuidado, e a sua marcação segue <mark>pronta para o WhatsApp.</mark></p>
+    <p data-in>Experimente: responda como responderia à Aline. Ela mostra, passo a passo, como é o cuidado, e o seu pedido segue <mark>pronta para o WhatsApp.</mark></p>
     <ul class="ok" data-in><li>Sem compromisso até combinarem</li><li>Valor e duração antes de reservar</li><li>Quem responde é a própria Aline</li></ul>
   </div>
 </section>
@@ -170,17 +170,17 @@ def page():
     <ul class="promise cred" data-in>
       <li><small>Formação</small><b>Estética pelo SENAC RJ</b>Rio de Janeiro, Brasil.</li>
       <li><small>Experiência</small><b>Maybelline New York e Quem Disse, Berenice?</b>Grandes marcas do universo da beleza.</li>
-      <li><small>Sempre a aprender</small><b>Formações contínuas</b>Para um atendimento cada vez mais qualificado e atualizado.</li>
+      <li><small>Sempre em formação</small><b>Formações contínuas</b>Para um atendimento cada vez mais qualificado e atualizado.</li>
     </ul>
-    <blockquote class="dots__q" data-in><p>«Estou aqui para cuidar de si, da sua pele e da sua autoestima, com dedicação, conhecimento e carinho.»</p><footer>Aline Rodrigues · <em>A sua pele, a sua luz.</em></footer></blockquote>
+    <blockquote class="dots__q" data-in><p>«Estou aqui para cuidar de cada pessoa, da sua pele e da sua autoestima, com dedicação, conhecimento e carinho.»</p><footer>Aline Rodrigues · <em>A sua pele, a sua luz.</em></footer></blockquote>
   </div>
 </section>
 
 <section class="band" aria-labelledby="band-h">
   {pattern()}
   <div class="band__in">
-    <div><p class="kick kick--light">Um momento só seu</p><h2 id="band-h" class="t t--l" data-split><span class="ln"><span>Uma pausa</span></span> <span class="ln"><em>para si.</em></span></h2></div>
-    <div><p>Diga-me o que sente. Explico-lhe as opções, o valor e a duração, e <mark>só reservo depois de combinarmos.</mark></p>
+    <div><p class="kick kick--light">Um momento só seu</p><h2 id="band-h" class="t t--l" data-split><span class="ln"><span>Uma pausa</span></span> <span class="ln"><em>só sua.</em></span></h2></div>
+    <div><p>Conte o que sente. Explico as opções, o valor e a duração, e <mark>só reservo depois de combinarmos.</mark></p>
     <a class="btn btn--light" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar o meu horário</a></div>
   </div>
   <img class="band__cut" src="assets/img/cut-facial.webp" alt="" loading="lazy">
@@ -189,7 +189,7 @@ def page():
 <section class="social" aria-labelledby="ig-h">
   <div class="ig" data-in>
     <div class="ig__head"><span class="ig__av">{mono_use()}</span><div><b>alinerodrigues.estetica</b><small>Aline Rodrigues | Estética &amp; Bem-estar</small></div></div>
-    <p class="ig__bio">A sua pele, a sua luz.<br>Rosto, corpo e sobrancelhas<br>Atendimento por marcação. Envie mensagem.</p>
+    <p class="ig__bio">A sua pele, a sua luz.<br>Rosto, corpo e sobrancelhas<br>Atendimento com hora marcada. Envie mensagem.</p>
     <div class="ig__hls">{hl}</div>
     <div class="ig__grid">{grid}</div>
   </div>
@@ -198,7 +198,7 @@ def page():
     <h2 id="ig-h" class="t t--m" data-split><span class="ln"><span>Siga o dia a dia</span></span> <span class="ln"><em>no Instagram.</em></span></h2>
     <p data-in>Novidades, cuidados e a conversa de cada semana.</p>
     <a class="ul" href="{IG}" target="_blank" rel="noopener">Seguir @alinerodrigues.estetica →</a>
-    <h3 class="social__h3" data-in>Prefere escrever já?</h3>
+    <h3 class="social__h3" data-in>Prefere escrever agora?</h3>
     <p data-in>Mande uma mensagem com a sua dúvida. Quem responde é <mark>a própria Aline.</mark></p>
     <a class="ul" href="{e(wa('Olá, Aline! Tenho uma pergunta: '))}" target="_blank" rel="noopener">Enviar mensagem no WhatsApp →</a>
   </div>
@@ -206,8 +206,8 @@ def page():
 
 <section class="info" id="perguntas" aria-labelledby="info-h">
   <div class="info__prac" data-in><p class="kick">Informações</p><h2 id="info-h" class="t t--m" data-split><span class="ln"><span>Onde, quando</span></span> <span class="ln"><em>e quanto.</em></span></h2>
-    <dl><dt>Onde</dt><dd><span class="todo">Zona: a Aline confirma</span>A morada segue com a marcação.</dd>
-    <dt>Quando</dt><dd><span class="todo">Dias e horário: a Aline confirma</span>Só por marcação.</dd>
+    <dl><dt>Onde</dt><dd><span class="todo">Zona: a Aline confirma</span>A morada segue com a confirmação.</dd>
+    <dt>Quando</dt><dd><span class="todo">Dias e horário: a Aline confirma</span>Só com hora marcada.</dd>
     <dt>Valores</dt><dd><span class="todo">Preços «desde»: a Aline confirma</span>O valor exato antes de reservar.</dd></dl></div>
   <div class="info__faq" data-in><p class="kick">Perguntas</p>{faq}</div>
 </section>
@@ -217,7 +217,7 @@ def page():
   {pattern()}
   <div class="foot__cta">
     {mono_use('foot__mono')}
-    <h2 class="t t--xl" data-split><span class="ln"><span>Que dia lhe</span></span> <span class="ln"><em>dá jeito?</em></span></h2>
+    <h2 class="t t--xl" data-split><span class="ln"><span>Escolha o</span></span> <span class="ln"><em>seu dia.</em></span></h2>
     <a class="btn btn--light" href="{e(BOOK)}" target="_blank" rel="noopener" data-wa>Marcar o meu horário</a>
   </div>
   <div class="foot__cols">

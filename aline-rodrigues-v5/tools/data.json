@@ -6,9 +6,9 @@
    "word": "rosto",
    "n": "01",
    "title": "Antes da máscara, conversamos.",
-   "note": "Como sente a pele depois de a lavar?",
+   "note": "Como sente a pele depois de lavar?",
    "hero": "cat-rosto.jpg",
-   "intro": "Como sente a pele depois de lavar o rosto? Se tem dúvidas entre uma limpeza de pele profunda e uma hidratação facial, escreva-me. Explico-lhe como funciona cada sessão.",
+   "intro": "Como sente a pele depois de lavar o rosto? Em dúvida entre uma limpeza de pele profunda e uma hidratação facial? Envie uma mensagem e explico como funciona cada sessão.",
    "quote": "Como sente a pele depois de lavar o rosto?",
    "gallery": [
     "ig-feed-1.jpg",
@@ -27,7 +27,7 @@
    "title": "Solte os ombros.",
    "note": "Do detalhe ao gesto",
    "hero": "cat-corpo.jpg",
-   "intro": "Uma pausa para si. Na massagem relaxante, combinamos a pressão do toque e ajustamos ao longo da sessão. Em cada cuidado do corpo, o ritmo é o seu.",
+   "intro": "Uma pausa só sua. Na massagem relaxante, combinamos a pressão do toque e ajustamos ao longo da sessão. Em cada cuidado do corpo, o ritmo é o seu.",
    "quote": "Combinamos a pressão do toque e ajustamos ao longo da sessão.",
    "gallery": [
     "ig-feed-2.jpg",
@@ -60,11 +60,11 @@
  },
  "PRICE": [
   "Quanto custa e quanto tempo demora?",
-  "Depende do cuidado e da sua pele. Digo-lhe o valor e a duração por mensagem, antes de marcar."
+  "Depende do cuidado e da sua pele. Informo o valor e a duração por mensagem, antes de marcar."
  ],
  "HOLD": [
   "O meu horário fica logo reservado?",
-  "Só depois de combinarmos. Confirmo consigo o dia, a hora e o cuidado antes de reservar."
+  "Só depois de combinarmos. Confirmamos juntas o dia, a hora e o cuidado antes de reservar."
  ],
  "SERVICES": [
   {
@@ -74,14 +74,14 @@
    "img": "cat-rosto.jpg",
    "lead": "Para a pele que pede um recomeço: limpar, preparar e acalmar, sem pressa.",
    "who": [
-    "Poros visíveis ou pontos negros",
-    "Pele baça ou cansada",
+    "Poros dilatados ou obstruídos",
+    "Pele opaca ou cansada",
     "Quem quer começar uma rotina com orientação"
    ],
    "steps": [
     [
      "A conversa",
-     "Vejo a pele consigo e pergunto como reage aos produtos que usa."
+     "Observamos a pele juntas e pergunto como reage aos produtos que usa."
     ],
     [
      "Limpar e preparar",
@@ -89,13 +89,13 @@
     ],
     [
      "Acalmar",
-     "Termino com uma máscara calmante e digo-lhe como cuidar da pele em casa."
+     "Termino com uma máscara calmante e explico como cuidar da pele em casa."
     ]
    ],
-   "after": "Evite maquilhagem e sol direto no próprio dia. Antes de sair, explico-lhe o resto.",
+   "after": "No próprio dia, evite produtos de maquiagem e sol direto. Antes de sair, explico o resto.",
    "faq": [
     "A pele fica vermelha depois?",
-    "Pode ficar um pouco rosada nas horas seguintes. Antes de sair, digo-lhe como cuidar dela em casa."
+    "Pode ficar um pouco rosada nas horas seguintes. Antes de sair, explico como cuidar dela em casa."
    ]
   },
   {
@@ -103,7 +103,7 @@
    "cat": "rosto",
    "name": "Hidratação facial",
    "img": "oval-rosto.jpg",
-   "lead": "Para a pele que repuxa. Devolve conforto e deixa-a descansar.",
+   "lead": "Para a pele que repuxa. Devolve o conforto e deixa a pele descansar.",
    "who": [
     "Pele que repuxa depois de lavar",
     "Pele exposta ao frio, ao sol ou ao ar condicionado",
@@ -126,7 +126,7 @@
    "after": "Mantenha o seu hidratante habitual. A pele agradece a rotina.",
    "faq": [
     "Limpeza ou hidratação: qual escolho?",
-    "Se tem dúvidas, escreva-me. Explico-lhe como funciona cada sessão e decidimos juntas."
+    "Em caso de dúvida, envie uma mensagem. Explico como funciona cada sessão e decidimos juntas."
    ]
   },
   {
@@ -151,13 +151,13 @@
     ],
     [
      "Sem pressa",
-     "Termino com calma e dou-lhe tempo para se levantar."
+     "Termino com calma, com tempo para se levantar."
     ]
    ],
    "after": "Beba água ao longo do dia. Se tiver alguma condição de saúde, fale primeiro com o seu médico.",
    "faq": [
     "Dói?",
-    "Não deve doer. Se algo a incomodar, diga-me e ajusto o gesto ou paramos."
+    "Não deve doer. Se algo incomodar, é só avisar e ajusto o gesto ou paramos."
    ]
   },
   {
@@ -174,20 +174,20 @@
    "steps": [
     [
      "Onde sente tensão",
-     "Diga-me onde sente mais tensão. Começo por aí."
+     "Conte onde sente mais tensão. Começo por aí."
     ],
     [
      "A pressão ao seu ritmo",
-     "Começo devagar, pergunto como sente a pressão e ajusto consigo."
+     "Começo devagar, pergunto como sente a pressão e ajustamos juntas."
     ],
     [
      "A pausa",
      "No fim, fica uns minutos deitada, sem pressa de se levantar."
     ]
    ],
-   "after": "Se puder, não marque nada logo a seguir. A calma também faz parte do cuidado.",
+   "after": "Se puder, não marque nada logo depois. A calma também faz parte do cuidado.",
    "faq": [
-    "E se a pressão for demasiado forte?",
+    "E se a pressão for forte demais?",
     "Basta dizer «mais leve». Posso reduzir a pressão, mudar de zona ou parar."
    ]
   },
@@ -219,7 +219,7 @@
    "after": "Hidrate a pele nos dias seguintes e evite sol direto no próprio dia.",
    "faq": [
     "Tenho a pele sensível. Posso fazer?",
-    "Diga-me antes de começar. Escolho um gesto mais suave e começamos por uma pequena zona."
+    "Avise antes de começar. Escolho um gesto mais suave e começamos por uma pequena zona."
    ]
   },
   {
@@ -227,7 +227,7 @@
    "cat": "corpo",
    "name": "Hidratação corporal",
    "img": "visita-despedida.jpg",
-   "lead": "Uma pausa para a pele e para si.",
+   "lead": "Uma pausa para a pele e para o corpo.",
    "who": [
     "Pele seca ou que repuxa",
     "Depois de uma esfoliação",
@@ -247,9 +247,9 @@
      "Deixo a pele absorver antes de terminar."
     ]
    ],
-   "after": "Pode vestir-se logo a seguir. Mantenha a hidratação em casa.",
+   "after": "Pode vestir a roupa logo depois. Mantenha a hidratação em casa.",
    "faq": [
-    "Posso vestir-me logo a seguir?",
+    "Posso vestir a roupa logo depois?",
     "Pode. Deixo a pele absorver antes de terminar."
    ]
   },
@@ -267,7 +267,7 @@
    "steps": [
     [
      "O que quer manter",
-     "Pergunto e olhamos juntas ao espelho."
+     "Pergunto e olhamos juntas no espelho."
     ],
     [
      "Marcar o desenho",
@@ -275,13 +275,13 @@
     ],
     [
      "Só o excesso",
-     "Tiro apenas o excesso e mostro-lhe o resultado ao espelho."
+     "Tiro apenas o excesso e mostro o resultado no espelho."
     ]
    ],
    "after": "Evite esfregar a zona no próprio dia. Combinamos juntas quando voltar.",
    "faq": [
     "E se eu quiser mudar o desenho?",
-    "Mostro-lhe ao espelho o que muda e decidimos juntas, passo a passo."
+    "Mostro no espelho o que muda e decidimos juntas, passo a passo."
    ]
   },
   {
@@ -312,26 +312,26 @@
    "after": "Evite molhar a zona nas primeiras horas.",
    "faq": [
     "Quanto tempo dura a cor?",
-    "Depende da pele e dos cuidados. Explico-lhe na sessão o que pode esperar."
+    "Depende da pele e dos cuidados. Na sessão, explico o que pode esperar."
    ]
   }
  ],
  "ANSWERS": [
   [
    "Escolhemos juntas.",
-   "Pode pedir uma conversa sem escolher um serviço. Diga-me o que sente ou o que gostaria de mudar e ajudo-a a comparar as opções."
+   "Pode pedir uma conversa sem escolher um serviço. Conte o que sente ou o que gostaria de mudar e comparamos as opções juntas."
   ],
   [
    "Antes de decidir.",
-   "Escolha o cuidado que lhe interessa e peça os detalhes por mensagem. Combinamos o valor e a duração antes de confirmar."
+   "Escolha o cuidado que mais interessa e peça os detalhes por mensagem. Combinamos o valor e a duração antes de confirmar."
   ],
   [
-   "Perto de si, com calma.",
-   "Digo-lhe a morada e como chegar quando combinarmos o horário. O espaço é tranquilo e o tempo é só seu."
+   "Perto, com calma.",
+   "Envio a morada e como chegar quando combinarmos o horário. O espaço é tranquilo e o tempo é só seu."
   ],
   [
    "Só depois de combinarmos.",
-   "O pedido fica pendente até eu responder. Confirmo consigo o dia, a hora e o cuidado antes de reservar."
+   "O pedido fica pendente até eu responder. Confirmamos juntas o dia, a hora e o cuidado antes de reservar."
   ]
  ]
 }
