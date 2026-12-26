@@ -5,7 +5,7 @@ description: Edição de memes verticais da Pixel Zone (@pixelzone.pt) para Reel
 
 # Edição meme — Pixel Zone
 
-Memes 9:16 de 15 a 30 s (até 80 s numa compilação) feitos com clipes da sala da Pixel Zone
+Memes 9:16 de 15 a 30 s feitos com clipes da sala da Pixel Zone
 (Caldas da Rainha). A piada é sempre: **o texto promete uma coisa, a imagem mostra outra**.
 O fecho vende a sala sem parecer anúncio.
 
@@ -19,7 +19,7 @@ Exemplos prontos em `examples/`.
 | **Expectativa × realidade** | "MEU GOL CONTADO POR MIM:" (épico) → "O GOL:" (ridículo) → reviravolta "(foi gol contra)" → fecho seco | Meu gol (15 s) |
 | **Tutorial que dá errado** | "COMO FAZER X" → PASSO 1…5 (cada um falha ou é mentira) → "N HORAS DEPOIS" → "PERFEITO." / "FOI SÓ 1 HORINHA." | Copo gamer (28 s), Só 1 horinha (24 s) |
 | **Documentário de natureza** | Rodapés tipo BBC: HABITAT NATURAL · *Caldas da Rainha* / LUCAS · *Gamerus sofanicus* / A ARMA · *carregada a 100%* / O BANDO · *em dia de torneio* → "PERIGO: A VIDA REAL" → "5 MINUTOS DEPOIS" (voltou) → "PRESERVE A ESPÉCIE" | Habitat natural (28 s) |
-| **Sequência de piadas / história curta** | Título por cima ("ELE 1 x 0 EU", "SORTEIO DE TIMES", "CONVITE EDUCADO") + frase entre aspas → reação → próxima piada; fecho com CTA ("TRAGA UM AMIGO (nem que seja no colo)", "O AZAR É POR CONTA DA CASA") | Sábado à noite (80 s), Barbearia (25 s), Sorteio de times (30 s) |
+| **Sequência de piadas / história curta** | Título por cima ("ELE 1 x 0 EU", "SORTEIO DE TIMES", "CONVITE EDUCADO") + frase entre aspas → reação → próxima piada; fecho com CTA ("TRAGA UM AMIGO (nem que seja no colo)", "O AZAR É POR CONTA DA CASA") | Sábado à noite (versão final 29 s, cortada de 80 s), Barbearia (25 s), Sorteio de times (30 s) |
 
 ## Regras de estilo (medidas nos vídeos)
 
@@ -35,6 +35,8 @@ Exemplos prontos em `examples/`.
 - **Emblemas** de clubes sobre as cabeças nos vídeos de torneio (fase de grupos, sorteio).
 - **Fecho (sempre):** frase seca de remate + `6€/hora por consola` (branco) + `pixelzone.pt` (ciano), sobre a placa PIXEL ZONE, a sala de nuvens ou a PS5.
 - **Língua:** português do Brasil coloquial nas piadas ("controle", "lanche pra 1 hora", "chame só 1 amigo", "vamo") — é a voz da página, mesmo sendo uma sala em Portugal. Preço e site iguais sempre.
+- **Duração:** a versão publicada fica entre 18 e 30 s. Uma compilação longa (80 s) é cortada para ~30 s: fica só com as 8–10 piadas mais fortes, cada uma com 2–3 s, e o fecho.
+- **CTA do fecho** (varia por vídeo): "PRESERVE A ESPÉCIE", "FOI SÓ 1 HORINHA.", "VEM PERDER AQUI", "VEM PASSAR VERGONHA (acompanhado)", "TRAGA UM AMIGO (nem que seja no colo)", "O AZAR É POR CONTA DA CASA".
 - **Ritmo:** um corte a cada 1,5–2,5 s (13–15 cortes em 25–30 s). Planos de reação 1–1,5 s. O remate fica 2,5–3 s.
 - **Som:** música leve em loop por baixo; som original dos clipes baixo (-14 dB) exceto quando há fala (aí a música baixa). **Paragem da música 0,35 s antes da reviravolta** e volta com pancada ("3 HORAS DEPOIS", "5 MINUTOS DEPOIS"). Pop leve nas legendas novas, whoosh nos cortes rápidos, batida no fecho. Mistura final -14 a -16 LUFS (as referências estão entre -13,8 e -16).
 
