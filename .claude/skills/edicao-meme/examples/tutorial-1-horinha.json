@@ -1,0 +1,16 @@
+{
+  "clips_dir": "/root/.claude/uploads/13f85262-c3a3-5d4f-acd2-cdb68531dc90",
+  "shots": [
+    {"clip": "ee68e13f-IMG_0572.mp4", "ss": 0.4, "dur": 2.2, "title": "COMO JOGAR\nSÓ 1 HORINHA"},
+    {"clip": "2cadd23f-IMG_9849.mp4", "ss": 0.6, "dur": 1.8, "kicker": "PASSO 1", "title": "ESCOLHA O CONTROLE"},
+    {"clip": "ec437640-IMG_9563.mp4", "ss": 0.2, "dur": 1.8, "kicker": "PASSO 2", "title": "LANCHE PRA 1 HORA"},
+    {"clip": "4018574a-IMG_9846.mp4", "ss": 0.6, "dur": 1.8, "kicker": "PASSO 3", "title": "SÓ 1 MISSÃO"},
+    {"clip": "1ae0e31d-IMG_9566.mp4", "ss": 0.3, "dur": 1.4, "kicker": "PASSO 4", "title": "CHAME SÓ 1 AMIGO"},
+    {"clip": "ce89abae-EA75B45B-CE6B-4DC5-B394-330C90CC1958.mp4", "ss": 2.0, "dur": 2.0, "kicker": "PASSO 4", "title": "(VIERAM TODOS)",
+     "sfx": [{"file": "whoosh.wav", "at": -0.04, "gain": 4}]},
+    {"clip": "1443ccfc-IMG_9305.mp4", "ss": 0.3, "dur": 1.8, "kicker": "PASSO 5", "title": "SAIA NA HORA CERTA"},
+    {"clip": "c1d42fa6-3A4A8371-84DE-4DBE-AD68-2402856B5D27.mov", "ss": 0.5, "dur": 2.6, "zoom": 1.28, "anchor": 0.0,
+     "layout": "bar", "title": "3 HORAS DEPOIS", "music_stop": true},
+    {"clip": "87402a11-IMG_9562.mp4", "ss": 1.2, "dur": 3.0, "title": "FOI SÓ\n1 HORINHA.", "end": true, "end_y": 1120}
+  ]
+}
