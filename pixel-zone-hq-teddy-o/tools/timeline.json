@@ -1,0 +1,3362 @@
+{
+ "total": 557.3500000000003,
+ "fps": 30,
+ "shots": [
+  {
+   "kind": "title",
+   "t0": 0.0,
+   "t1": 3.4
+  },
+  {
+   "kind": "panel",
+   "page": 0,
+   "panel": 0,
+   "box": [
+    7,
+    7,
+    1017,
+    331
+   ],
+   "t0": 3.4,
+   "t1": 7.944,
+   "lines": [
+    {
+     "id": 0,
+     "spk": "NARR",
+     "text": "PIXEL ZONE. MUITOS ANOS NO FUTURO.",
+     "t": 0.35,
+     "d": 3.744,
+     "cx": 172.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 0,
+   "panel": 1,
+   "box": [
+    7,
+    339,
+    1017,
+    712
+   ],
+   "t0": 7.944,
+   "t1": 15.36,
+   "lines": [
+    {
+     "id": 1,
+     "spk": "VELHO",
+     "text": "MAIS UMA, CAMPEÃO?",
+     "t": 0.35,
+     "d": 2.496,
+     "cx": 110.0
+    },
+    {
+     "id": 3,
+     "spk": "JOVEM",
+     "text": "VEM! AINDA TEM LUGAR PRA MAIS UM.",
+     "t": 3.126,
+     "d": 3.84,
+     "cx": 843.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 0,
+   "panel": 2,
+   "box": [
+    7,
+    722,
+    1017,
+    1100
+   ],
+   "t0": 15.36,
+   "t1": 17.16,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 0,
+   "panel": 3,
+   "box": [
+    7,
+    1107,
+    1017,
+    1530
+   ],
+   "t0": 17.16,
+   "t1": 22.256,
+   "lines": [
+    {
+     "id": 2,
+     "spk": "NARR",
+     "text": "O QUE COMEÇOU COM JOGOS VIROU UM LUGAR PARA PERTENCER.",
+     "t": 0.35,
+     "d": 4.296,
+     "cx": 199.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 1,
+   "panel": 0,
+   "box": [
+    8,
+    6,
+    1016,
+    380
+   ],
+   "t0": 22.256,
+   "t1": 24.056,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 1,
+   "panel": 1,
+   "box": [
+    8,
+    387,
+    1016,
+    680
+   ],
+   "t0": 24.056,
+   "t1": 30.416,
+   "lines": [
+    {
+     "id": 4,
+     "spk": "LAG",
+     "text": "VOCÊ TÁ TRAPACEANDO.",
+     "t": 0.35,
+     "d": 2.352,
+     "cx": 120.5
+    },
+    {
+     "id": 5,
+     "spk": "LIA",
+     "text": "ACEITA, MANINHO. VOCÊ PERDEU!",
+     "t": 2.982,
+     "d": 2.928,
+     "cx": 897.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 1,
+   "panel": 2,
+   "box": [
+    7,
+    688,
+    1017,
+    955
+   ],
+   "t0": 30.416,
+   "t1": 32.216,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 1,
+   "panel": 3,
+   "box": [
+    7,
+    962,
+    1017,
+    1206
+   ],
+   "t0": 32.216,
+   "t1": 35.176,
+   "lines": [
+    {
+     "id": 6,
+     "spk": "LAG",
+     "text": "EI, DEVAGAR!",
+     "t": 0.35,
+     "d": 2.16,
+     "cx": 106.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 1,
+   "panel": 4,
+   "box": [
+    7,
+    1213,
+    1017,
+    1528
+   ],
+   "t0": 35.176,
+   "t1": 38.88,
+   "lines": [
+    {
+     "id": 7,
+     "spk": "LIA",
+     "text": "BORA? O TORNEIO VAI COMEÇAR.",
+     "t": 0.35,
+     "d": 2.904,
+     "cx": 783.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 2,
+   "panel": 0,
+   "box": [
+    7,
+    7,
+    1016,
+    390
+   ],
+   "t0": 38.88,
+   "t1": 41.96,
+   "lines": [
+    {
+     "id": 8,
+     "spk": "LAG",
+     "text": "E SE EU ESTRAGAR TUDO?",
+     "t": 0.35,
+     "d": 2.28,
+     "cx": 119.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 2,
+   "panel": 1,
+   "box": [
+    7,
+    398,
+    544,
+    692
+   ],
+   "t0": 41.96,
+   "t1": 43.76,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 2,
+   "panel": 2,
+   "box": [
+    554,
+    398,
+    1016,
+    692
+   ],
+   "t0": 43.76,
+   "t1": 45.56,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 2,
+   "panel": 3,
+   "box": [
+    7,
+    700,
+    1016,
+    919
+   ],
+   "t0": 45.56,
+   "t1": 48.256,
+   "lines": [
+    {
+     "id": 9,
+     "spk": "LIA",
+     "text": "RESPIRA, LAG.",
+     "t": 0.35,
+     "d": 1.896,
+     "cx": 905.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 2,
+   "panel": 4,
+   "box": [
+    7,
+    927,
+    1016,
+    1198
+   ],
+   "t0": 48.256,
+   "t1": 52.68,
+   "lines": [
+    {
+     "id": 10,
+     "spk": "LIA",
+     "text": "VOCÊ SEMPRE CUIDOU DE MIM. AGORA É MINHA VEZ.",
+     "t": 0.35,
+     "d": 3.624,
+     "cx": 147.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 2,
+   "panel": 5,
+   "box": [
+    8,
+    1206,
+    1016,
+    1528
+   ],
+   "t0": 52.68,
+   "t1": 57.176,
+   "lines": [
+    {
+     "id": 11,
+     "spk": "LAG",
+     "text": "TÁ BOM, PIRRALHA. BORA.",
+     "t": 0.35,
+     "d": 3.696,
+     "cx": 882.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 3,
+   "panel": 0,
+   "box": [
+    7,
+    6,
+    1017,
+    269
+   ],
+   "t0": 57.176,
+   "t1": 59.848,
+   "lines": [
+    {
+     "id": 12,
+     "spk": "LOCUTOR",
+     "text": "PONTO DECISIVO!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 144.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 3,
+   "panel": 1,
+   "box": [
+    7,
+    277,
+    1017,
+    589
+   ],
+   "t0": 59.848,
+   "t1": 61.648,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 3,
+   "panel": 2,
+   "box": [
+    7,
+    596,
+    1017,
+    803
+   ],
+   "t0": 61.648,
+   "t1": 64.32,
+   "lines": [
+    {
+     "id": 13,
+     "spk": "LIA",
+     "text": "É AGORA!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 540.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 3,
+   "panel": 3,
+   "box": [
+    6,
+    811,
+    1017,
+    1150
+   ],
+   "t0": 64.32,
+   "t1": 66.12,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 3,
+   "panel": 4,
+   "box": [
+    6,
+    1157,
+    1017,
+    1418
+   ],
+   "t0": 66.12,
+   "t1": 71.112,
+   "lines": [
+    {
+     "id": 14,
+     "spk": "LAG",
+     "text": "BOA PARTIDA!",
+     "t": 0.35,
+     "d": 2.04,
+     "cx": 396.5
+    },
+    {
+     "id": 15,
+     "spk": "RIVAL",
+     "text": "FOI POR POUCO!",
+     "t": 2.67,
+     "d": 1.872,
+     "cx": 878.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 3,
+   "panel": 5,
+   "box": [
+    7,
+    1425,
+    1016,
+    1529
+   ],
+   "t0": 71.112,
+   "t1": 72.212,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 4,
+   "panel": 0,
+   "box": [
+    9,
+    9,
+    570,
+    311
+   ],
+   "t0": 72.212,
+   "t1": 74.012,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 4,
+   "panel": 1,
+   "box": [
+    591,
+    9,
+    1014,
+    311
+   ],
+   "t0": 74.012,
+   "t1": 77.188,
+   "lines": [
+    {
+     "id": 16,
+     "spk": "LIA",
+     "text": "LAG… O QUE FOI ISSO?",
+     "t": 0.35,
+     "d": 2.376,
+     "cx": 312.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 4,
+   "panel": 2,
+   "box": [
+    9,
+    321,
+    1014,
+    684
+   ],
+   "t0": 77.188,
+   "t1": 78.938,
+   "lines": [
+    {
+     "id": 17,
+     "spk": "SFX",
+     "text": "BOOOM!",
+     "t": 0.35,
+     "d": 0.95,
+     "cx": 503.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 4,
+   "panel": 3,
+   "box": [
+    9,
+    693,
+    1014,
+    954
+   ],
+   "t0": 78.938,
+   "t1": 81.61,
+   "lines": [
+    {
+     "id": 18,
+     "spk": "LIA",
+     "text": "SEGURA EM MIM.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 113.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 4,
+   "panel": 4,
+   "box": [
+    9,
+    963,
+    1014,
+    1176
+   ],
+   "t0": 81.61,
+   "t1": 83.41,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 4,
+   "panel": 5,
+   "box": [
+    9,
+    1185,
+    1014,
+    1527
+   ],
+   "t0": 83.41,
+   "t1": 89.146,
+   "lines": [
+    {
+     "id": 19,
+     "spk": "LAG",
+     "text": "EU TIRO ELE DAQUI!",
+     "t": 0.35,
+     "d": 2.232,
+     "cx": 135.0
+    },
+    {
+     "id": 20,
+     "spk": "LIA",
+     "text": "POR AQUI! DEPRESSA!",
+     "t": 2.862,
+     "d": 2.424,
+     "cx": 847.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 5,
+   "panel": 0,
+   "box": [
+    12,
+    12,
+    1015,
+    324
+   ],
+   "t0": 89.146,
+   "t1": 90.946,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 5,
+   "panel": 1,
+   "box": [
+    11,
+    336,
+    535,
+    759
+   ],
+   "t0": 90.946,
+   "t1": 94.938,
+   "lines": [
+    {
+     "id": 21,
+     "spk": "LAG",
+     "text": "LIA! TÁ ME OUVINDO?",
+     "t": 0.35,
+     "d": 3.192,
+     "cx": 422.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 5,
+   "panel": 2,
+   "box": [
+    546,
+    336,
+    1015,
+    759
+   ],
+   "t0": 94.938,
+   "t1": 98.81,
+   "lines": [
+    {
+     "id": 22,
+     "spk": "LIA",
+     "text": "LEVA O GAROTO! EU GUIO O PESSOAL.",
+     "t": 0.35,
+     "d": 3.072,
+     "cx": 348.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 5,
+   "panel": 3,
+   "box": [
+    11,
+    770,
+    1015,
+    1014
+   ],
+   "t0": 98.81,
+   "t1": 101.482,
+   "lines": [
+    {
+     "id": 23,
+     "spk": "LAG",
+     "text": "VEM COMIGO.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 134.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 5,
+   "panel": 4,
+   "box": [
+    11,
+    1026,
+    1015,
+    1526
+   ],
+   "t0": 101.482,
+   "t1": 103.282,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 0,
+   "box": [
+    11,
+    9,
+    1013,
+    274
+   ],
+   "t0": 103.282,
+   "t1": 106.05,
+   "lines": [
+    {
+     "id": 24,
+     "spk": "LIA",
+     "text": "LAG, CUIDADO!",
+     "t": 0.35,
+     "d": 1.968,
+     "cx": 92.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 1,
+   "box": [
+    11,
+    282,
+    235,
+    621
+   ],
+   "t0": 106.05,
+   "t1": 107.85,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 2,
+   "box": [
+    246,
+    282,
+    1013,
+    621
+   ],
+   "t0": 107.85,
+   "t1": 109.65,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 3,
+   "box": [
+    11,
+    630,
+    497,
+    844
+   ],
+   "t0": 109.65,
+   "t1": 111.45,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 4,
+   "box": [
+    508,
+    630,
+    1014,
+    844
+   ],
+   "t0": 111.45,
+   "t1": 113.25,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 5,
+   "box": [
+    11,
+    853,
+    1014,
+    1113
+   ],
+   "t0": 113.25,
+   "t1": 115.05,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 6,
+   "panel": 6,
+   "box": [
+    11,
+    1124,
+    1014,
+    1526
+   ],
+   "t0": 115.05,
+   "t1": 118.25,
+   "lines": [
+    {
+     "id": 25,
+     "spk": "LAG",
+     "text": "VOCÊ NÃO VAI PASSAR!",
+     "t": 0.35,
+     "d": 2.4,
+     "cx": 136.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 7,
+   "panel": 0,
+   "box": [
+    14,
+    13,
+    1014,
+    333
+   ],
+   "t0": 118.25,
+   "t1": 120.922,
+   "lines": [
+    {
+     "id": 26,
+     "spk": "LAG",
+     "text": "AQUI ACABA.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 115.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 7,
+   "panel": 1,
+   "box": [
+    12,
+    344,
+    311,
+    806
+   ],
+   "t0": 120.922,
+   "t1": 122.722,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 7,
+   "panel": 2,
+   "box": [
+    326,
+    344,
+    1015,
+    806
+   ],
+   "t0": 122.722,
+   "t1": 124.472,
+   "lines": [
+    {
+     "id": 27,
+     "spk": "SFX",
+     "text": "KRAAASH!",
+     "t": 0.35,
+     "d": 0.95,
+     "cx": 413.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 7,
+   "panel": 3,
+   "box": [
+    12,
+    818,
+    1015,
+    1004
+   ],
+   "t0": 124.472,
+   "t1": 126.272,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 7,
+   "panel": 4,
+   "box": [
+    12,
+    1018,
+    1015,
+    1527
+   ],
+   "t0": 126.272,
+   "t1": 128.944,
+   "lines": [
+    {
+     "id": 28,
+     "spk": "LAG",
+     "text": "LIA…?",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 118.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 8,
+   "panel": 0,
+   "box": [
+    12,
+    12,
+    1012,
+    291
+   ],
+   "t0": 128.944,
+   "t1": 133.56,
+   "lines": [
+    {
+     "id": 29,
+     "spk": "TEDDY",
+     "text": "ORA, ORA… OLHA O GRANDE HERÓI.",
+     "t": 0.35,
+     "d": 3.816,
+     "cx": 856.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 8,
+   "panel": 1,
+   "box": [
+    12,
+    303,
+    515,
+    570
+   ],
+   "t0": 133.56,
+   "t1": 136.4,
+   "lines": [
+    {
+     "id": 30,
+     "spk": "TEDDY",
+     "text": "PENA QUE CHEGOU TARDE.",
+     "t": 0.35,
+     "d": 2.04,
+     "cx": 109.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 8,
+   "panel": 2,
+   "box": [
+    527,
+    303,
+    1012,
+    570
+   ],
+   "t0": 136.4,
+   "t1": 139.072,
+   "lines": [
+    {
+     "id": 32,
+     "spk": "LAG",
+     "text": "QUEM É VOCÊ?",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 113.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 8,
+   "panel": 3,
+   "box": [
+    12,
+    581,
+    1012,
+    875
+   ],
+   "t0": 139.072,
+   "t1": 140.872,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 8,
+   "panel": 4,
+   "box": [
+    12,
+    884,
+    1012,
+    1135
+   ],
+   "t0": 140.872,
+   "t1": 142.672,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 8,
+   "panel": 5,
+   "box": [
+    12,
+    1146,
+    1012,
+    1524
+   ],
+   "t0": 142.672,
+   "t1": 145.56,
+   "lines": [
+    {
+     "id": 31,
+     "spk": "TEDDY",
+     "text": "SOU O SEU GAME OVER.",
+     "t": 0.35,
+     "d": 2.088,
+     "cx": 117.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 9,
+   "panel": 0,
+   "box": [
+    8,
+    8,
+    1016,
+    318
+   ],
+   "t0": 145.56,
+   "t1": 149.024,
+   "lines": [
+    {
+     "id": 33,
+     "spk": "TEDDY",
+     "text": "NÃO DÁ PRA SALVAR TODO MUNDO.",
+     "t": 0.35,
+     "d": 2.664,
+     "cx": 432.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 9,
+   "panel": 1,
+   "box": [
+    8,
+    330,
+    326,
+    666
+   ],
+   "t0": 149.024,
+   "t1": 151.744,
+   "lines": [
+    {
+     "id": 34,
+     "spk": "LAG",
+     "text": "EU VOU TENTAR.",
+     "t": 0.35,
+     "d": 1.92,
+     "cx": 88.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 9,
+   "panel": 2,
+   "box": [
+    336,
+    330,
+    1015,
+    666
+   ],
+   "t0": 151.744,
+   "t1": 153.544,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 9,
+   "panel": 3,
+   "box": [
+    8,
+    674,
+    1016,
+    1128
+   ],
+   "t0": 153.544,
+   "t1": 155.344,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 9,
+   "panel": 4,
+   "box": [
+    8,
+    1137,
+    1016,
+    1528
+   ],
+   "t0": 155.344,
+   "t1": 158.016,
+   "lines": [
+    {
+     "id": 35,
+     "spk": "LIA",
+     "text": "LAGZILLAAAA!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 869.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 10,
+   "panel": 0,
+   "box": [
+    6,
+    5,
+    517,
+    505
+   ],
+   "t0": 158.016,
+   "t1": 159.816,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 10,
+   "panel": 1,
+   "box": [
+    527,
+    5,
+    1017,
+    505
+   ],
+   "t0": 159.816,
+   "t1": 161.616,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 10,
+   "panel": 2,
+   "box": [
+    7,
+    513,
+    330,
+    1049
+   ],
+   "t0": 161.616,
+   "t1": 164.288,
+   "lines": [
+    {
+     "id": 36,
+     "spk": "FUND",
+     "text": "MAS QUE DIABOS É ISSO?!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 146.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 10,
+   "panel": 3,
+   "box": [
+    341,
+    513,
+    1017,
+    1049
+   ],
+   "t0": 164.288,
+   "t1": 166.088,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 10,
+   "panel": 4,
+   "box": [
+    7,
+    1057,
+    459,
+    1530
+   ],
+   "t0": 166.088,
+   "t1": 167.888,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 10,
+   "panel": 5,
+   "box": [
+    470,
+    1057,
+    1017,
+    1530
+   ],
+   "t0": 167.888,
+   "t1": 170.632,
+   "lines": [
+    {
+     "id": 37,
+     "spk": "FUND",
+     "text": "EI! VOCÊ TÁ BEM?",
+     "t": 0.35,
+     "d": 1.944,
+     "cx": 423.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 11,
+   "panel": 0,
+   "box": [
+    8,
+    6,
+    1016,
+    531
+   ],
+   "t0": 170.632,
+   "t1": 174.336,
+   "lines": [
+    {
+     "id": 38,
+     "spk": "LAG",
+     "text": "ONDE… EU TÔ?",
+     "t": 0.35,
+     "d": 2.904,
+     "cx": 498.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 11,
+   "panel": 1,
+   "box": [
+    8,
+    540,
+    1016,
+    851
+   ],
+   "t0": 174.336,
+   "t1": 177.584,
+   "lines": [
+    {
+     "id": 39,
+     "spk": "FUND",
+     "text": "PIXEL ZONE. CALDAS DA RAINHA.",
+     "t": 0.35,
+     "d": 2.448,
+     "cx": 540.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 11,
+   "panel": 2,
+   "box": [
+    7,
+    860,
+    297,
+    1172
+   ],
+   "t0": 177.584,
+   "t1": 180.76,
+   "lines": [
+    {
+     "id": 41,
+     "spk": "LAG",
+     "text": "2026?!",
+     "t": 0.35,
+     "d": 2.376,
+     "cx": 82.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 11,
+   "panel": 3,
+   "box": [
+    308,
+    860,
+    1016,
+    1172
+   ],
+   "t0": 180.76,
+   "t1": 184.968,
+   "lines": [
+    {
+     "id": 40,
+     "spk": "FUND",
+     "text": "TÁ DIFÍCIL, CARA. QUASE NINGUÉM VEM.",
+     "t": 0.35,
+     "d": 3.408,
+     "cx": 367.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 11,
+   "panel": 4,
+   "box": [
+    8,
+    1181,
+    1016,
+    1528
+   ],
+   "t0": 184.968,
+   "t1": 189.344,
+   "lines": [
+    {
+     "id": 42,
+     "spk": "LAG_T",
+     "text": "LIA… ONDE VOCÊ TÁ?",
+     "t": 0.35,
+     "d": 3.576,
+     "cx": 844.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 12,
+   "panel": 0,
+   "box": [
+    6,
+    6,
+    1017,
+    373
+   ],
+   "t0": 189.344,
+   "t1": 192.088,
+   "lines": [
+    {
+     "id": 43,
+     "spk": "FUND",
+     "text": "OLHA O QUE EU IMAGINO PRA CÁ.",
+     "t": 0.35,
+     "d": 1.944,
+     "cx": 818.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 12,
+   "panel": 1,
+   "box": [
+    6,
+    382,
+    1018,
+    654
+   ],
+   "t0": 192.088,
+   "t1": 195.528,
+   "lines": [
+    {
+     "id": 44,
+     "spk": "FUND",
+     "text": "UM DIA, VAI SER MUITO MAIOR.",
+     "t": 0.35,
+     "d": 2.64,
+     "cx": 620.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 12,
+   "panel": 2,
+   "box": [
+    6,
+    661,
+    1018,
+    908
+   ],
+   "t0": 195.528,
+   "t1": 197.328,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 12,
+   "panel": 3,
+   "box": [
+    5,
+    913,
+    1018,
+    1112
+   ],
+   "t0": 197.328,
+   "t1": 202.328,
+   "lines": [
+    {
+     "id": 45,
+     "spk": "LAG_T",
+     "text": "ESPERA… EU CONHEÇO ESSAS ROUPAS.",
+     "t": 0.35,
+     "d": 4.2,
+     "cx": 872.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 12,
+   "panel": 4,
+   "box": [
+    5,
+    1118,
+    1018,
+    1362
+   ],
+   "t0": 202.328,
+   "t1": 206.128,
+   "lines": [
+    {
+     "id": 46,
+     "spk": "FUND",
+     "text": "QUERO UM LUGAR ONDE AS PESSOAS SE ENCONTREM.",
+     "t": 0.35,
+     "d": 3.0,
+     "cx": 890.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 12,
+   "panel": 5,
+   "box": [
+    6,
+    1368,
+    1018,
+    1530
+   ],
+   "t0": 206.128,
+   "t1": 211.584,
+   "lines": [
+    {
+     "id": 47,
+     "spk": "LAG_T",
+     "text": "ELE AINDA NEM SABE… MAS JÁ COMEÇOU.",
+     "t": 0.35,
+     "d": 4.656,
+     "cx": 838.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 13,
+   "panel": 0,
+   "box": [
+    8,
+    6,
+    1016,
+    453
+   ],
+   "t0": 211.584,
+   "t1": 216.392,
+   "lines": [
+    {
+     "id": 48,
+     "spk": "LAG_T",
+     "text": "EU DEVIA ESTAR LÁ. COM A LIA.",
+     "t": 0.35,
+     "d": 4.008,
+     "cx": 149.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 13,
+   "panel": 1,
+   "box": [
+    7,
+    463,
+    1016,
+    813
+   ],
+   "t0": 216.392,
+   "t1": 219.184,
+   "lines": [
+    {
+     "id": 49,
+     "spk": "LIA_ECO",
+     "text": "TÔ AQUI, LAG.",
+     "t": 0.35,
+     "d": 1.992,
+     "cx": 480.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 13,
+   "panel": 2,
+   "box": [
+    7,
+    823,
+    1016,
+    1164
+   ],
+   "t0": 219.184,
+   "t1": 221.856,
+   "lines": [
+    {
+     "id": 50,
+     "spk": "FUND",
+     "text": "AMANHÃ EU TENTO DE NOVO.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 648.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 13,
+   "panel": 3,
+   "box": [
+    7,
+    1173,
+    1016,
+    1529
+   ],
+   "t0": 221.856,
+   "t1": 226.256,
+   "lines": [
+    {
+     "id": 51,
+     "spk": "LAG",
+     "text": "ENTÃO… DEIXA EU TE AJUDAR.",
+     "t": 0.35,
+     "d": 3.6,
+     "cx": 585.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 0,
+   "box": [
+    6,
+    7,
+    255,
+    384
+   ],
+   "t0": 226.256,
+   "t1": 228.056,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 1,
+   "box": [
+    262,
+    7,
+    447,
+    384
+   ],
+   "t0": 228.056,
+   "t1": 229.856,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 2,
+   "box": [
+    460,
+    7,
+    1017,
+    384
+   ],
+   "t0": 229.856,
+   "t1": 232.888,
+   "lines": [
+    {
+     "id": 52,
+     "spk": "FUND",
+     "text": "ENTRA! FICA À VONTADE.",
+     "t": 0.35,
+     "d": 2.232,
+     "cx": 427.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 3,
+   "box": [
+    6,
+    393,
+    426,
+    746
+   ],
+   "t0": 232.888,
+   "t1": 235.56,
+   "lines": [
+    {
+     "id": 54,
+     "spk": "MENINA",
+     "text": "POSSO JOGAR?",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 334.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 4,
+   "box": [
+    437,
+    393,
+    984,
+    746
+   ],
+   "t0": 235.56,
+   "t1": 238.232,
+   "lines": [
+    {
+     "id": 53,
+     "spk": "FUND",
+     "text": "CLARO! CHEGA MAIS.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 477.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 5,
+   "box": [
+    6,
+    754,
+    1017,
+    1076
+   ],
+   "t0": 238.232,
+   "t1": 242.632,
+   "lines": [
+    {
+     "id": 55,
+     "spk": "LAG",
+     "text": "BORA! TÁ FALTANDO UM PLAYER.",
+     "t": 0.35,
+     "d": 3.6,
+     "cx": 684.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 6,
+   "box": [
+    6,
+    1085,
+    985,
+    1238
+   ],
+   "t0": 242.632,
+   "t1": 244.432,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 7,
+   "box": [
+    6,
+    1248,
+    92,
+    1528
+   ],
+   "t0": 244.432,
+   "t1": 246.232,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 14,
+   "panel": 8,
+   "box": [
+    99,
+    1248,
+    1017,
+    1528
+   ],
+   "t0": 246.232,
+   "t1": 248.032,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 15,
+   "panel": 0,
+   "box": [
+    6,
+    6,
+    461,
+    464
+   ],
+   "t0": 248.032,
+   "t1": 249.832,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 15,
+   "panel": 1,
+   "box": [
+    471,
+    6,
+    1017,
+    464
+   ],
+   "t0": 249.832,
+   "t1": 252.504,
+   "lines": [
+    {
+     "id": 56,
+     "spk": "MENINA",
+     "text": "OUTRA VEZ?!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 326.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 15,
+   "panel": 2,
+   "box": [
+    6,
+    473,
+    1017,
+    785
+   ],
+   "t0": 252.504,
+   "t1": 255.176,
+   "lines": [
+    {
+     "id": 57,
+     "spk": "MENINO",
+     "text": "REVANCHE!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 113.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 15,
+   "panel": 3,
+   "box": [
+    5,
+    794,
+    491,
+    1117
+   ],
+   "t0": 255.176,
+   "t1": 257.632,
+   "lines": [
+    {
+     "id": 58,
+     "spk": "MENINA",
+     "text": "OLÁ! VOLTEI!",
+     "t": 0.35,
+     "d": 1.656,
+     "cx": 335.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 15,
+   "panel": 4,
+   "box": [
+    501,
+    794,
+    1017,
+    1117
+   ],
+   "t0": 257.632,
+   "t1": 260.304,
+   "lines": [
+    {
+     "id": 59,
+     "spk": "MENINO",
+     "text": "JUNTA-TE A NÓS!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 117.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 15,
+   "panel": 5,
+   "box": [
+    5,
+    1125,
+    1017,
+    1529
+   ],
+   "t0": 260.304,
+   "t1": 265.488,
+   "lines": [
+    {
+     "id": 60,
+     "spk": "MENINO",
+     "text": "SÁBADO, OUTRA VEZ?",
+     "t": 0.35,
+     "d": 2.04,
+     "cx": 340.0
+    },
+    {
+     "id": 61,
+     "spk": "FUND",
+     "text": "CLARO! MANDO NO GRUPO.",
+     "t": 2.67,
+     "d": 2.064,
+     "cx": 889.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 16,
+   "panel": 0,
+   "box": [
+    10,
+    13,
+    600,
+    520
+   ],
+   "t0": 265.488,
+   "t1": 267.288,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 16,
+   "panel": 1,
+   "box": [
+    616,
+    13,
+    1011,
+    520
+   ],
+   "t0": 267.288,
+   "t1": 269.088,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 16,
+   "panel": 2,
+   "box": [
+    39,
+    531,
+    543,
+    954
+   ],
+   "t0": 269.088,
+   "t1": 271.76,
+   "lines": [
+    {
+     "id": 62,
+     "spk": "FUND",
+     "text": "EU NÃO COLOQUEI ISSO.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 406.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 16,
+   "panel": 3,
+   "box": [
+    559,
+    531,
+    1012,
+    954
+   ],
+   "t0": 271.76,
+   "t1": 275.512,
+   "lines": [
+    {
+     "id": 63,
+     "spk": "TEDDY",
+     "text": "MAIS UM LUGAR VENDENDO MENTIRAS.",
+     "t": 0.35,
+     "d": 2.952,
+     "cx": 143.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 16,
+   "panel": 4,
+   "box": [
+    8,
+    964,
+    462,
+    1525
+   ],
+   "t0": 275.512,
+   "t1": 278.28,
+   "lines": [
+    {
+     "id": 65,
+     "spk": "LAG",
+     "text": "ESSES OLHOS…",
+     "t": 0.35,
+     "d": 1.968,
+     "cx": 124.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 16,
+   "panel": 5,
+   "box": [
+    480,
+    964,
+    1013,
+    1525
+   ],
+   "t0": 278.28,
+   "t1": 281.264,
+   "lines": [
+    {
+     "id": 64,
+     "spk": "TEDDY",
+     "text": "NÃO GOSTOU DO MEU JOGO?",
+     "t": 0.35,
+     "d": 2.184,
+     "cx": 133.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 0,
+   "box": [
+    6,
+    5,
+    1018,
+    356
+   ],
+   "t0": 281.264,
+   "t1": 285.376,
+   "lines": [
+    {
+     "id": 66,
+     "spk": "TEDDY",
+     "text": "O QUE FOI? PERDEU ALGUMA COISA?",
+     "t": 0.35,
+     "d": 3.312,
+     "cx": 894.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 1,
+   "box": [
+    5,
+    363,
+    497,
+    675
+   ],
+   "t0": 285.376,
+   "t1": 289.92,
+   "lines": [
+    {
+     "id": 67,
+     "spk": "LAG_T",
+     "text": "É ELE. AQUELES OLHOS.",
+     "t": 0.35,
+     "d": 3.744,
+     "cx": 117.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 2,
+   "box": [
+    507,
+    363,
+    1018,
+    675
+   ],
+   "t0": 289.92,
+   "t1": 291.72,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 3,
+   "box": [
+    6,
+    683,
+    1017,
+    986
+   ],
+   "t0": 291.72,
+   "t1": 300.144,
+   "lines": [
+    {
+     "id": 68,
+     "spk": "LAG",
+     "text": "VOCÊ DESTRUIU A MINHA CIDADE! CADÊ A LIA?!",
+     "t": 0.35,
+     "d": 4.728,
+     "cx": 132.0
+    },
+    {
+     "id": 69,
+     "spk": "TEDDY",
+     "text": "QUÊ?! QUE CIDADE?",
+     "t": 5.358,
+     "d": 2.616,
+     "cx": 932.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 4,
+   "box": [
+    5,
+    993,
+    297,
+    1237
+   ],
+   "t0": 300.144,
+   "t1": 303.008,
+   "lines": [
+    {
+     "id": 71,
+     "spk": "TEDDY",
+     "text": "QUEM É ESSA LIA?!",
+     "t": 0.35,
+     "d": 2.064,
+     "cx": 344.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 5,
+   "box": [
+    360,
+    993,
+    1018,
+    1237
+   ],
+   "t0": 303.008,
+   "t1": 305.68,
+   "lines": [
+    {
+     "id": 70,
+     "spk": "FUND",
+     "text": "LAG! PARA!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 479.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 17,
+   "panel": 6,
+   "box": [
+    16,
+    1246,
+    1018,
+    1531
+   ],
+   "t0": 305.68,
+   "t1": 313.336,
+   "lines": [
+    {
+     "id": 72,
+     "spk": "TEDDY",
+     "text": "EU SÓ QUERO FERRAR ESSE GAMING LOUNGE!",
+     "t": 0.35,
+     "d": 2.952,
+     "cx": 457.0
+    },
+    {
+     "id": 73,
+     "spk": "LAG_T",
+     "text": "ELE… NÃO FAZ IDEIA.",
+     "t": 3.582,
+     "d": 3.624,
+     "cx": 616.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 18,
+   "panel": 0,
+   "box": [
+    5,
+    5,
+    1018,
+    376
+   ],
+   "t0": 313.336,
+   "t1": 316.416,
+   "lines": [
+    {
+     "id": 74,
+     "spk": "FUND",
+     "text": "QUE HISTÓRIA É ESSA, LAG?",
+     "t": 0.35,
+     "d": 2.28,
+     "cx": 378.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 18,
+   "panel": 1,
+   "box": [
+    5,
+    385,
+    460,
+    760
+   ],
+   "t0": 316.416,
+   "t1": 322.832,
+   "lines": [
+    {
+     "id": 75,
+     "spk": "LAG_T",
+     "text": "2026. ENTÃO… ELE AINDA NÃO FEZ AQUILO.",
+     "t": 0.35,
+     "d": 5.616,
+     "cx": 352.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 18,
+   "panel": 2,
+   "box": [
+    485,
+    385,
+    1018,
+    760
+   ],
+   "t0": 322.832,
+   "t1": 328.6,
+   "lines": [
+    {
+     "id": 76,
+     "spk": "LAG_T",
+     "text": "É O MESMO TEDDY. MAS NÃO É O MESMO MOMENTO.",
+     "t": 0.35,
+     "d": 4.968,
+     "cx": 157.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 18,
+   "panel": 3,
+   "box": [
+    5,
+    768,
+    398,
+    1161
+   ],
+   "t0": 328.6,
+   "t1": 332.04,
+   "lines": [
+    {
+     "id": 77,
+     "spk": "LAG_T",
+     "text": "E SE EU CONSEGUIR MUDÁ-LO?",
+     "t": 0.35,
+     "d": 2.64,
+     "cx": 316.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 18,
+   "panel": 4,
+   "box": [
+    408,
+    768,
+    1018,
+    1161
+   ],
+   "t0": 332.04,
+   "t1": 340.512,
+   "lines": [
+    {
+     "id": 78,
+     "spk": "LAG_T",
+     "text": "SE ELE FOI CAPAZ DE DESTRUIR UMA CIDADE…",
+     "t": 0.35,
+     "d": 3.576,
+     "cx": 152.0
+    },
+    {
+     "id": 79,
+     "spk": "LAG_T",
+     "text": "…DO NOSSO LADO, ELE PODERIA PROTEGÊ-LA.",
+     "t": 4.206,
+     "d": 3.816,
+     "cx": 463.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 18,
+   "panel": 5,
+   "box": [
+    5,
+    1169,
+    1018,
+    1528
+   ],
+   "t0": 340.512,
+   "t1": 350.52,
+   "lines": [
+    {
+     "id": 80,
+     "spk": "LAG_T",
+     "text": "MAS NÃO POSSO CONFIAR NELE. NÃO ESQUECI A LIA.",
+     "t": 0.35,
+     "d": 5.208,
+     "cx": 723.0
+    },
+    {
+     "id": 81,
+     "spk": "LAG_T",
+     "text": "PRECISO ENTENDER POR QUE ELE SE TORNOU ASSIM.",
+     "t": 5.838,
+     "d": 3.72,
+     "cx": 722.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 0,
+   "box": [
+    5,
+    5,
+    1019,
+    453
+   ],
+   "t0": 350.52,
+   "t1": 356.168,
+   "lines": [
+    {
+     "id": 82,
+     "spk": "LAG_T",
+     "text": "ELE VOLTOU. E EU NÃO POSSO BAIXAR A GUARDA.",
+     "t": 0.35,
+     "d": 4.848,
+     "cx": 615.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 1,
+   "box": [
+    5,
+    463,
+    492,
+    858
+   ],
+   "t0": 356.168,
+   "t1": 359.2,
+   "lines": [
+    {
+     "id": 83,
+     "spk": "LAG",
+     "text": "QUE TAL UMA PARTIDA?",
+     "t": 0.35,
+     "d": 2.232,
+     "cx": 371.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 2,
+   "box": [
+    503,
+    463,
+    1011,
+    858
+   ],
+   "t0": 359.2,
+   "t1": 362.064,
+   "lines": [
+    {
+     "id": 86,
+     "spk": "TEDDY",
+     "text": "NÃO QUERO ESSA MERDA.",
+     "t": 0.35,
+     "d": 2.064,
+     "cx": 132.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 3,
+   "box": [
+    5,
+    867,
+    407,
+    1137
+   ],
+   "t0": 362.064,
+   "t1": 368.184,
+   "lines": [
+    {
+     "id": 84,
+     "spk": "LAG",
+     "text": "POR QUE VOCÊ ODEIA TANTO OS JOGOS?",
+     "t": 0.35,
+     "d": 3.096,
+     "cx": 364.5
+    },
+    {
+     "id": 87,
+     "spk": "TEDDY",
+     "text": "NÃO É DA SUA CONTA.",
+     "t": 3.726,
+     "d": 1.944,
+     "cx": 896.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 4,
+   "box": [
+    483,
+    867,
+    771,
+    1137
+   ],
+   "t0": 368.184,
+   "t1": 369.984,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 5,
+   "box": [
+    4,
+    1146,
+    698,
+    1531
+   ],
+   "t0": 369.984,
+   "t1": 375.776,
+   "lines": [
+    {
+     "id": 85,
+     "spk": "LAG_T",
+     "text": "ELE NÃO VAI ME CONTAR. PRECISO ENTENDER POR QUÊ.",
+     "t": 0.35,
+     "d": 4.992,
+     "cx": 444.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 19,
+   "panel": 6,
+   "box": [
+    736,
+    1146,
+    1019,
+    1531
+   ],
+   "t0": 375.776,
+   "t1": 377.576,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 0,
+   "box": [
+    6,
+    5,
+    1018,
+    332
+   ],
+   "t0": 377.576,
+   "t1": 381.592,
+   "lines": [
+    {
+     "id": 88,
+     "spk": "TEDDY_T",
+     "text": "ACHAM MESMO QUE ESSE LUGAR VAI DURAR?",
+     "t": 0.35,
+     "d": 3.216,
+     "cx": 389.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 1,
+   "box": [
+    6,
+    339,
+    478,
+    679
+   ],
+   "t0": 381.592,
+   "t1": 383.342,
+   "lines": [
+    {
+     "id": 89,
+     "spk": "SFX",
+     "text": "RRRRAASG!",
+     "t": 0.35,
+     "d": 0.95,
+     "cx": 129.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 2,
+   "box": [
+    489,
+    339,
+    1019,
+    679
+   ],
+   "t0": 383.342,
+   "t1": 385.142,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 3,
+   "box": [
+    5,
+    687,
+    511,
+    1015
+   ],
+   "t0": 385.142,
+   "t1": 391.574,
+   "lines": [
+    {
+     "id": 90,
+     "spk": "FUND",
+     "text": "NÃO… DE NOVO?!",
+     "t": 0.35,
+     "d": 1.752,
+     "cx": 112.0
+    },
+    {
+     "id": 91,
+     "spk": "LAG",
+     "text": "TEDDY! O QUE VOCÊ FEZ?!",
+     "t": 2.382,
+     "d": 3.6,
+     "cx": 832.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 4,
+   "box": [
+    521,
+    687,
+    751,
+    1015
+   ],
+   "t0": 391.574,
+   "t1": 393.374,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 5,
+   "box": [
+    880,
+    687,
+    1018,
+    1015
+   ],
+   "t0": 393.374,
+   "t1": 395.174,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 6,
+   "box": [
+    5,
+    1023,
+    1019,
+    1303
+   ],
+   "t0": 395.174,
+   "t1": 401.246,
+   "lines": [
+    {
+     "id": 92,
+     "spk": "TEDDY",
+     "text": "É SÓ O COMEÇO.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 893.0
+    },
+    {
+     "id": 93,
+     "spk": "LAG",
+     "text": "NÃO VOU DEIXAR VOCÊ DESTRUIR ISSO.",
+     "t": 2.502,
+     "d": 3.12,
+     "cx": 129.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 20,
+   "panel": 7,
+   "box": [
+    50,
+    1312,
+    1018,
+    1531
+   ],
+   "t0": 401.246,
+   "t1": 407.974,
+   "lines": [
+    {
+     "id": 94,
+     "spk": "LAG_T",
+     "text": "EU QUERIA PARTIR PRA CIMA DELE. MAS ISSO NÃO MUDARIA NADA.",
+     "t": 0.35,
+     "d": 5.928,
+     "cx": 567.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 0,
+   "box": [
+    9,
+    8,
+    1016,
+    324
+   ],
+   "t0": 407.974,
+   "t1": 411.054,
+   "lines": [
+    {
+     "id": 95,
+     "spk": "KID",
+     "text": "VOCÊ É O MEU MELHOR AMIGO!",
+     "t": 0.35,
+     "d": 2.28,
+     "cx": 870.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 1,
+   "box": [
+    8,
+    337,
+    535,
+    693
+   ],
+   "t0": 411.054,
+   "t1": 414.662,
+   "lines": [
+    {
+     "id": 96,
+     "spk": "TEDDY_T",
+     "text": "A GENTE VIVIA MIL AVENTURAS.",
+     "t": 0.35,
+     "d": 2.808,
+     "cx": 122.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 2,
+   "box": [
+    548,
+    337,
+    1016,
+    693
+   ],
+   "t0": 414.662,
+   "t1": 416.462,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 3,
+   "box": [
+    8,
+    704,
+    1016,
+    937
+   ],
+   "t0": 416.462,
+   "t1": 420.742,
+   "lines": [
+    {
+     "id": 97,
+     "spk": "TEDDY_T",
+     "text": "UM DIA, ELE GANHOU UM VIDEOGAME.",
+     "t": 0.35,
+     "d": 3.48,
+     "cx": 870.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 4,
+   "box": [
+    7,
+    946,
+    465,
+    1194
+   ],
+   "t0": 420.742,
+   "t1": 424.11,
+   "lines": [
+    {
+     "id": 98,
+     "spk": "KID",
+     "text": "VAMOS JOGAR JUNTOS, TEDDY!",
+     "t": 0.35,
+     "d": 2.568,
+     "cx": 362.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 5,
+   "box": [
+    477,
+    946,
+    1017,
+    1194
+   ],
+   "t0": 424.11,
+   "t1": 427.43,
+   "lines": [
+    {
+     "id": 99,
+     "spk": "KID",
+     "text": "HOJE VOU JOGAR SOZINHO, TÁ?",
+     "t": 0.35,
+     "d": 2.52,
+     "cx": 144.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 21,
+   "panel": 6,
+   "box": [
+    7,
+    1203,
+    1017,
+    1527
+   ],
+   "t0": 427.43,
+   "t1": 436.55,
+   "lines": [
+    {
+     "id": 100,
+     "spk": "TEDDY_T",
+     "text": "ERA SÓ MAIS UM JOGO, EU PENSEI.",
+     "t": 0.35,
+     "d": 3.264,
+     "cx": 425.5
+    },
+    {
+     "id": 101,
+     "spk": "TEDDY_T",
+     "text": "MAS, A CADA DIA, ELE PRECISAVA MENOS DE MIM.",
+     "t": 3.894,
+     "d": 4.776,
+     "cx": 733.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 22,
+   "panel": 0,
+   "box": [
+    7,
+    7,
+    1016,
+    310
+   ],
+   "t0": 436.55,
+   "t1": 442.15,
+   "lines": [
+    {
+     "id": 102,
+     "spk": "TEDDY_T",
+     "text": "MESMO SEM JOGAR, EU AINDA TINHA UM LUGAR AO LADO DELE.",
+     "t": 0.35,
+     "d": 4.8,
+     "cx": 775.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 22,
+   "panel": 1,
+   "box": [
+    7,
+    320,
+    504,
+    661
+   ],
+   "t0": 442.15,
+   "t1": 445.614,
+   "lines": [
+    {
+     "id": 104,
+     "spk": "KID",
+     "text": "CHEGASTE! VAMOS JOGAR?",
+     "t": 0.35,
+     "d": 2.664,
+     "cx": 106.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 22,
+   "panel": 2,
+   "box": [
+    516,
+    320,
+    1017,
+    661
+   ],
+   "t0": 445.614,
+   "t1": 449.03,
+   "lines": [
+    {
+     "id": 103,
+     "spk": "KID",
+     "text": "TOMA! ESSE É O TEU COMANDO.",
+     "t": 0.35,
+     "d": 2.616,
+     "cx": 266.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 22,
+   "panel": 3,
+   "box": [
+    6,
+    672,
+    1017,
+    931
+   ],
+   "t0": 449.03,
+   "t1": 452.182,
+   "lines": [
+    {
+     "id": 105,
+     "spk": "TEDDY_T",
+     "text": "AQUELE COMANDO ERA MEU.",
+     "t": 0.35,
+     "d": 2.352,
+     "cx": 131.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 22,
+   "panel": 4,
+   "box": [
+    7,
+    940,
+    1017,
+    1190
+   ],
+   "t0": 452.182,
+   "t1": 454.854,
+   "lines": [
+    {
+     "id": 106,
+     "spk": "KID2",
+     "text": "SOMOS A MELHOR DUPLA!",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 869.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 22,
+   "panel": 5,
+   "box": [
+    7,
+    1201,
+    1017,
+    1528
+   ],
+   "t0": 454.854,
+   "t1": 463.118,
+   "lines": [
+    {
+     "id": 107,
+     "spk": "TEDDY_T",
+     "text": "PRIMEIRO, PERDI O TEMPO QUE TINHA COM ELE. AGORA, OUTRA PESSOA TINHA O MEU LUGAR.",
+     "t": 0.35,
+     "d": 7.464,
+     "cx": 712.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 0,
+   "box": [
+    8,
+    8,
+    506,
+    506
+   ],
+   "t0": 463.118,
+   "t1": 464.918,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 1,
+   "box": [
+    518,
+    8,
+    1016,
+    506
+   ],
+   "t0": 464.918,
+   "t1": 468.406,
+   "lines": [
+    {
+     "id": 108,
+     "spk": "TEDDY_T",
+     "text": "ACHEI QUE ERA SÓ POR UM TEMPO.",
+     "t": 0.35,
+     "d": 2.688,
+     "cx": 360.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 2,
+   "box": [
+    7,
+    514,
+    1017,
+    852
+   ],
+   "t0": 468.406,
+   "t1": 473.406,
+   "lines": [
+    {
+     "id": 109,
+     "spk": "TEDDY_T",
+     "text": "TODO DIA, EU ESPERAVA OUVIR OS PASSOS DELE.",
+     "t": 0.35,
+     "d": 4.2,
+     "cx": 156.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 3,
+   "box": [
+    7,
+    861,
+    506,
+    1123
+   ],
+   "t0": 473.406,
+   "t1": 476.078,
+   "lines": [
+    {
+     "id": 110,
+     "spk": "TEDDY_T",
+     "text": "MESES.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 85.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 4,
+   "box": [
+    518,
+    861,
+    1017,
+    1123
+   ],
+   "t0": 476.078,
+   "t1": 478.75,
+   "lines": [
+    {
+     "id": 111,
+     "spk": "TEDDY_T",
+     "text": "ANOS.",
+     "t": 0.35,
+     "d": 1.872,
+     "cx": 315.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 5,
+   "box": [
+    7,
+    1133,
+    420,
+    1528
+   ],
+   "t0": 478.75,
+   "t1": 480.55,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 23,
+   "panel": 6,
+   "box": [
+    431,
+    1133,
+    1016,
+    1528
+   ],
+   "t0": 480.55,
+   "t1": 488.734,
+   "lines": [
+    {
+     "id": 112,
+     "spk": "TEDDY_T",
+     "text": "EU SÓ QUERIA QUE ELE LEMBRASSE QUE EU EXISTIA.",
+     "t": 0.35,
+     "d": 3.576,
+     "cx": 373.0
+    },
+    {
+     "id": 113,
+     "spk": "TEDDY_T",
+     "text": "ATÉ QUE UM DIA… EU OUVI PASSOS.",
+     "t": 4.206,
+     "d": 3.528,
+     "cx": 403.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 0,
+   "box": [
+    6,
+    6,
+    417,
+    379
+   ],
+   "t0": 488.734,
+   "t1": 491.454,
+   "lines": [
+    {
+     "id": 114,
+     "spk": "TEDDY_T",
+     "text": "ELE VOLTOU POR MIM?",
+     "t": 0.35,
+     "d": 1.92,
+     "cx": 92.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 1,
+   "box": [
+    428,
+    6,
+    1017,
+    379
+   ],
+   "t0": 491.454,
+   "t1": 496.118,
+   "lines": [
+    {
+     "id": 115,
+     "spk": "TEDDY_T",
+     "text": "NÃO ERA UMA VISITA. ERA UMA LIMPEZA.",
+     "t": 0.35,
+     "d": 3.864,
+     "cx": 456.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 2,
+   "box": [
+    39,
+    387,
+    1017,
+    655
+   ],
+   "t0": 496.118,
+   "t1": 502.078,
+   "lines": [
+    {
+     "id": 116,
+     "spk": "TEDDY_T",
+     "text": "EU NÃO TINHA SIDO SÓ TROCADO. NEM APENAS ESQUECIDO.",
+     "t": 0.35,
+     "d": 5.16,
+     "cx": 778.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 3,
+   "box": [
+    5,
+    663,
+    487,
+    905
+   ],
+   "t0": 502.078,
+   "t1": 503.878,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 4,
+   "box": [
+    498,
+    663,
+    1018,
+    905
+   ],
+   "t0": 503.878,
+   "t1": 505.678,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 5,
+   "box": [
+    6,
+    913,
+    802,
+    1124
+   ],
+   "t0": 505.678,
+   "t1": 513.982,
+   "lines": [
+    {
+     "id": 117,
+     "spk": "TEDDY_T",
+     "text": "EU TINHA VIRADO LIXO.",
+     "t": 0.35,
+     "d": 2.304,
+     "cx": 130.0
+    },
+    {
+     "id": 118,
+     "spk": "TEDDY_T",
+     "text": "ERA O MEU MELHOR AMIGO. OS JOGOS TIRARAM ELE DE MIM.",
+     "t": 2.934,
+     "d": 4.92,
+     "cx": 810.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 24,
+   "panel": 6,
+   "box": [
+    6,
+    1134,
+    1017,
+    1530
+   ],
+   "t0": 513.982,
+   "t1": 524.662,
+   "lines": [
+    {
+     "id": 119,
+     "spk": "TEDDY_T",
+     "text": "EU QUERIA QUE ELE SENTISSE O QUE EU SENTI.",
+     "t": 0.35,
+     "d": 3.312,
+     "cx": 154.5
+    },
+    {
+     "id": 120,
+     "spk": "TEDDY_T",
+     "text": "OS JOGOS ME TIRARAM TUDO. AGORA, EU IA TIRAR OS JOGOS DELES.",
+     "t": 3.942,
+     "d": 6.288,
+     "cx": 780.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 25,
+   "panel": 0,
+   "box": [
+    7,
+    6,
+    1015,
+    378
+   ],
+   "t0": 524.662,
+   "t1": 528.966,
+   "lines": [
+    {
+     "id": 121,
+     "spk": "TEDDY",
+     "text": "VOCÊ NÃO VAI ME CONVENCER, LAGZILLA.",
+     "t": 0.35,
+     "d": 3.504,
+     "cx": 853.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 25,
+   "panel": 1,
+   "box": [
+    7,
+    385,
+    1016,
+    683
+   ],
+   "t0": 528.966,
+   "t1": 532.406,
+   "lines": [
+    {
+     "id": 122,
+     "spk": "LAG",
+     "text": "NÃO PRECISA SER MEU INIMIGO.",
+     "t": 0.35,
+     "d": 2.64,
+     "cx": 663.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 25,
+   "panel": 2,
+   "box": [
+    6,
+    691,
+    358,
+    956
+   ],
+   "t0": 532.406,
+   "t1": 534.206,
+   "lines": []
+  },
+  {
+   "kind": "panel",
+   "page": 25,
+   "panel": 3,
+   "box": [
+    369,
+    691,
+    1016,
+    956
+   ],
+   "t0": 534.206,
+   "t1": 536.998,
+   "lines": [
+    {
+     "id": 123,
+     "spk": "FUND",
+     "text": "ELES VOLTARAM, LAG!",
+     "t": 0.35,
+     "d": 1.992,
+     "cx": 110.0
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 25,
+   "panel": 4,
+   "box": [
+    5,
+    962,
+    1016,
+    1304
+   ],
+   "t0": 536.998,
+   "t1": 545.062,
+   "lines": [
+    {
+     "id": 124,
+     "spk": "LAG_T",
+     "text": "NÃO SEI SE CONSIGO MUDAR O TEDDY…",
+     "t": 0.35,
+     "d": 3.36,
+     "cx": 172.5
+    },
+    {
+     "id": 126,
+     "spk": "LAG_T",
+     "text": "MAS NÃO POSSO DEIXAR O FUTURO SE REPETIR.",
+     "t": 3.99,
+     "d": 3.624,
+     "cx": 841.5
+    }
+   ]
+  },
+  {
+   "kind": "panel",
+   "page": 25,
+   "panel": 5,
+   "box": [
+    6,
+    1313,
+    1016,
+    1528
+   ],
+   "t0": 545.062,
+   "t1": 553.15,
+   "lines": [
+    {
+     "id": 125,
+     "spk": "FUND",
+     "text": "A GENTE TEM MUITO TRABALHO.",
+     "t": 0.35,
+     "d": 2.088,
+     "cx": 127.0
+    },
+    {
+     "id": 127,
+     "spk": "LAG",
+     "text": "ENTÃO, BORA. TEMOS UM FUTURO PRA CONSTRUIR.",
+     "t": 2.718,
+     "d": 4.92,
+     "cx": 824.5
+    }
+   ]
+  },
+  {
+   "kind": "end",
+   "t0": 553.15,
+   "t1": 557.35
+  }
+ ]
+}
